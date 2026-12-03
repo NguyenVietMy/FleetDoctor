@@ -214,7 +214,7 @@ Ordinary pull-request CI uses fixtures and isolated test services. It requires n
 
 ### Live completion gate
 
-Before declaring the project finished, execute the dedicated AWS lab acceptance procedure: all eight chaos scenarios with five measured runs each (40 runs total), correct diagnoses and successful cleanup/recovery in every run, per-scenario median trigger-to-diagnosis below 30 seconds, and a one-hour healthy baseline with zero false incidents. Also meet the stated agent CPU/memory limits, retain eight actual model-generated drafts and reviewed final postmortems, and complete the successful DistributedKVStore workload with correlated strace/tcpdump evidence and its write-up. Apply the detailed measurement and artifact requirements in the acceptance section.
+Before declaring the project finished, run all eight chaos scenarios in the dedicated two-node local Linux lab for Ticket 15. Run each scenario five times (40 runs total), with correct diagnoses and successful cleanup and recovery in every run and a per-scenario median trigger-to-diagnosis below 30 seconds. Run the separate one-hour healthy baseline with zero false incidents. Also meet the stated agent CPU and memory limits, retain eight actual model-generated drafts and reviewed final postmortems, and complete the successful DistributedKVStore workload with correlated strace and tcpdump evidence and its write-up. Apply the detailed measurement and artifact requirements in the acceptance section.
 
 Report CI and live execution results separately with their actual execution status. These gates are requirements to implement; no checks or live runs have been executed yet.
 

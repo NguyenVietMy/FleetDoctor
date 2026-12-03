@@ -198,7 +198,7 @@ def main() -> None:
         exact_resource = generation_key(args.cgroup, target_workload)
         helper_generation = owned.get("generation")
         if not isinstance(helper_generation, dict) or generation != helper_generation | {
-            "boot_id": target_workload["boot_id"]
+            "boot_id": owned.get("boot_id")
         }:
             raise RuntimeError("agent and helper cgroup generations disagree")
         target_before = active_ooms(args.base_url, args.api_token, args.node, preflight_deadline)
@@ -241,7 +241,6 @@ def main() -> None:
                 and counters == baseline_counters
             ):
                 target = candidate
-                target_workload = candidate_workload
                 break
         else:
             raise TimeoutError("ordinary telemetry did not establish a stable empty baseline")
@@ -297,30 +296,63 @@ def main() -> None:
             raise RuntimeError("finite limits or monitoring separation changed at injection")
         diagnosis_deadline = time.monotonic() + 60
         trigger_observed: float | None = None
+        trigger_identity: tuple[str, str, int, str] | None = None
         trigger_counters: tuple[int, int] | None = None
+        trigger_delta: dict[str, int] | None = None
+        match: dict[str, Any] | None = None
         detail: dict[str, Any] | None = None
-        baseline_events = target_workload["events"]
+        previous_identity = sample_identity(target)
+        previous_counters = baseline_counters
+        max_gap_seconds = float(configuration["oom_rule"]["max_gap_seconds"])
         while time.monotonic() < diagnosis_deadline:
             target = api(
                 args.base_url + "/nodes/" + args.node + "/metrics",
                 args.api_token,
                 diagnosis_deadline,
             )
+            target_received = time.monotonic()
+            if target_received >= diagnosis_deadline:
+                raise TimeoutError("ordinary OOM telemetry exceeded its after-call deadline")
             observed = workload(target, args.cgroup)
             if generation_key(args.cgroup, observed) != exact_resource:
                 raise RuntimeError("prepared cgroup generation changed during the scenario")
+            identity = sample_identity(target)
+            if (
+                target["sample"].get("node_id") != args.node
+                or identity[0] != generation["boot_id"]
+                or identity[:2] != previous_identity[:2]
+            ):
+                raise RuntimeError("ordinary OOM telemetry changed node, boot, or agent session")
             events = observed["events"]
-            if int(events["oom_kill"]) > int(baseline_events["oom_kill"]):
-                if trigger_observed is None:
-                    trigger_observed = time.monotonic()
-                    trigger_counters = (int(events["oom"]), int(events["oom_kill"]))
+            counters = (int(events["oom"]), int(events["oom_kill"]))
+            oom_delta = counters[0] - previous_counters[0]
+            kill_delta = counters[1] - previous_counters[1]
+            if oom_delta < 0 or kill_delta < 0:
+                raise RuntimeError("ordinary OOM telemetry counters reset")
+            if identity == previous_identity:
+                if counters != previous_counters:
+                    raise RuntimeError("ordinary OOM telemetry changed within the same sample")
+            else:
+                elapsed = (
+                    datetime.fromisoformat(identity[3])
+                    - datetime.fromisoformat(previous_identity[3])
+                ).total_seconds()
+                if identity[2] != previous_identity[2] + 1 or not 0 < elapsed <= max_gap_seconds:
+                    raise RuntimeError("ordinary OOM telemetry lost sample continuity")
+                if trigger_observed is None and kill_delta > 0:
+                    trigger_observed = target_received
+                    trigger_identity = identity
+                    trigger_counters = counters
+                    trigger_delta = {"oom": oom_delta, "oom_kill": kill_delta}
                     report["ordinary_trigger_samples"].append(
                         {
                             "observed_by_harness_at": datetime.now(UTC).isoformat(),
-                            "identity": sample_identity(target),
+                            "observed_by_harness_monotonic": trigger_observed,
+                            "identity": identity,
                             "workload": observed,
                         }
                     )
+                previous_identity, previous_counters = identity, counters
             assert_reference(
                 args.base_url,
                 args.api_token,
@@ -328,41 +360,58 @@ def main() -> None:
                 reference_ids,
                 diagnosis_deadline,
             )
-            match = next(
-                (
-                    row
-                    for row in active_ooms(
-                        args.base_url, args.api_token, args.node, diagnosis_deadline
-                    )
-                    if row.get("resource") == exact_resource
-                ),
-                None,
-            )
-            if match is not None:
-                if trigger_observed is None:
-                    raise RuntimeError("diagnosis appeared before its ordinary telemetry trigger")
+            if match is None:
+                match = next(
+                    (
+                        row
+                        for row in active_ooms(
+                            args.base_url, args.api_token, args.node, diagnosis_deadline
+                        )
+                        if row.get("resource") == exact_resource
+                    ),
+                    None,
+                )
+                if match is not None and trigger_observed is None:
+                    # The list can advance between requests. Retry metrics immediately once.
+                    continue
+            if match is not None and trigger_observed is not None:
+                assert trigger_identity is not None
                 detail = api(
                     args.base_url + "/diagnoses/" + str(match["id"]),
                     args.api_token,
                     diagnosis_deadline,
                 )
-                report["trigger_to_diagnosis_seconds"] = time.monotonic() - trigger_observed
+                detail_received = time.monotonic()
+                if detail_received >= diagnosis_deadline:
+                    raise TimeoutError("OOM incident detail exceeded its after-call deadline")
+                opening = detail.get("opening_evidence") or {}
+                if (
+                    detail.get("id") != match["id"]
+                    or detail.get("status") != "active"
+                    or detail.get("rule") != "workload_oom"
+                    or detail.get("node_id") != args.node
+                    or detail.get("resource") != exact_resource
+                    or opening.get("node_id") != args.node
+                    or opening.get("resource") != exact_resource
+                    or opening.get("cgroup_path") != args.cgroup
+                    or opening.get("generation") != generation
+                    or opening.get("event_delta") != trigger_delta
+                    or opening.get("boot_id") != trigger_identity[0]
+                    or opening.get("agent_session_id") != trigger_identity[1]
+                    or opening.get("sequence") != trigger_identity[2]
+                    or datetime.fromisoformat(opening.get("observed_at", ""))
+                    != datetime.fromisoformat(trigger_identity[3])
+                ):
+                    raise RuntimeError(
+                        "incident opening is not linked to the measured ordinary OOM sample"
+                    )
+                report["diagnosis_received_monotonic"] = detail_received
+                report["trigger_to_diagnosis_seconds"] = detail_received - trigger_observed
                 break
             sleep_until(diagnosis_deadline)
         if detail is None or trigger_counters is None:
             raise TimeoutError(
                 "ordinary OOM trigger and diagnosis did not appear within 60 seconds"
-            )
-        delta = detail["opening_evidence"]["event_delta"]
-        if (
-            detail.get("rule") != "workload_oom"
-            or detail.get("resource") != exact_resource
-            or detail["opening_evidence"].get("cgroup_path") != args.cgroup
-            or delta.get("oom_kill", 0) <= 0
-            or detail["opening_evidence"].get("generation") != generation
-        ):
-            raise RuntimeError(
-                "incident is not linked to the exact ordinary local-counter evidence"
             )
         report["incident"] = detail
 

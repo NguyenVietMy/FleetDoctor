@@ -255,28 +255,59 @@ def route_identity(target: str, ip: str) -> dict[str, Any]:
     }
 
 
+def _prio_class_text(stdout: str) -> list[dict[str, str]] | None:
+    """Read the complete three-band class dump emitted by iproute2 6.1 with -j."""
+    lines = stdout.split("\n")
+    if len(lines) != 4 or lines[-1] != "":
+        return None
+    rows: list[dict[str, str]] = []
+    for line in lines[:-1]:
+        match = re.fullmatch(r"class prio (1:[123]) parent 1:( leaf 30:)? ", line)
+        if match is None:
+            return None
+        handle, leaf = match.groups()
+        row = {"class": "prio", "handle": handle, "parent": "1:"}
+        if leaf is not None:
+            if handle != "1:3":
+                return None
+            row["leaf"] = "0x30"
+        rows.append(row)
+    if {row["handle"] for row in rows} != {"1:1", "1:2", "1:3"}:
+        return None
+    return rows
+
+
 def tc_state(interface: str, tc: str) -> dict[str, Any]:
     state: dict[str, Any] = {}
 
-    def inspect(kind: str, argv: list[str]) -> None:
+    def inspect(kind: str, argv: list[str], *, prio_class_text: bool = False) -> None:
         result = command(argv)
         if result["returncode"] != 0:
             raise RuntimeError(f"tc {kind} inspection failed")
+        stdout = result["stdout"]
         try:
-            state[kind] = json.loads(result["stdout"] or "[]")
+            state[kind] = json.loads(stdout or "[]")
         except json.JSONDecodeError as exc:
+            if prio_class_text and (classes := _prio_class_text(stdout)) is not None:
+                state[kind] = classes
+                return
             raise ValueError(f"tc {kind} output malformed") from exc
 
     inspect("qdisc", [tc, "-j", "qdisc", "show", "dev", interface])
-    root_handles = [
-        str(item.get("handle"))
+    root_qdiscs = [
+        item
         for item in state["qdisc"]
         if isinstance(item, dict)
         and item.get("root") is True
         and re.fullmatch(r"[0-9a-fA-F]+:", str(item.get("handle", "")))
     ]
-    root_selector = ["parent", root_handles[0]] if len(root_handles) == 1 else ["root"]
-    inspect("class", [tc, "-j", "class", "show", "dev", interface])
+    root_selector = ["parent", str(root_qdiscs[0]["handle"])] if len(root_qdiscs) == 1 else ["root"]
+    inspect(
+        "class",
+        [tc, "-j", "class", "show", "dev", interface],
+        prio_class_text=root_selector == ["parent", OWNED_ROOT_HANDLE]
+        and root_qdiscs[0].get("kind") == "prio",
+    )
     inspect("filter_root", [tc, "-j", "filter", "show", "dev", interface, *root_selector])
     inspect("filter_ingress", [tc, "-j", "filter", "show", "dev", interface, "ingress"])
     return state

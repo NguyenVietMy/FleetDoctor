@@ -8,6 +8,7 @@ import sys
 import time
 from collections.abc import Callable
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -160,7 +161,12 @@ class NetworkHarness:
         return {"branch": branch, "target": target, "reference": reference, "configuration": config}
 
     def _healthy_confirmations(
-        self, after: dict[str, Any], deadline: float, config: dict[str, Any]
+        self,
+        after: dict[str, Any],
+        deadline: float,
+        config: dict[str, Any],
+        *,
+        poll_recovery: Callable[[], bool] | None = None,
     ) -> list[dict[str, Any]]:
         confirmations: list[dict[str, Any]] = []
         expected = (after.get("boot_id"), after.get("agent_session_id"))
@@ -174,6 +180,10 @@ class NetworkHarness:
             after.get("observed_at"),
         )
         while self.monotonic() < deadline:
+            if poll_recovery is not None:
+                poll_recovery()
+                if self.monotonic() >= deadline:
+                    break
             try:
                 target, reference = (
                     self._healthy(self.node, config),
@@ -404,6 +414,57 @@ class NetworkHarness:
         ):
             raise ValueError("incident opening evidence does not qualify for profile")
 
+    def _poll_recovery(self, incident_id: str, deadline: float, phase: dict[str, Any]) -> bool:
+        if "recovery_response_completed_monotonic" in phase:
+            return True
+        try:
+            detail, completed, completed_utc = self._get("/diagnoses/" + incident_id)
+        except httpx.HTTPError:
+            return False
+        phase["last_recovery_detail"] = detail
+        if completed > deadline:
+            raise TimeoutError("recovery detail completed after deadline")
+        diagnosis = phase["diagnosis_detail"]
+        if detail.get("id") != incident_id or diagnosis.get("id") != incident_id:
+            raise ValueError("recovery detail incident ID mismatch")
+        if any(
+            detail.get(field) != diagnosis[field]
+            for field in (
+                "node_id",
+                "resource",
+                "rule",
+                "severity",
+                "configuration",
+                "opening_evidence",
+            )
+        ):
+            raise ValueError("recovery detail incident identity or frozen configuration mismatch")
+        if detail.get("status") != "resolved":
+            return False
+        if not detail.get("resolved_at"):
+            raise ValueError("recovery detail is missing its resolution timestamp")
+        if detail.get("evidence_fresh") is not True or detail.get("evidence_available") is not True:
+            return False
+        latest = detail.get("latest_evidence")
+        probe = latest.get("probe") if isinstance(latest, dict) else None
+        opening = diagnosis["opening_evidence"]
+        if (
+            not isinstance(latest, dict)
+            or latest.get("node_id") != self.node
+            or not isinstance(probe, dict)
+            or probe.get("target") != self.target
+            or any(
+                not opening.get(field) or latest.get(field) != opening[field]
+                for field in ("boot_id", "agent_session_id")
+            )
+        ):
+            raise ValueError("recovery evidence identity does not match the incident opening")
+        phase.update(
+            recovery_response_completed_monotonic=completed,
+            recovery_response_completed_utc=completed_utc,
+        )
+        return True
+
     def run_phase(self, profile: str, config: dict[str, Any]) -> dict[str, Any]:
         if profile not in ("latency", "loss"):
             raise ValueError("unknown network profile")
@@ -530,11 +591,16 @@ class NetworkHarness:
             try:
                 cleanup = self.helper("cleanup", token, profile, 90)
                 phase["helper_cleanup"] = cleanup
+                route_before, prestate = cleanup.get("route_before"), cleanup.get("prestate")
                 if (
                     cleanup.get("cleanup_complete") is not True
                     or cleanup.get("cleanup_phase") != "complete"
-                    or cleanup.get("route_after") != cleanup.get("route_before")
-                    or cleanup.get("restored_state") != cleanup.get("prestate")
+                    or not isinstance(route_before, dict)
+                    or not route_before
+                    or cleanup.get("route_after") != route_before
+                    or not isinstance(prestate, dict)
+                    or not prestate
+                    or cleanup.get("restored_state") != prestate
                 ):
                     raise ValueError("helper did not prove exact cleanup restoration")
             except BaseException as exc:
@@ -549,30 +615,27 @@ class NetworkHarness:
                 recovery_started_monotonic=recovery_started,
                 recovery_deadline_monotonic=recovery_deadline,
             )
+            poll_recovery = None
+            if cleanup_error is None and incident_id is not None and "diagnosis_detail" in phase:
+                poll_recovery = partial(self._poll_recovery, incident_id, recovery_deadline, phase)
             phase["healthy_confirmations"] = self._healthy_confirmations(
-                baseline_identity, recovery_deadline, config
+                baseline_identity, recovery_deadline, config, poll_recovery=poll_recovery
             )
-            if incident_id is not None:
+            if poll_recovery is not None and "recovery_response_completed_monotonic" not in phase:
                 while self.monotonic() < recovery_deadline:
-                    detail, completed, completed_utc = self._get("/diagnoses/" + incident_id)
-                    phase["last_recovery_detail"] = detail
-                    if completed > recovery_deadline:
-                        raise TimeoutError("recovery detail completed after deadline")
-                    if detail["status"] == "resolved":
-                        phase.update(
-                            recovery_response_completed_monotonic=completed,
-                            recovery_response_completed_utc=completed_utc,
-                        )
+                    if poll_recovery():
                         break
                     time.sleep(0.25)
                 else:
-                    raise TimeoutError("matching incident did not resolve")
+                    raise TimeoutError(
+                        "matching incident did not resolve with fresh available evidence"
+                    )
             phase["reference_final"] = self._admin_and_reference(config)
             final_completed = max(
                 float(phase["reference_final"]["response_completed_monotonic"]),
                 float(phase["reference_final"]["admin_response_completed_monotonic"]),
             )
-            if final_completed > recovery_deadline:
+            if max(final_completed, self.monotonic()) > recovery_deadline:
                 raise TimeoutError("final recovery health response completed after deadline")
         except BaseException as exc:
             recovery_error = exc

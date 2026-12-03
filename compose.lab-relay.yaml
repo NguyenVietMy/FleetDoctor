@@ -1,0 +1,23 @@
+services:
+  collector:
+    ports: !reset []
+  relay:
+    build: .
+    command: [/app/.venv/bin/python, /lab/lab_ingest_relay.py, serve]
+    depends_on:
+      collector:
+        condition: service_healthy
+    environment:
+      FLEETDOCTOR_NODE_TOKENS: ${FLEETDOCTOR_NODE_TOKENS:?set per-node token JSON}
+      FLEETDOCTOR_LAB_PRODUCER_TOKENS: ${FLEETDOCTOR_LAB_PRODUCER_TOKENS:?set per-node ordinary and temporary token JSON}
+    volumes:
+      - ./scripts/lab_ingest_relay.py:/lab/lab_ingest_relay.py:ro
+    tmpfs:
+      - /run/fleetdoctor-relay:uid=10001,gid=10001,mode=0700
+    ports:
+      - "127.0.0.1:18080:8000"
+    healthcheck:
+      test: [CMD, test, -S, /run/fleetdoctor-relay/control.sock]
+      interval: 1s
+      timeout: 1s
+      retries: 10

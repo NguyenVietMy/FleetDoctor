@@ -22,9 +22,9 @@ Approved breakdown: 19 slices. Ticket numbers below are sequential; the discussi
 | 12 | 11 | [Postmortem drafting](.scratch/fleetdoctor/issues/12-postmortem-drafting.md) | [Merged PR #11](https://github.com/NguyenVietMy/FleetDoctor/pull/11); author acceptance pending | 02 |
 | 13 | 12 | [DistributedKVStore investigation](.scratch/fleetdoctor/issues/13-distributedkvstore-investigation.md) | Implemented; bounded AWS trace verified; Ticket18/owner verification separate | 05, 06, 08, 09, 11 |
 | 14 | 13A | [Full CI validation](.scratch/fleetdoctor/issues/14-full-ci-validation.md) | [Coverage audit/enforcement](docs/ci-coverage.md) implemented locally; inspection and current-commit hosted CI pending | 04, 05, 06, 07, 08, 10, 11, 12 |
-| 15 | 13B | [Chaos measurement validation](.scratch/fleetdoctor/issues/15-chaos-measurement-validation.md) | Not started; blocked | 14 |
+| 15 | 13B | [Chaos measurement validation](.scratch/fleetdoctor/issues/15-chaos-measurement-validation.md) | Complete, 40 of 40 local runs and all median limits passed ([report](.scratch/fleetdoctor/issues/15-local-acceptance-report.md)) | 14 |
 | 16 | 13C | [Healthy baseline and agent overhead](.scratch/fleetdoctor/issues/16-healthy-baseline-and-agent-overhead.md) | Not started; blocked | 14 |
-| 17 | 13D | [Postmortem verification](.scratch/fleetdoctor/issues/17-postmortem-verification.md) | Not started; blocked | 15 |
+| 17 | 13D | [Postmortem verification](.scratch/fleetdoctor/issues/17-postmortem-verification.md) | Not started; ready | 15 |
 | 18 | 13E | [KV tracing verification](.scratch/fleetdoctor/issues/18-kv-tracing-verification.md) | Not started; blocked | 13 |
 | 19 | 13F | [Final delivery verification](.scratch/fleetdoctor/issues/19-final-delivery-verification.md) | Not started; blocked | 16, 17, 18 |
 

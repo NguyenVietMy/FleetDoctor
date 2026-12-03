@@ -5,7 +5,7 @@ import pytest
 from dns_harness import DnsHarness, aggregate
 
 NOW = datetime(2026, 10, 27, tzinfo=UTC)
-CONFIG = {
+CONFIG: dict[str, Any] = {
     "direct_ip_rtt_max_ms": 150.0,
     "consecutive_samples": 3,
     "max_gap_seconds": 10.0,
@@ -179,6 +179,264 @@ def test_three_healthy_requires_same_scope_identity_and_strict_sequence(
     )
     accepted = harness._three_healthy(identity(0), SCOPE, CONFIG, 100.0)
     assert [item["identity"]["sequence"] for item in accepted] == [1, 2, 3]
+
+
+@pytest.mark.parametrize(
+    ("restart_after_gap", "samples", "expected"),
+    [
+        pytest.param(False, [(3, {}), (4, {}), (5, {})], [], id="baseline-anchor-gap"),
+        pytest.param(True, [(1, {}), (4, {}), (5, {})], [], id="gap-breaks-recovery-window"),
+        pytest.param(
+            True, [(1, {}), (4, {}), (6, {}), (7, {})], [4, 6, 7], id="gap-starts-new-window"
+        ),
+        pytest.param(True, [(3, {}), (3, {}), (4, {}), (4, {})], [], id="duplicate-cannot-count"),
+        pytest.param(
+            True, [(3, {}), (3, {}), (4, {}), (4, {}), (5, {})], [3, 4, 5], id="duplicate-poll"
+        ),
+        pytest.param(
+            True,
+            [(0, {"observed_at": identity(2)["observed_at"]}), (3, {}), (4, {}), (5, {})],
+            [3, 4, 5],
+            id="sequence-must-follow-anchor",
+        ),
+        pytest.param(
+            True,
+            [(1, {"observed_at": identity(0)["observed_at"]}), (2, {}), (3, {}), (4, {})],
+            [2, 3, 4],
+            id="observation-time-must-follow-anchor",
+        ),
+        pytest.param(
+            True,
+            [(3, {}), (3, {"observed_at": identity(4)["observed_at"]}), (4, {}), (5, {}), (6, {})],
+            [4, 5, 6],
+            id="sequence-must-advance",
+        ),
+        pytest.param(
+            True,
+            [(3, {}), (4, {"observed_at": identity(3)["observed_at"]}), (4, {}), (5, {}), (6, {})],
+            [4, 5, 6],
+            id="observation-time-must-advance",
+        ),
+        *[
+            pytest.param(
+                True, [(3, {}), (4, override), (5, {}), (6, {}), (7, {})], [5, 6, 7], id=fence
+            )
+            for fence, override in [
+                ("boot", {"boot_id": "boot-b"}),
+                ("session", {"agent_session_id": "session-b"}),
+                ("hostname", {"hostname": "other.fleetdoctor.test."}),
+                ("direct-ip-target", {"direct_ip_target": "10.0.0.11"}),
+                ("freshness", {"fresh": False}),
+                ("dns-success", {"query": {"status": "failure"}}),
+            ]
+        ],
+    ],
+)
+def test_healthy_window_recovery_fences(
+    monkeypatch: pytest.MonkeyPatch,
+    restart_after_gap: bool,
+    samples: list[tuple[int, dict[str, Any]]],
+    expected: list[int],
+) -> None:
+    polled = 0
+
+    def get(path: str) -> tuple[dict[str, Any], float, str]:
+        nonlocal polled
+        if path == "/health":
+            return {"status": "ok"}, float(polled), "fixture"
+        if path == "/nodes/node-a/metrics":
+            sequence, override = samples[polled]
+            polled += 1
+        else:
+            assert path == "/nodes/node-b/metrics"
+            sequence, override = polled, {}
+        sample_identity = {
+            key: override.get(key, value) for key, value in identity(sequence).items()
+        }
+        sample_dns = {key: override.get(key, value) for key, value in dns("success").items()}
+        view = {
+            "fresh": override.get("fresh", True),
+            "sample": sample_identity,
+            "dns": sample_dns,
+            "network": {"probe": {**network()["probe"], "target": sample_dns["direct_ip_target"]}},
+        }
+        return view, float(polled), "fixture"
+
+    harness = DnsHarness(
+        "http://127.0.0.1:8000", "node-a", "node-b", monotonic=lambda: float(polled)
+    )
+    monkeypatch.setattr(harness, "_get", get)
+    monkeypatch.setattr("dns_harness.time.sleep", lambda _seconds: None)
+
+    def collect() -> list[dict[str, Any]]:
+        return harness._three_healthy(
+            identity(0), SCOPE, CONFIG, float(len(samples)), restart_after_gap=restart_after_gap
+        )
+
+    if expected:
+        assert [item["identity"]["sequence"] for item in collect()] == expected
+    else:
+        with pytest.raises(TimeoutError, match="healthy confirmations missed deadline"):
+            collect()
+    assert polled == len(samples)
+
+
+@pytest.mark.parametrize("outcome", ["complete", "incomplete", "error", "late-resolution"])
+def test_run_recovery_after_deployed_cleanup_gap(
+    monkeypatch: pytest.MonkeyPatch, outcome: str
+) -> None:
+    # dns-node-a-r2.json records the opening and cleanup times. Recovery
+    # observations were not retained, so replay a five-second sample cadence.
+    opening_at = "2026-11-29T19:05:13.495821+00:00"
+    cleanup_utc = datetime.fromisoformat("2026-11-29T19:05:26.138613+00:00")
+    cleanup_completed = 435549.921
+    recovery_deadline = cleanup_completed + 60
+    first_recovery_at = datetime.fromisoformat("2026-11-29T19:05:28.500000+00:00")
+    cleanup_gap = (cleanup_utc - datetime.fromisoformat(opening_at)).total_seconds()
+    assert cleanup_gap > CONFIG["max_gap_seconds"]
+    monotonic = cleanup_completed - 40
+    readings: list[str] = []
+    events: dict[str, dict[str, Any]] = {}
+    phase = "baseline"
+    baseline_samples = iter(range(3, 7))
+    recovery_samples = iter([12, 13, 14])
+    incident_id = "80a86f25-0856-4b3d-b3e8-406a611d22db"
+    resource = f"dns:{SCOPE[0]}|ipv4:{SCOPE[1]}"
+    detail = {
+        "id": incident_id,
+        "status": "active",
+        "node_id": "node-a",
+        "rule": "dns_resolution_failure",
+        "resource": resource,
+        "severity": CONFIG["severity"],
+        "configuration": CONFIG,
+        "opening_evidence": {
+            "node_id": "node-a",
+            **identity(9),
+            "observed_at": opening_at,
+            **dns(),
+            "direct_ip_probe": network()["probe"],
+        },
+    }
+
+    def sample(sequence: int) -> dict[str, Any]:
+        observed_at = (
+            first_recovery_at + timedelta(seconds=(sequence - 12) * 5)
+            if phase == "recovery"
+            else datetime.fromisoformat("2026-11-29T19:05:03.499236+00:00")
+            + timedelta(seconds=(sequence - 7) * 5)
+        )
+        status = "failure" if phase == "injection" else "success"
+        return {
+            "fresh": True,
+            "sample": {**identity(sequence), "observed_at": observed_at.isoformat()},
+            "dns": dns(status),
+            "network": network(),
+        }
+
+    def get(path: str, **params: Any) -> tuple[dict[str, Any], float, str]:
+        nonlocal monotonic
+        payload: dict[str, Any]
+        if phase == "recovery":
+            readings.append(path)
+        if path == "/configuration":
+            payload = {"dns_rule": CONFIG}
+        elif path == "/nodes/node-a/metrics":
+            if phase == "baseline":
+                sequence = next(baseline_samples)
+            elif phase == "injection":
+                sequence = 7
+                monotonic = 435528.921
+            else:
+                sequence = next(recovery_samples, 14)
+            payload = sample(sequence)
+            if phase == "recovery":
+                observed = datetime.fromisoformat(payload["sample"]["observed_at"])
+                monotonic = max(
+                    monotonic, cleanup_completed + (observed - cleanup_utc).total_seconds()
+                )
+        elif path == "/nodes/node-b/metrics":
+            payload = {**sample(1), "dns": dns("success")}
+        elif path == "/health":
+            payload = {"status": "ok"}
+        elif path == "/diagnoses":
+            assert params == {
+                "node": "node-a",
+                "rule": "dns_resolution_failure",
+                "status": "active",
+                "limit": 100,
+            }
+            matches = [{"id": incident_id, "resource": resource}] if phase == "injection" else []
+            payload = {"diagnoses": matches, "total": len(matches)}
+        else:
+            assert path == f"/diagnoses/{incident_id}"
+            if phase == "injection":
+                monotonic = 435539.093
+            elif outcome == "late-resolution":
+                monotonic = recovery_deadline + 0.001
+            payload = {**detail, "status": "resolved" if phase == "recovery" else "active"}
+        return payload, monotonic, cleanup_utc.isoformat()
+
+    def helper(action: str, _token: str, _invalid: str, _duration: int) -> dict[str, Any]:
+        nonlocal phase, monotonic
+        if action == "start":
+            phase = "injection"
+            return {}
+        assert action == "cleanup"
+        phase = "recovery"
+        monotonic = cleanup_completed
+        if outcome == "error":
+            raise RuntimeError("cleanup transport failed")
+        if outcome == "incomplete":
+            return {"cleanup_complete": False, "cleanup_phase": "restoring"}
+        return {"cleanup_complete": True, "cleanup_phase": "complete"}
+
+    def sleep(seconds: float) -> None:
+        nonlocal monotonic
+        monotonic += seconds
+
+    harness = DnsHarness(
+        "http://127.0.0.1:8000",
+        "node-a",
+        "node-b",
+        helper=helper,
+        recorder=lambda event, value: events.update({event: value.copy()}),
+        monotonic=lambda: monotonic,
+        utcnow=lambda: cleanup_utc,
+    )
+    monkeypatch.setattr(harness, "_get", get)
+    monkeypatch.setattr("dns_harness.time.sleep", sleep)
+    if outcome in {"incomplete", "error"}:
+        with pytest.raises(RuntimeError, match="cleanup"):
+            harness.run()
+        assert events["scenario"]["status"] == "failed"
+        assert "cleanup_failure" in events["scenario"]
+        assert readings == []
+        return
+    if outcome == "late-resolution":
+        with pytest.raises(RuntimeError, match="resolution response completed after shared"):
+            harness.run()
+        assert events["scenario"]["status"] == "failed"
+        assert len(events["scenario"]["recovery"]) == 3
+        assert events["scenario"]["recovery_deadline_monotonic"] == recovery_deadline
+        return
+
+    result = harness.run()
+    assert result["status"] == "passed"
+    assert result["diagnosis_seconds"] == pytest.approx(10.172)
+    assert result["cleanup_response_completed_utc"] == cleanup_utc.isoformat()
+    assert result["recovery_deadline_monotonic"] == recovery_deadline
+    assert [item["identity"]["sequence"] for item in result["recovery"]] == [12, 13, 14]
+    assert result["resolution"]["detail"]["id"] == incident_id
+    assert result["resolution"]["detail"]["status"] == "resolved"
+    assert readings == [
+        *["/nodes/node-a/metrics", "/health", "/nodes/node-b/metrics"] * 3,
+        "/health",
+        "/nodes/node-b/metrics",
+        f"/diagnoses/{incident_id}",
+        "/health",
+        "/nodes/node-b/metrics",
+    ]
 
 
 def test_incident_binding_requires_frozen_config_scope_and_nonpredating_opening() -> None:

@@ -7,7 +7,7 @@ import time
 from contextlib import nullcontext
 from copy import deepcopy
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -217,6 +217,121 @@ def test_tc_inventory_queries_filters_at_the_discovered_root_handle(
     state = helper.tc_state("eth0", "/sbin/tc")
     assert state["filter_root"] == [{"kind": "flower", "handle": "fd09::1"}]
     assert ["parent", "1:"] == calls[2][-2:]
+
+
+PRIO_CLASS_TEXT = "\n".join(
+    (
+        "class prio 1:1 parent 1: ",
+        "class prio 1:2 parent 1: ",
+        "class prio 1:3 parent 1: leaf 30: ",
+        "",
+    )
+)
+
+
+def inspect_tc_fixture(
+    monkeypatch: pytest.MonkeyPatch, state: dict[str, Any], kind: str, stdout: str
+) -> dict[str, Any]:
+    outputs = {key: json.dumps(rows) for key, rows in state.items()}
+    outputs[kind] = stdout
+
+    def command(argv: list[str]) -> dict[str, Any]:
+        key = argv[2]
+        if key == "filter":
+            key = "filter_ingress" if argv[-1] == "ingress" else "filter_root"
+        return {"returncode": 0, "stdout": outputs[key], "stderr": ""}
+
+    monkeypatch.setattr(helper, "command", command)
+    return cast(dict[str, Any], helper.tc_state("fd15probe0", "/sbin/tc"))
+
+
+@pytest.mark.parametrize(("steps", "leaf"), [(1, False), (2, False), (3, False), (3, True)])
+def test_prio_class_text_matches_exact_owned_prefix_and_restored_baseline(
+    monkeypatch: pytest.MonkeyPatch, steps: int, leaf: bool
+) -> None:
+    baseline = {
+        "qdisc": [{"kind": "noqueue", "handle": "0:", "root": True}],
+        "class": [],
+        "filter_root": [],
+        "filter_ingress": [],
+    }
+    before = inspect_tc_fixture(monkeypatch, baseline, "class", "")
+    assert helper.supported_baseline(before)
+
+    expected = captured_kernel_tree()
+    if steps < 3:
+        expected["qdisc"].pop()
+    if steps == 1:
+        expected["filter_root"].clear()
+    if not leaf:
+        del expected["class"][2]["leaf"]
+    stdout = PRIO_CLASS_TEXT if leaf else PRIO_CLASS_TEXT.replace(" leaf 30:", "")
+    state = inspect_tc_fixture(monkeypatch, expected, "class", stdout)
+    assert state == expected
+    json_state = inspect_tc_fixture(monkeypatch, expected, "class", json.dumps(expected["class"]))
+    assert state == json_state
+    assert [
+        prefix
+        for prefix in (1, 2, 3)
+        if helper.owned_prefix(state, prefix, "192.0.2.10", "latency")
+    ] == [steps]
+
+    restored = inspect_tc_fixture(monkeypatch, baseline, "class", "")
+    assert helper.supported_baseline(restored)
+    assert helper.normalized_state(restored) == helper.normalized_state(before)
+
+
+@pytest.mark.parametrize(
+    "stdout",
+    [
+        PRIO_CLASS_TEXT.replace("class prio 1:2", "class htb 1:2"),
+        PRIO_CLASS_TEXT.replace("1:2 parent", "1:1 parent"),
+        PRIO_CLASS_TEXT.replace("1:2 parent 1:", "1:2 parent 2:"),
+        PRIO_CLASS_TEXT.replace("leaf 30:", "leaf 31:"),
+        PRIO_CLASS_TEXT.replace("1:1 parent 1: ", "1:1 parent 1: leaf 30: "),
+        PRIO_CLASS_TEXT.replace("leaf 30: ", "leaf 30: extra "),
+        PRIO_CLASS_TEXT.splitlines(keepends=True)[0],
+        PRIO_CLASS_TEXT.removesuffix(" \n"),
+        PRIO_CLASS_TEXT + "class prio 1:4 parent 1: \n",
+        PRIO_CLASS_TEXT + "[]\n",
+        "\n",
+    ],
+)
+def test_tc_class_inspection_rejects_malformed_or_foreign_text(
+    monkeypatch: pytest.MonkeyPatch, stdout: str
+) -> None:
+    with pytest.raises(ValueError, match="tc class output malformed"):
+        inspect_tc_fixture(monkeypatch, captured_kernel_tree(), "class", stdout)
+
+
+@pytest.mark.parametrize(
+    "root", [{"kind": "noqueue", "handle": "1:"}, {"kind": "prio", "handle": "2:"}]
+)
+def test_prio_class_text_requires_the_prio_root_context(
+    monkeypatch: pytest.MonkeyPatch, root: dict[str, str]
+) -> None:
+    state = captured_kernel_tree()
+    state["qdisc"][0].update(root)
+    with pytest.raises(ValueError, match="tc class output malformed"):
+        inspect_tc_fixture(monkeypatch, state, "class", PRIO_CLASS_TEXT)
+
+
+@pytest.mark.parametrize("kind", ["qdisc", "filter_root", "filter_ingress"])
+def test_prio_class_text_is_refused_for_other_tc_commands(
+    monkeypatch: pytest.MonkeyPatch, kind: str
+) -> None:
+    with pytest.raises(ValueError, match=f"tc {kind} output malformed"):
+        inspect_tc_fixture(monkeypatch, captured_kernel_tree(), kind, PRIO_CLASS_TEXT)
+
+
+def test_prio_class_text_does_not_authorize_foreign_tc_state(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    tree = captured_kernel_tree()
+    tree["filter_root"][1]["options"]["keys"]["dst_ip"] = "192.0.2.11"
+    state = inspect_tc_fixture(monkeypatch, tree, "class", PRIO_CLASS_TEXT)
+    assert state == tree
+    assert not helper.owned_prefix(state, 3, "192.0.2.10", "latency")
 
 
 def test_cleanup_retry_finishes_after_lease_was_already_unlinked(

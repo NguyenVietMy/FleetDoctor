@@ -128,6 +128,8 @@ class DnsHarness:
         scope: tuple[str, str],
         config: dict[str, Any],
         deadline: float,
+        *,
+        restart_after_gap: bool = False,
     ) -> list[dict[str, Any]]:
         accepted: list[dict[str, Any]] = []
         expected = (str(after["boot_id"]), str(after["agent_session_id"]))
@@ -150,18 +152,27 @@ class DnsHarness:
                 if fingerprint == last_polled:
                     time.sleep(0.25)
                     continue
+                sequence = int(identity["sequence"])
                 observed = datetime.fromisoformat(str(identity["observed_at"]))
-                valid = bool(
+                advancing = (
                     (str(identity["boot_id"]), str(identity["agent_session_id"])) == expected
-                    and int(identity["sequence"]) > last_sequence
+                    and sequence > last_sequence
                     and observed > last_observed
-                    and (observed - last_observed).total_seconds()
-                    <= float(config["max_gap_seconds"])
+                )
+                within_gap = advancing and (observed - last_observed).total_seconds() <= float(
+                    config["max_gap_seconds"]
+                )
+                valid = (
+                    advancing
+                    and (within_gap or restart_after_gap)
                     and self._scope(target["dns"]) == scope
                 )
                 last_polled = fingerprint
                 if valid:
-                    last_sequence, last_observed = int(identity["sequence"]), observed
+                    if not within_gap:
+                        # Recovery can start a new window with this healthy observation.
+                        accepted.clear()
+                    last_sequence, last_observed = sequence, observed
                     accepted.append({**target, "reference": reference})
                     if len(accepted) == int(config["consecutive_samples"]):
                         return accepted
@@ -419,7 +430,9 @@ class DnsHarness:
                     or result.get("trigger", {}).get("identity")
                     or result["baseline"][-1]["identity"]
                 )
-                result["recovery"] = self._three_healthy(after, scope, config, recovery_deadline)
+                result["recovery"] = self._three_healthy(
+                    after, scope, config, recovery_deadline, restart_after_gap=True
+                )
                 if incident_id is not None:
                     while self.monotonic() < recovery_deadline:
                         reference = self._admin_and_reference(config)

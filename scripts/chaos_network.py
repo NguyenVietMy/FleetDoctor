@@ -57,21 +57,25 @@ def aggregate(paths: list[Path]) -> dict[str, Any]:
                 item["scenario"]["latency"]["trigger_to_diagnosis_seconds"] for item in complete
             ]
             loss = [item["scenario"]["loss"]["trigger_to_diagnosis_seconds"] for item in complete]
+            slower = [max(left, right) for left, right in zip(latency, loss, strict=True)]
             result.update(
                 latency_phase_median_seconds=statistics.median(latency),
                 loss_phase_median_seconds=statistics.median(loss),
-                slower_per_run_seconds=[
-                    max(left, right) for left, right in zip(latency, loss, strict=True)
-                ],
+                slower_per_run_seconds=slower,
+                slower_per_run_median_seconds=statistics.median(slower),
                 faulted_nodes=[item["scenario"]["node"] for item in complete],
                 latency_under_30_seconds=[value < 30 for value in latency],
                 loss_under_30_seconds=[value < 30 for value in loss],
             )
             result["phase_latency_acceptance"] = result["latency_phase_median_seconds"] < 30
             result["phase_loss_acceptance"] = result["loss_phase_median_seconds"] < 30
+            result["slower_per_run_acceptance"] = result["slower_per_run_median_seconds"] < 30
             if not result["phase_latency_acceptance"] or not result["phase_loss_acceptance"]:
                 result["status"] = "failed"
                 result["failure"] = "one or more profile medians were 30 seconds or more"
+            elif not result["slower_per_run_acceptance"]:
+                result["status"] = "failed"
+                result["failure"] = "median of the slower paired profiles was 30 seconds or more"
     return result
 
 
@@ -123,7 +127,9 @@ def main() -> None:
             result["aggregate"] = aggregate(args.input)
             result["status"] = result["aggregate"]["status"]
             if result["status"] != "passed":
-                raise RuntimeError("five-run aggregate is incomplete or incomparable")
+                raise RuntimeError(
+                    result["aggregate"].get("failure", "five-run aggregate is incomplete")
+                )
         else:
             required = (args.api, args.node, args.reference_node, args.target, args.surrogate_url)
             if any(value is None for value in required):

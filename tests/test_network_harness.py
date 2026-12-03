@@ -1,4 +1,6 @@
 import subprocess
+from copy import deepcopy
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +16,8 @@ from network_helper_integration import (
     validate_interruption_barrier,
     validate_interruption_timing,
 )
+
+from fleetdoctor.incidents import Incident
 
 CONFIG = {
     "loss_trigger_packets": 1,
@@ -231,7 +235,7 @@ def test_phase_attempts_cleanup_even_when_start_acknowledgement_is_lost(
         "configuration": CONFIG,
     }
     monkeypatch.setattr(harness, "_preflight", lambda config: preflight)
-    monkeypatch.setattr(harness, "_healthy_confirmations", lambda after, deadline, config: [])
+    monkeypatch.setattr(harness, "_healthy_confirmations", lambda after, deadline, config, **kw: [])
     monkeypatch.setattr(harness, "_incident_ids", lambda: set())
     monkeypatch.setattr(harness, "_admin_and_reference", lambda config: {})
     with pytest.raises(RuntimeError, match="lost acknowledgement"):
@@ -365,100 +369,321 @@ def test_trigger_trace_retains_each_new_identity_and_predicate_reason(
     assert trigger["identity"]["sequence"] == 12
 
 
-def test_recovery_confirmations_and_resolution_share_one_deadline(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    class Clock:
-        value = 0.0
-
-        def __call__(self) -> float:
-            return self.value
-
-    clock = Clock()
-    harness = NetworkHarness(
-        "http://api",
-        "node-a",
-        "node-b",
-        "192.0.2.10",
-        "http://x",
-        monotonic=clock,
-    )
-    preflight = {
-        "branch": "netlink_denied_unknown_interface",
-        "target": {"identity": IDENTITY, "probe": {}},
-        "reference": {},
-        "configuration": CONFIG,
+@pytest.fixture
+def recorded_network_recovery() -> dict[str, Any]:
+    # Node A latency, 2026-11-29 R2. Times and observed evidence age are from the
+    # report. Use fixture IDs, addresses, and just the fields the replay needs.
+    target, node = "192.0.2.10", "node-a"
+    samples = [
+        (12, "2026-11-29T19:14:28.547759Z", 436093.187, 436093.218),
+        (13, "2026-11-29T19:14:33.547011Z", 436098.156, 436098.203),
+        (14, "2026-11-29T19:14:38.540991Z", 436103.093, 436103.140),
+    ]
+    opening = {
+        **IDENTITY,
+        "sequence": 9,
+        "observed_at": "2026-11-29T19:14:13.546449Z",
+        "node_id": node,
+        "network_available": True,
+        "probe": {"target": target, "median_rtt_ms": 250.0},
     }
-    monkeypatch.setattr(harness, "_preflight", lambda config: preflight)
-    monkeypatch.setattr(harness, "_incident_ids", lambda: set())
-    deadlines: list[float] = []
-
-    def confirmations(after: dict[str, Any], deadline: float, config: dict[str, Any]) -> list[Any]:
-        deadlines.append(deadline)
-        if len(deadlines) == 2:
-            clock.value = 100
-        return []
-
-    monkeypatch.setattr(harness, "_healthy_confirmations", confirmations)
-    monkeypatch.setattr(
-        harness,
-        "_qualifying_trigger",
-        lambda profile, after, config, deadline, trace=None: {
-            "identity": IDENTITY,
-            "response_completed_monotonic": 10.0,
+    resolved_at = "2026-11-29T19:14:29.198342Z"
+    resolved = {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "node_id": node,
+        "resource": f"ipv4:{target}",
+        "status": "resolved",
+        "rule": "network_path_degradation",
+        "severity": CONFIG["severity"],
+        "configuration": CONFIG,
+        "diagnosis": "Sustained network latency",
+        "opening_evidence": opening,
+        "latest_evidence": {
+            **opening,
+            "sequence": samples[0][0],
+            "observed_at": samples[0][1],
+            "probe": {"target": target, "median_rtt_ms": 20.0},
         },
+        "opened_at": "2026-11-29T19:14:14.447209Z",
+        "observed_at": samples[0][1],
+        "evaluated_at": resolved_at,
+        "updated_at": resolved_at,
+        "resolved_at": resolved_at,
+        "investigation_steps": ["Inspect the path"],
+    }
+    route = {"interface": "eth0"}
+    baseline: dict[str, Any] = {"qdisc": [], "class": [], "filter_root": []}
+    return {
+        "profile": "latency",
+        "preflight": {
+            "branch": "netlink_denied_unknown_interface",
+            "target": {
+                "identity": {
+                    **IDENTITY,
+                    "sequence": 6,
+                    "observed_at": "2026-11-29T19:13:58.544977Z",
+                },
+                "probe": {},
+            },
+        },
+        "injection_started_monotonic": 436063.453,
+        "helper_status": {"route_before": route, "route_active": route},
+        "helper_cleanup": {
+            "cleanup_complete": True,
+            "cleanup_phase": "complete",
+            "route_before": route,
+            "route_after": route,
+            "prestate": baseline,
+            "restored_state": baseline,
+        },
+        "trigger_observation": {
+            "identity": {**IDENTITY, "sequence": 7, "observed_at": "2026-11-29T19:14:03.545185Z"},
+            "response_completed_monotonic": 436068.437,
+        },
+        "diagnosis_list_response_completed_monotonic": 436078.375,
+        "diagnosis_detail_response_completed_monotonic": 436078.390,
+        "diagnosis_detail": {
+            **resolved,
+            "status": "active",
+            "resolved_at": None,
+            "evidence_fresh": True,
+            "evidence_available": True,
+        },
+        "recovery_started_monotonic": 436078.734,
+        "recovery_deadline_monotonic": 436138.734,
+        "healthy_confirmations": [
+            {
+                "identity": {**IDENTITY, "sequence": seq, "observed_at": observed},
+                "response_completed_monotonic": completed,
+                "reference": {
+                    "response_completed_monotonic": reference,
+                    "admin_response_completed_monotonic": reference,
+                },
+            }
+            for seq, observed, completed, reference in samples
+        ],
+        "last_recovery_detail": {**resolved, "evidence_age_seconds": 10.958914},
+        "recovery_response_completed_monotonic": 436103.203,
+        "recovery_response_completed_utc": "2026-11-29T19:14:39.424322+00:00",
+        "reference_final": {
+            "response_completed_monotonic": 436103.234,
+            "admin_response_completed_monotonic": 436103.234,
+        },
+    }
+
+
+def replay_network_recovery(
+    monkeypatch: pytest.MonkeyPatch,
+    recorded: dict[str, Any],
+    result: dict[str, Any],
+    *,
+    case: str = "fresh",
+) -> dict[str, Any]:
+    opening = recorded["diagnosis_detail"]
+    late_detail = recorded["last_recovery_detail"]
+    incident = Incident.model_validate(
+        {name: late_detail[name] for name in Incident.model_fields if name in late_detail}
     )
-    monkeypatch.setattr(harness, "_assert_incident", lambda *args: None)
+    resolved_at = incident.resolved_at
+    assert resolved_at is not None
+    helper_status: dict[str, Any] = recorded["helper_status"]
+    helper_cleanup: dict[str, Any] = recorded["helper_cleanup"]
+    old_completion = recorded["recovery_response_completed_monotonic"]
+    deadline = recorded["recovery_deadline_monotonic"]
+    old_collector_time = incident.observed_at + timedelta(
+        seconds=late_detail["evidence_age_seconds"]
+    )
+    old_completion_utc = datetime.fromisoformat(recorded["recovery_response_completed_utc"])
+    clock = float(recorded["injection_started_monotonic"])
+    recovering = False
+    confirmations = deepcopy(recorded["healthy_confirmations"])
+    if case == "health_blocked":
+        for row in confirmations:
+            row["identity"]["observed_at"] = (
+                datetime.fromisoformat(row["identity"]["observed_at"]) + timedelta(seconds=11)
+            ).isoformat()
+            row["response_completed_monotonic"] += 11
+            row["reference"]["response_completed_monotonic"] += 11
+            row["reference"]["admin_response_completed_monotonic"] += 11
+    if case == "missing_third":
+        confirmations.pop()
+    remaining = iter(confirmations)
+    next_confirmation = next(remaining, None)
+    current_confirmation: dict[str, Any] | None = None
+    detail_polls = 0
+    final_sample_checks = 0
+
+    def sleep(seconds: float) -> None:
+        nonlocal clock
+        clock += seconds
 
     def helper(action: str, token: str, profile: str, duration: int) -> dict[str, Any]:
-        baseline: dict[str, Any] = {"qdisc": [], "class": [], "filter_root": []}
-        if action == "cleanup":
-            clock.value = 50
+        nonlocal clock, recovering
+        if action != "cleanup":
+            return helper_status
+        clock = recorded["recovery_started_monotonic"]
+        recovering = True
+        if case == "cleanup_failed":
+            raise TimeoutError("cleanup acknowledgement unavailable")
+        if case == "cleanup_unknown":
+            return {"cleanup_complete": True, "cleanup_phase": "complete"}
+        if case == "cleanup_empty":
             return {
-                "cleanup_complete": True,
-                "cleanup_phase": "complete",
-                "route_before": {"interface": "eth0"},
-                "route_after": {"interface": "eth0"},
-                "prestate": baseline,
-                "restored_state": baseline,
+                **helper_cleanup,
+                "route_before": {},
+                "route_after": {},
+                "prestate": {},
+                "restored_state": {},
             }
-        return {
-            "route_before": {"interface": "eth0"},
-            "route_active": {"interface": "eth0"},
-        }
-
-    harness.helper = helper
-    harness.surrogate = lambda: {"status_code": 200}
-    detail_calls = 0
+        return helper_cleanup
 
     def get(path: str, **params: Any) -> tuple[dict[str, Any], float, str]:
-        nonlocal detail_calls
+        nonlocal clock, detail_polls
         if path == "/diagnoses":
-            return (
-                {"diagnoses": [{"id": "incident", "resource": "ipv4:192.0.2.10"}]},
-                10,
-                "fixture",
-            )
-        detail_calls += 1
-        if detail_calls == 1:
-            return {"status": "active", "opening_evidence": {"probe": {}}}, 20, "fixture"
-        clock.value = 105
-        return {"status": "resolved"}, 105, "fixture"
+            clock = recorded["diagnosis_list_response_completed_monotonic"]
+            return {"diagnoses": [opening]}, clock, "fixture"
+        assert path == f"/diagnoses/{incident.id}"
+        if not recovering:
+            clock = recorded["diagnosis_detail_response_completed_monotonic"]
+            return opening, clock, "fixture"
+        detail_polls += 1
+        clock += 0.04
+        collector_time = old_collector_time + timedelta(seconds=clock - old_completion)
+        completed_utc = (old_completion_utc + timedelta(seconds=clock - old_completion)).isoformat()
+        if collector_time < resolved_at:
+            return opening, clock, completed_utc
+        detail = incident.view(collector_time, detail=True, reloaded=case == "stale_only")
+        if case == "unavailable":
+            detail["evidence_available"] = False
+        elif case == "wrong_id":
+            detail["id"] = "wrong-incident"
+        elif case == "wrong_node":
+            detail["node_id"] = "wrong-node"
+        elif case == "wrong_resource":
+            detail["resource"] = "ipv4:192.0.2.11"
+        elif case == "wrong_session":
+            detail["latest_evidence"]["agent_session_id"] = "wrong-session"
+        elif case == "late_detail":
+            clock = deadline + 0.001
+        return detail, clock, completed_utc
 
-    monkeypatch.setattr(harness, "_get", get)
+    def healthy(node: str, config: dict[str, Any]) -> dict[str, Any]:
+        nonlocal current_confirmation, next_confirmation
+        while next_confirmation and clock >= next_confirmation["response_completed_monotonic"]:
+            current_confirmation = next_confirmation
+            next_confirmation = next(remaining, None)
+        if current_confirmation is None:
+            raise ValueError("target temporarily lacks healthy telemetry")
+        return current_confirmation
+
+    def reference(config: dict[str, Any]) -> dict[str, Any]:
+        nonlocal clock, final_sample_checks
+        assert current_confirmation is not None
+        if current_confirmation is confirmations[-1]:
+            final_sample_checks += 1
+            if final_sample_checks == 2 and case == "late_reference":
+                clock = deadline + 0.001
+                return {
+                    "response_completed_monotonic": clock,
+                    "admin_response_completed_monotonic": clock,
+                }
+        observation: dict[str, Any] = current_confirmation["reference"]
+        return observation
+
+    def record(profile: str, phase: dict[str, Any]) -> None:
+        result.update(phase, detail_polls=detail_polls)
+
+    harness = NetworkHarness(
+        "http://api",
+        incident.node_id,
+        "reference",
+        incident.resource.removeprefix("ipv4:"),
+        "http://surrogate",
+        helper=helper,
+        surrogate=lambda: {"status_code": 200},
+        monotonic=lambda: clock,
+        recorder=record,
+    )
+    confirm = harness._healthy_confirmations
     monkeypatch.setattr(
         harness,
-        "_admin_and_reference",
-        lambda config: {
-            "response_completed_monotonic": 105,
-            "admin_response_completed_monotonic": 105,
-        },
+        "_healthy_confirmations",
+        lambda *args, **kwargs: confirm(*args, **kwargs) if recovering else [],
     )
-    phase = harness.run_phase("loss", CONFIG)
-    assert deadlines == [60, 110]
-    assert phase["recovery_deadline_monotonic"] == 110
-    assert phase["recovery_response_completed_monotonic"] == 105
-    assert phase["trigger_to_diagnosis_seconds"] == 10
+    monkeypatch.setattr(harness, "_preflight", lambda config: deepcopy(recorded["preflight"]))
+    monkeypatch.setattr(harness, "_incident_ids", lambda: set())
+    monkeypatch.setattr(
+        harness, "_qualifying_trigger", lambda *args: deepcopy(recorded["trigger_observation"])
+    )
+    monkeypatch.setattr(harness, "_get", get)
+    monkeypatch.setattr(harness, "_healthy", healthy)
+    monkeypatch.setattr(harness, "_admin_and_reference", reference)
+    monkeypatch.setattr("network_harness.time.sleep", sleep)
+    return harness.run_phase(recorded["profile"], opening["configuration"])
+
+
+@pytest.mark.parametrize("case", ["fresh", "health_blocked"])
+def test_network_recovery_retains_fresh_resolution_before_third_confirmation(
+    monkeypatch: pytest.MonkeyPatch,
+    recorded_network_recovery: dict[str, Any],
+    case: str,
+) -> None:
+    phase = replay_network_recovery(monkeypatch, recorded_network_recovery, {}, case=case)
+    detail = phase["last_recovery_detail"]
+    assert detail["evidence_fresh"] is True, detail["evidence_age_seconds"]
+    assert detail["evidence_available"] is True
+    assert phase["incident_id"] == detail["id"]
+    confirmations = phase["healthy_confirmations"]
+    assert [row["identity"]["sequence"] for row in confirmations] == [12, 13, 14]
+    assert phase["recovery_started_monotonic"] == 436078.734
+    assert phase["recovery_deadline_monotonic"] == 436138.734
+    assert (
+        phase["recovery_response_completed_monotonic"]
+        < confirmations[-1]["response_completed_monotonic"]
+    )
+    if case == "health_blocked":
+        assert (
+            phase["recovery_response_completed_monotonic"]
+            < confirmations[0]["response_completed_monotonic"]
+        )
+    completed = datetime.fromisoformat(phase["recovery_response_completed_utc"])
+    assert datetime.fromisoformat(detail["resolved_at"]) <= completed
+    assert phase["trigger_to_diagnosis_seconds"] == pytest.approx(9.953)
+
+
+@pytest.mark.parametrize(
+    ("case", "failure"),
+    [
+        ("stale_only", "did not resolve with fresh available evidence"),
+        ("unavailable", "did not resolve with fresh available evidence"),
+        ("wrong_id", "recovery detail incident ID mismatch"),
+        ("wrong_node", "recovery detail incident identity"),
+        ("wrong_resource", "recovery detail incident identity"),
+        ("wrong_session", "recovery evidence identity"),
+        ("late_detail", "recovery detail completed after deadline"),
+        ("missing_third", "healthy confirmations missed deadline"),
+        ("late_reference", "final recovery health response completed after deadline"),
+        ("cleanup_failed", "cleanup acknowledgement unavailable"),
+        ("cleanup_unknown", "helper did not prove exact cleanup restoration"),
+        ("cleanup_empty", "helper did not prove exact cleanup restoration"),
+    ],
+)
+def test_network_recovery_still_requires_all_evidence(
+    monkeypatch: pytest.MonkeyPatch,
+    recorded_network_recovery: dict[str, Any],
+    case: str,
+    failure: str,
+) -> None:
+    result: dict[str, Any] = {}
+    with pytest.raises(RuntimeError, match=failure):
+        replay_network_recovery(monkeypatch, recorded_network_recovery, result, case=case)
+    assert result["status"] == "failed"
+    if case.startswith("cleanup"):
+        assert result["detail_polls"] == 0
+    if case in {"missing_third", "late_reference"}:
+        assert result["last_recovery_detail"]["evidence_fresh"] is True
+    else:
+        assert "recovery_response_completed_monotonic" not in result
 
 
 def test_incident_assertion_binds_detail_and_opening_to_faulted_node() -> None:
@@ -578,6 +803,40 @@ def test_five_run_aggregate_rejects_profile_median_at_thirty(tmp_path: Path) -> 
     assert result["latency_phase_median_seconds"] == 30
     assert not result["phase_latency_acceptance"]
     assert result["phase_loss_acceptance"]
+
+
+@pytest.mark.parametrize("middle", [29.9, 30, 31])
+def test_five_run_aggregate_applies_strict_median_to_paired_maxima(
+    tmp_path: Path, middle: float
+) -> None:
+    paths = []
+    for index, (latency, loss) in enumerate([(40, 15), (26, 20), (21, 40), (22, middle), (23, 24)]):
+        attempt = {
+            "status": "passed",
+            "source_manifest": {"revision": "abc"},
+            "environment_metadata": {"label": "lab", "topology": "two-node"},
+            "scenario": {
+                "status": "passed",
+                "node": "node-a" if index % 2 == 0 else "node-b",
+                "reference_node": "node-b" if index % 2 == 0 else "node-a",
+                "target": "192.0.2.10",
+                "configuration": CONFIG,
+                "latency": {"status": "passed", "trigger_to_diagnosis_seconds": latency},
+                "loss": {"status": "passed", "trigger_to_diagnosis_seconds": loss},
+            },
+        }
+        path = tmp_path / f"paired-{index}.json"
+        path.write_text(__import__("json").dumps(attempt), encoding="utf-8")
+        paths.append(path)
+
+    result = aggregate(paths)
+    assert result["status"] == ("passed" if middle < 30 else "failed")
+    assert result["phase_latency_acceptance"] and result["phase_loss_acceptance"]
+    assert result["latency_phase_median_seconds"] == 23
+    assert result["loss_phase_median_seconds"] == 24
+    assert result["slower_per_run_seconds"] == [40, 26, 40, middle, 24]
+    assert result["slower_per_run_median_seconds"] == middle
+    assert result["slower_per_run_acceptance"] == (middle < 30)
 
 
 def test_single_complete_slow_run_is_retained_for_later_median(

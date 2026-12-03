@@ -37,7 +37,7 @@ Final readback verified the collector’s health and frozen configuration, ordin
 
 ## Retained evidence
 
-The evidence directory on the laptop is `%LOCALAPPDATA%/FleetDoctor/ticket15-local-20261129`. The [Ticket 15 checklist](15-chaos-measurement-validation.md) records the sequence of decisions and recoveries.
+The evidence archive on the laptop is `%LOCALAPPDATA%/FleetDoctor-archives/ticket-15-local-acceptance`. The paths below are inside `ticket15-local-evidence.zip` under `ticket15-local-20261129/`. The combined score and final health report also have standalone copies in the archive directory. That directory holds the historical AWS evidence archive, the compressed VM state, and both verified PostgreSQL dumps. The [Ticket 15 checklist](15-chaos-measurement-validation.md) records the sequence of decisions and recoveries.
 
 | Artifact | Evidence |
 | --- | --- |

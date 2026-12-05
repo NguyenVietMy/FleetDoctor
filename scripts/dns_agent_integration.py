@@ -80,6 +80,16 @@ def cadence_observations(scenario: dict[str, Any]) -> dict[str, Any]:
     return phases
 
 
+def startup_result(logs: str, marker: str) -> dict[str, Any]:
+    matches = [line.removeprefix(marker) for line in logs.splitlines() if line.startswith(marker)]
+    if len(matches) != 1:
+        raise RuntimeError(f"expected exactly one DNS startup record for {marker.strip()}")
+    result = json.loads(matches[0])
+    if not isinstance(result, dict):
+        raise RuntimeError(f"invalid DNS startup record for {marker.strip()}")
+    return result
+
+
 def absent(argv: list[str], expected: tuple[str, ...]) -> dict[str, Any]:
     result = run(argv, check=False, timeout=30)
     diagnostic = (result.stderr or "") + "\n" + (result.stdout or "")
@@ -222,7 +232,37 @@ def main() -> None:
                     names["authority"],
                 ]
             ).stdout.strip()
-            agent_commands: dict[str, list[str]] = {}
+            context_code = """import json,os,socket
+def socket_result(f,t=socket.SOCK_STREAM,p=0):
+ try:
+  s=socket.socket(f,t,p);s.close();return {'allowed':True,'errno':None}
+ except OSError as e:return {'allowed':False,'errno':e.errno}
+status={line.split(':',1)[0]:line.split(':',1)[1].strip() for line in open('/proc/self/status')}
+tmp=os.stat('/tmp')
+events={line.split()[0]:int(line.split()[1]) for line in open('/sys/fs/cgroup/memory.events') if len(line.split())==2}
+credential=os.stat('/run/credentials/ingest-token')
+print('fleetdoctor-dns-context '+json.dumps({'uid':os.getuid(),'gid':os.getgid(),'nnp':status['NoNewPrivs'],'cap_eff':status['CapEff'],'unix':socket_result(socket.AF_UNIX),'inet':socket_result(socket.AF_INET),'inet6':socket_result(socket.AF_INET6),'netlink':socket_result(socket.AF_NETLINK,socket.SOCK_RAW,0),'bluetooth':socket_result(31,socket.SOCK_RAW,0),'pids_current':open('/sys/fs/cgroup/pids.current').read().strip(),'pids_max':open('/sys/fs/cgroup/pids.max').read().strip(),'memory_current':open('/sys/fs/cgroup/memory.current').read().strip(),'memory_peak':open('/sys/fs/cgroup/memory.peak').read().strip(),'memory_max':open('/sys/fs/cgroup/memory.max').read().strip(),'memory_events':events,'resolver_readable':bool(open('/etc/resolv.conf').read(1)),'credential':{'uid':credential.st_uid,'gid':credential.st_gid,'mode':oct(credential.st_mode & 0o777),'readable':open('/run/credentials/ingest-token').read()!=''},'tmp':{'uid':tmp.st_uid,'gid':tmp.st_gid,'mode':oct(tmp.st_mode & 0o777),'writable':os.access('/tmp',os.W_OK)}}),flush=True)
+"""
+            local_stub_code = """import ipaddress,json
+from pathlib import Path
+from fleetdoctor.dns import DnsCollector,_local_addresses
+addresses=_local_addresses()
+if addresses is None: raise RuntimeError('restricted local address inventory unavailable')
+local=next((value for value in addresses if ipaddress.ip_address(value).version==4 and not ipaddress.ip_address(value).is_loopback),None)
+if local is None: raise RuntimeError('restricted nonloopback local address missing')
+path=Path('/tmp/fleetdoctor-local-resolver.conf')
+path.write_text('nameserver '+local+'\\n',encoding='ascii')
+value=DnsCollector(path).collect('baseline.fleetdoctor.test.','127.0.0.1')
+path.unlink()
+print('fleetdoctor-dns-stub '+json.dumps({'addresses':sorted(addresses),'selected_local':local,'query':value.query.model_dump(mode='json')}),flush=True)
+"""
+            # Probe the same sandbox before starting the agent. Extra Python processes
+            # inside the live container compete with collection for its 100 MiB limit.
+            startup_code = (
+                local_stub_code
+                + context_code
+                + "import sys\nos.execv(sys.executable, [sys.executable, '-m', 'fleetdoctor.agent'])\n"
+            )
             for suffix, node in (("a", "node-a"), ("b", "node-b")):
                 anchor = names[f"anchor-{suffix}"]
                 agent = names[f"agent-{suffix}"]
@@ -350,22 +390,10 @@ def main() -> None:
                     f"{resolver_path}:/etc/resolv.conf:ro",
                     image,
                     "/app/.venv/bin/python",
-                    "-m",
-                    "fleetdoctor.agent",
+                    "-c",
+                    startup_code,
                 ]
-                agent_commands[node] = command
                 run(command)
-                readable = run(
-                    [
-                        "docker",
-                        "exec",
-                        agent,
-                        "/app/.venv/bin/python",
-                        "-c",
-                        "from pathlib import Path;assert Path('/etc/resolv.conf').read_bytes();assert Path('/run/credentials/ingest-token').read_bytes()",
-                    ]
-                )
-                resolver_backing[suffix]["agent_readable"] = readable.returncode == 0
             healthy = wait_json(
                 api + "/nodes",
                 lambda value: (
@@ -383,44 +411,11 @@ def main() -> None:
                 node: runtime_stats(names[f"agent-{suffix}"])
                 for node, suffix in (("node-a", "a"), ("node-b", "b"))
             }
-            context_code = """import json,os,socket
-def socket_result(f,t=socket.SOCK_STREAM,p=0):
- try:
-  s=socket.socket(f,t,p);s.close();return {'allowed':True,'errno':None}
- except OSError as e:return {'allowed':False,'errno':e.errno}
-status={line.split(':',1)[0]:line.split(':',1)[1].strip() for line in open('/proc/self/status')}
-tmp=os.stat('/tmp')
-events={line.split()[0]:int(line.split()[1]) for line in open('/sys/fs/cgroup/memory.events') if len(line.split())==2}
-credential=os.stat('/run/credentials/ingest-token')
-print(json.dumps({'uid':os.getuid(),'gid':os.getgid(),'nnp':status['NoNewPrivs'],'cap_eff':status['CapEff'],'unix':socket_result(socket.AF_UNIX),'inet':socket_result(socket.AF_INET),'inet6':socket_result(socket.AF_INET6),'netlink':socket_result(socket.AF_NETLINK,socket.SOCK_RAW,0),'bluetooth':socket_result(31,socket.SOCK_RAW,0),'pids_current':open('/sys/fs/cgroup/pids.current').read().strip(),'pids_max':open('/sys/fs/cgroup/pids.max').read().strip(),'memory_current':open('/sys/fs/cgroup/memory.current').read().strip(),'memory_peak':open('/sys/fs/cgroup/memory.peak').read().strip(),'memory_max':open('/sys/fs/cgroup/memory.max').read().strip(),'memory_events':events,'credential':{'uid':credential.st_uid,'gid':credential.st_gid,'mode':oct(credential.st_mode & 0o777),'readable':open('/run/credentials/ingest-token').read()!=''},'tmp':{'uid':tmp.st_uid,'gid':tmp.st_gid,'mode':oct(tmp.st_mode & 0o777),'writable':os.access('/tmp',os.W_OK)}}))
-"""
-            local_stub_code = """import ipaddress,json
-from pathlib import Path
-from fleetdoctor.dns import DnsCollector,_local_addresses
-addresses=_local_addresses()
-if addresses is None: raise RuntimeError('restricted local address inventory unavailable')
-local=next((value for value in addresses if ipaddress.ip_address(value).version==4 and not ipaddress.ip_address(value).is_loopback),None)
-if local is None: raise RuntimeError('restricted nonloopback local address missing')
-path=Path('/tmp/fleetdoctor-local-resolver.conf')
-path.write_text('nameserver '+local+'\\n',encoding='ascii')
-value=DnsCollector(path).collect('baseline.fleetdoctor.test.','127.0.0.1')
-path.unlink()
-print(json.dumps({'addresses':sorted(addresses),'selected_local':local,'query':value.query.model_dump(mode='json')}))
-"""
             service_context: dict[str, Any] = {}
             for node, suffix in (("node-a", "a"), ("node-b", "b")):
-                context = json.loads(
-                    run(
-                        [
-                            "docker",
-                            "exec",
-                            names[f"agent-{suffix}"],
-                            "/app/.venv/bin/python",
-                            "-c",
-                            context_code,
-                        ]
-                    ).stdout
-                )
+                logs = run(["docker", "logs", names[f"agent-{suffix}"]]).stdout
+                context = startup_result(logs, "fleetdoctor-dns-context ")
+                local_stub = startup_result(logs, "fleetdoctor-dns-stub ")
                 if not (
                     context["uid"] == context["gid"] == 10001
                     and context["nnp"] == "1"
@@ -437,24 +432,13 @@ print(json.dumps({'addresses':sorted(addresses),'selected_local':local,'query':v
                     and context["memory_max"] == str(100 * 1024 * 1024)
                     and context["memory_events"].get("oom", 0) == 0
                     and context["memory_events"].get("oom_kill", 0) == 0
+                    and context["resolver_readable"] is True
                     and context["credential"]
                     == {"uid": 0, "gid": 10001, "mode": "0o440", "readable": True}
                     and context["tmp"]
                     == {"uid": 10001, "gid": 10001, "mode": "0o700", "writable": True}
                 ):
                     raise RuntimeError(f"DNS agent service restrictions mismatch: {context}")
-                local_stub = json.loads(
-                    run(
-                        [
-                            "docker",
-                            "exec",
-                            names[f"agent-{suffix}"],
-                            "/app/.venv/bin/python",
-                            "-c",
-                            local_stub_code,
-                        ]
-                    ).stdout
-                )
                 if (
                     local_stub["query"]["status"] != "unavailable"
                     or local_stub["query"]["error"] != "unknown_node_local_caching_stub"
@@ -462,6 +446,7 @@ print(json.dumps({'addresses':sorted(addresses),'selected_local':local,'query':v
                     raise RuntimeError(
                         f"restricted nonloopback local stub was queried directly: {local_stub}"
                     )
+                resolver_backing[suffix]["agent_readable"] = context["resolver_readable"]
                 context["restricted_local_stub_detection"] = local_stub
                 service_context[node] = context
             unit = (ROOT / "deploy/fleetdoctor-agent.service").read_text(encoding="utf-8")
@@ -529,18 +514,10 @@ print(json.dumps({'addresses':sorted(addresses),'selected_local':local,'query':v
             runtime: dict[str, Any] = {}
             for node, suffix in (("node-a", "a"), ("node-b", "b")):
                 inspect = json.loads(run(["docker", "inspect", names[f"agent-{suffix}"]]).stdout)[0]
-                identity = run(
-                    [
-                        "docker",
-                        "exec",
-                        names[f"agent-{suffix}"],
-                        "/app/.venv/bin/python",
-                        "-c",
-                        "import json,os;print(json.dumps({'uid':os.getuid(),'gid':os.getgid()}))",
-                    ]
-                )
+                if inspect["Config"]["User"] != "10001:10001":
+                    raise RuntimeError(f"{node} agent container user changed")
                 runtime[node] = {
-                    "identity": json.loads(identity.stdout),
+                    "identity": {key: service_context[node][key] for key in ("uid", "gid")},
                     "cap_drop": inspect["HostConfig"]["CapDrop"],
                     "security_opt": inspect["HostConfig"]["SecurityOpt"],
                     "readonly_rootfs": inspect["HostConfig"]["ReadonlyRootfs"],
@@ -567,6 +544,7 @@ print(json.dumps({'addresses':sorted(addresses),'selected_local':local,'query':v
                 },
                 actual_cadence=cadence,
                 service_context=service_context,
+                service_context_source="same-container startup before exec of ordinary agent",
                 invalid_resolver=invalid_resolver,
             )
         except BaseException as exc:

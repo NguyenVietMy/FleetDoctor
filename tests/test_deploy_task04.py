@@ -6,6 +6,7 @@ import tarfile
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+from zipfile import ZipFile, ZipInfo
 
 import deploy_lab
 import pytest
@@ -26,12 +27,71 @@ class ArchiveObserved(RuntimeError):
     pass
 
 
+@pytest.mark.parametrize("failure", [None, "digest", "source"])
+def test_stage_linux_wheel_from_coordinator(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, failure: str | None
+) -> None:
+    root = tmp_path / "repo"
+    write_release_fixture(root, b"#!/bin/bash\n")
+    (root / "src/fleetdoctor/agent.py").write_bytes(b"# deployment checkout\r\n")
+    wheel = tmp_path / "fleetdoctor-0.1.0-py3-none-linux_x86_64.whl"
+    with ZipFile(wheel, "w") as package:
+        package.writestr(
+            "fleetdoctor-0.1.0.dist-info/WHEEL",
+            "Wheel-Version: 1.0\nRoot-Is-Purelib: false\nTag: py3-none-linux_x86_64\n",
+        )
+        package.writestr(
+            "fleetdoctor/agent.py",
+            b"# stale checkout\r\n" if failure == "source" else b"# deployment checkout\r\n",
+        )
+        for name in ("controller", "journal"):
+            member = ZipInfo(f"fleetdoctor/_agent_artifacts/{name}")
+            member.create_system = 3
+            member.external_attr = 0o100755 << 16
+            package.writestr(member, name)
+        package.writestr("fleetdoctor/_agent_artifacts/schemas/manifest.json", "{}")
+    digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+    stage = tmp_path / "stage"
+    stage.mkdir()
+    monkeypatch.setattr(deploy_lab, "ROOT", root)
+
+    def export_requirements(argv: list[str]) -> None:
+        assert failure is None
+        assert argv[:2] == ["uv", "export"]
+        Path(argv[-1]).write_bytes(b"")
+
+    monkeypatch.setattr(deploy_lab, "command", export_requirements)
+    if failure is not None:
+        expected = "SHA256 differs" if failure == "digest" else "source differs"
+        with pytest.raises(ValueError, match=expected):
+            deploy_lab.stage_release(stage, wheel, "0" * 64 if failure == "digest" else digest)
+        assert not (stage / "release.tgz").exists()
+        return
+
+    archive, release = deploy_lab.stage_release(stage, wheel, digest.upper())
+    assert release["agent_build"] == "linux-native"
+    assert release["wheel_sha256"] == digest
+    with tarfile.open(archive, "r:gz") as tar:
+        assert "hatch_build.py" in tar.getnames()
+        archived_wheel = tar.extractfile(wheel.name)
+        manifest = tar.extractfile("wheel.sha256")
+        assert archived_wheel is not None and archived_wheel.read() == wheel.read_bytes()
+        assert manifest is not None and manifest.read() == f"{digest}  {wheel.name}\n".encode()
+
+
 def write_release_fixture(root: Path, install_script: bytes) -> None:
     (root / "deploy").mkdir(parents=True)
     (root / "deploy/install-agent.sh").write_bytes(install_script)
     (root / "src/fleetdoctor").mkdir(parents=True)
     (root / "monitoring").mkdir()
-    for name in ("pyproject.toml", "uv.lock", "compose.yaml", "Dockerfile", ".dockerignore"):
+    for name in (
+        "pyproject.toml",
+        "uv.lock",
+        "hatch_build.py",
+        "compose.yaml",
+        "Dockerfile",
+        ".dockerignore",
+    ):
         (root / name).write_text(name + "\n", encoding="utf-8", newline="\n")
 
 
@@ -94,6 +154,7 @@ def run_release_packaging(
         "argv",
         [
             "deploy_lab.py",
+            "--portable-agent",
             "--env",
             str(env),
             "--source-freeze",
@@ -187,6 +248,7 @@ def test_source_drift_aborts_before_inventory_or_remote_commands(
         "argv",
         [
             "deploy_lab.py",
+            "--portable-agent",
             "--env",
             str(tmp_path / "unused.env"),
             "--source-freeze",

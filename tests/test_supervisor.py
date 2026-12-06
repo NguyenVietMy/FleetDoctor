@@ -2,15 +2,18 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import struct
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 import pytest
 
 import fleetdoctor.supervisor as supervisor_module
+from fleetdoctor.cpu import CpuCollector
 from fleetdoctor.network import _group_members, _proc_identity
 from fleetdoctor.schema import (
     CpuObservation,
@@ -118,7 +121,7 @@ def partial_result_body(conn: Any) -> None:
 
 
 class DiagnosticCpuCollector:
-    def collect(self, _configured: tuple[int, ...]) -> CpuObservation:
+    def collect(self, _configured: tuple[int, ...], **_kwargs: Any) -> CpuObservation:
         return CpuObservation(errors=["production_peer"])
 
 
@@ -196,6 +199,19 @@ def production_dns_oversize_worker(conn: Any) -> None:
 
 def production_io_stall_worker(conn: Any) -> None:
     _production_target(conn, CompletedDnsCollector, StalledIoCollector)
+
+
+class SlowCpuHostReader(CpuCollector):
+    def _read(self, path: Path) -> str:
+        if path.name == "loadavg":
+            time.sleep(0.75)
+        return super()._read(path)
+
+
+def delayed_cpu_host_worker(conn: Any) -> None:
+    supervisor_module.__dict__["CpuCollector"] = SlowCpuHostReader
+    supervisor_module.__dict__["IoCollector"] = StalledIoCollector
+    supervisor_module._supervisor_worker(conn)
 
 
 def partial_dns_result_worker(conn: Any) -> None:
@@ -555,6 +571,39 @@ def test_partial_startup_frame_honors_parent_deadline_and_reaps_owned_process(ta
     assert _proc_identity(pid) is None
 
 
+@pytest.mark.skipif(os.name != "posix", reason="Linux process group and stop signals")
+def test_default_supervisor_execs_the_collector_and_reaps_a_stalled_worker() -> None:
+    supervisor = CollectionSupervisor()
+    try:
+        assert supervisor.wait_ready(SPAWN_READY_TIMEOUT)
+        pid = supervisor.pgid
+        assert pid is not None
+        command = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        assert command[1:4] == [b"-P", b"-m", b"fleetdoctor.supervisor"]
+        os.kill(pid, signal.SIGSTOP)
+        started = time.monotonic()
+        result = supervisor.collect_all(
+            uuid4(),
+            uuid4(),
+            0,
+            ("/",),
+            (),
+            (),
+            (),
+            "unavailable",
+            None,
+            "watch_unavailable",
+            None,
+            budget=1.0,
+        )
+        assert time.monotonic() - started < 1.0
+        assert result.cpu.errors == ["collection_supervisor_timeout"]
+        assert supervisor.process is None and not supervisor.stuck
+        assert _group_members(pid) == {}
+    finally:
+        supervisor.close()
+
+
 @pytest.mark.skipif(os.name != "posix", reason="real multiprocessing pipe fd semantics")
 @pytest.mark.parametrize("target", [partial_result_header, partial_result_body])
 def test_partial_result_frame_preserves_valid_fact_and_reaps_owned_group(target: Any) -> None:
@@ -720,6 +769,26 @@ def test_production_io_stall_preserves_every_completed_peer_within_three_seconds
     assert result.dns is not None
     assert result.dns.query.error == "completed_dns_peer"
     assert result.io.errors == ["collection_supervisor_timeout"]
+    assert supervisor.process is None and not supervisor.stuck
+    assert _group_members(pgid) == {}
+
+
+@pytest.mark.skipif(os.name != "posix", reason="real Linux procfs and supervisor process group")
+def test_delayed_cpu_host_read_preserves_fd_probe_and_peers_before_parent_deadline() -> None:
+    supervisor = CollectionSupervisor(target=delayed_cpu_host_worker)
+    assert supervisor.wait_ready(SPAWN_READY_TIMEOUT)
+    pgid = supervisor.pgid
+    assert pgid is not None
+    started = time.monotonic()
+    result = supervisor.collect_all(
+        uuid4(), uuid4(), 0, ("/",), (pgid,), (), (), "unavailable", None, "watch_unavailable", None
+    )
+    assert time.monotonic() - started < 3.0
+    assert result.filesystems[0].total_bytes is not None
+    assert result.cpu.scanned_processes > 0
+    assert any(item.identity.pid == pgid for item in result.cpu.processes)
+    fd = next(item for item in result.fd.observations if item.identity.pid == pgid)
+    assert fd.configured and fd.status == "present" and fd.descriptor_count is not None
     assert supervisor.process is None and not supervisor.stuck
     assert _group_members(pgid) == {}
 

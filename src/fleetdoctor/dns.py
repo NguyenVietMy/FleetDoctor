@@ -8,19 +8,16 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 from urllib.parse import urlsplit
 from uuid import UUID
 
-import dns.exception
-import dns.message
-import dns.rcode
-import dns.resolver
-from pydantic import ValidationError
+from pydantic_core import ValidationError
 
+from fleetdoctor.agent_state import StateSlot
 from fleetdoctor.network import _run_bounded
 from fleetdoctor.schema import (
     DnsBaselineObservation,
@@ -29,6 +26,9 @@ from fleetdoctor.schema import (
     NetworkProbeObservation,
     ResolverSnapshot,
 )
+
+if TYPE_CHECKING:
+    import dns.resolver
 
 RESOLV_CONF = Path("/etc/resolv.conf")
 MAX_RESOLV_CONF = 32 * 1024
@@ -377,6 +377,9 @@ def _local_addresses() -> set[str] | None:
 
 
 def _measured_no_nameservers(exc: dns.resolver.NoNameservers) -> str | None:
+    import dns.message
+    import dns.rcode
+
     errors = getattr(exc, "kwargs", {}).get("errors")
     if not isinstance(errors, list) or not errors:
         return None
@@ -397,6 +400,9 @@ def _measured_no_nameservers(exc: dns.resolver.NoNameservers) -> str | None:
 
 
 def _direct_query(hostname: str, nameservers: list[str]) -> DnsQueryObservation:
+    import dns.exception
+    import dns.resolver
+
     resolver = dns.resolver.Resolver(configure=False)
     resolver.nameservers = nameservers
     resolver.search = []
@@ -458,8 +464,9 @@ def _direct_query(hostname: str, nameservers: list[str]) -> DnsQueryObservation:
 
 
 class DnsCollector:
-    def __init__(self, resolv_conf: Path = RESOLV_CONF) -> None:
+    def __init__(self, resolv_conf: Path = RESOLV_CONF, *, native: bool = False) -> None:
         self.resolv_conf = resolv_conf
+        self.native = native
 
     def collect(self, hostname: str | None, direct_ip_target: str | None) -> DnsObservation:
         started = time.monotonic()
@@ -472,6 +479,10 @@ class DnsCollector:
             first = _read_resolver(self.resolv_conf)
         except (ValueError, ValidationError) as exc:
             return DnsObservation.unavailable(hostname, direct_ip_target, str(exc)[:128])
+        direct_query = _direct_query
+        if self.native:
+            from fleetdoctor.lean_dns import direct_query
+
         query = (
             _resolved_query(hostname)
             if first.snapshot.known_systemd_stub
@@ -484,7 +495,7 @@ class DnsCollector:
             if any(ipaddress.ip_address(value).is_loopback for value in first.snapshot.nameservers)
             or (local := _local_addresses()) is None
             or any(value in local for value in first.snapshot.nameservers)
-            else _direct_query(hostname, first.snapshot.nameservers)
+            else direct_query(hostname, first.snapshot.nameservers)
         )
         if not _same_resolver(first, self.resolv_conf):
             return DnsObservation.unavailable(
@@ -500,13 +511,15 @@ class DnsCollector:
         )
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class _StoredBaseline:
-    encoded: bytes
+    encoded: bytes | None
     captured_monotonic: float
     observed_at: datetime
     sequence: int
     median_rtt_ms: float
+    size: int
+    slot: int | None = None
 
 
 class DnsBaselineHistory:
@@ -514,9 +527,79 @@ class DnsBaselineHistory:
 
     def __init__(self) -> None:
         self._scope: tuple[str, UUID, UUID, str, str] | None = None
-        self._items: dict[tuple[str, str, int], _StoredBaseline] = {}
+        self._items: dict[int, _StoredBaseline] = {}
         self._serialized_bytes = 0
         self.coverage_complete = True
+        self._checkpoint: StateSlot | None = None
+        self._committed_slots = 0
+
+    def _record_slot(self, index: int) -> StateSlot:
+        assert self._checkpoint is not None
+        capacity = 2 * MAX_BASELINE_BYTES + 256
+        offset = self._checkpoint.offset + 2 * (16 + self._checkpoint.capacity)
+        return StateSlot(self._checkpoint.fd, offset + index * 2 * (16 + capacity), capacity)
+
+    def enable_checkpoint(self, fd: int, offset: int) -> None:
+        self._checkpoint = StateSlot(fd, offset, 32 * 1024)
+        saved = self._checkpoint.load()
+        if not saved or saved["scope"] is None:
+            return
+        node, boot, session, hostname, target = saved["scope"]
+        self._scope = (node, UUID(boot), UUID(session), hostname, target)
+        self.coverage_complete = saved["complete"]
+        for sequence, index in saved["slots"]:
+            encoded, captured, observed, rtt = self._record_slot(index).load()
+            size = len(encoded.encode())
+            self._items[sequence] = _StoredBaseline(
+                None, captured, datetime.fromisoformat(observed), sequence, rtt, size, index
+            )
+            self._committed_slots |= 1 << index
+            self._serialized_bytes += size
+
+    def _save_checkpoint(self) -> None:
+        if self._checkpoint is None:
+            return
+        # A slot from the previous committed index remains reserved until the
+        # new index is durable, even if its baseline expired or the scope changed.
+        unused = (
+            index for index in range(MAX_BASELINES + 1) if not self._committed_slots & (1 << index)
+        )
+        committed = 0
+        retained: list[tuple[int, int]] = []
+        stored: list[tuple[int, int]] = []
+        for key, item in self._items.items():
+            index = item.slot
+            if index is None:
+                assert item.encoded is not None
+                index = next(unused)
+                self._record_slot(index).save(
+                    (
+                        item.encoded.decode(),
+                        item.captured_monotonic,
+                        item.observed_at.isoformat(),
+                        item.median_rtt_ms,
+                    )
+                )
+                stored.append((key, index))
+            retained.append((item.sequence, index))
+            committed |= 1 << index
+        self._checkpoint.save(
+            {
+                "scope": [str(value) for value in self._scope] if self._scope else None,
+                "complete": self.coverage_complete,
+                "slots": retained,
+            }
+        )
+        self._committed_slots = committed
+        for key, index in stored:
+            self._items[key] = replace(self._items[key], encoded=None, slot=index)
+
+    def _baseline_bytes(self, item: _StoredBaseline) -> bytes:
+        if item.encoded is not None:
+            return item.encoded
+        assert item.slot is not None
+        encoded, *_ = self._record_slot(item.slot).load()
+        return str(encoded).encode()
 
     @property
     def count(self) -> int:
@@ -547,6 +630,7 @@ class DnsBaselineHistory:
             self._scope = None
             self._clear()
             self.coverage_complete = True
+            self._save_checkpoint()
             return observation
         scope = (
             node_id,
@@ -559,16 +643,16 @@ class DnsBaselineHistory:
             self._scope = scope
             self._clear()
             self.coverage_complete = True
-        retained: dict[tuple[str, str, int], _StoredBaseline] = {}
+        expired = []
         for key, item in self._items.items():
             wire_age = (observed_at - item.observed_at).total_seconds()
-            if (
+            if not (
                 0 <= wire_age <= MAX_BASELINE_AGE_SECONDS
                 and 0 <= now_mono - item.captured_monotonic <= MAX_BASELINE_AGE_SECONDS
             ):
-                retained[key] = item
-        self._items = retained
-        self._serialized_bytes = sum(len(item.encoded) for item in retained.values())
+                expired.append(key)
+        for key in expired:
+            self._serialized_bytes -= self._items.pop(key).size
         candidate_error = None
         if (
             observation.query.status == "success"
@@ -598,19 +682,19 @@ class DnsBaselineHistory:
                 encoded = candidate.model_dump_json().encode("utf-8")
                 if len(encoded) > MAX_BASELINE_BYTES:
                     raise ValueError("baseline_candidate_oversize")
-                key = (str(boot_id), str(agent_session_id), sequence)
-                if key not in self._items:
-                    self._items[key] = _StoredBaseline(
+                if sequence not in self._items:
+                    self._items[sequence] = _StoredBaseline(
                         encoded,
                         now_mono,
                         observed_at,
                         sequence,
                         direct_ip_probe.median_rtt_ms,
+                        len(encoded),
                     )
                     self._serialized_bytes += len(encoded)
                     while len(self._items) > MAX_BASELINES:
-                        oldest = min(self._items, key=lambda item: self._items[item].sequence)
-                        self._serialized_bytes -= len(self._items.pop(oldest).encoded)
+                        oldest = min(self._items)
+                        self._serialized_bytes -= self._items.pop(oldest).size
                         self.coverage_complete = False
             except (AssertionError, ValueError, ValidationError) as exc:
                 candidate_error = str(exc)[:128] or type(exc).__name__
@@ -620,12 +704,13 @@ class DnsBaselineHistory:
             default=None,
         )
         baseline = (
-            DnsBaselineObservation.model_validate_json(selected.encoded)
+            DnsBaselineObservation.model_validate_json(self._baseline_bytes(selected))
             if selected is not None
             else None
         )
         if self.serialized_bytes > MAX_HISTORY_BYTES:
             raise RuntimeError("DNS baseline history exceeded its serialized byte bound")
+        self._save_checkpoint()
         update = observation.model_dump(mode="python")
         update.update(
             baseline=baseline,

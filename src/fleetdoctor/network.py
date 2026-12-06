@@ -20,8 +20,9 @@ from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urlsplit
 
-from pydantic import ValidationError
+from pydantic_core import ValidationError
 
+from fleetdoctor.native_client import spawn_probe
 from fleetdoctor.schema import (
     InterfaceNetworkObservation,
     NetworkObservation,
@@ -229,12 +230,7 @@ def _run_bounded(
 ) -> tuple[int | None, str, str, str | None]:
     """Run in the worker's process group with a hard time and memory bound."""
     try:
-        process = subprocess.Popen(
-            argv,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            env={**os.environ, "LC_ALL": "C"},
-        )
+        process = spawn_probe(argv, env={**os.environ, "LC_ALL": "C"})
     except FileNotFoundError:
         return None, "", "", "tool_missing"
     except PermissionError:
@@ -461,7 +457,8 @@ def _bounded_network_observation(
 
 
 class NetworkCollector:
-    def __init__(self) -> None:
+    def __init__(self, *, native: bool = False) -> None:
+        self.native = native
         self.previous_tcp: tuple[str, float, int] | None = None
         self.previous_interfaces: dict[tuple[str, int], tuple[str, float, dict[str, int]]] = {}
 
@@ -480,9 +477,15 @@ class NetworkCollector:
         else:
             target_key = target
             deadline = started + 2.7
-            route_before = _route(target, min(0.25, max(0.01, deadline - time.monotonic())))
-            probe = _ping(target, min(2.1, max(0.01, deadline - time.monotonic())))
-            route_after = _route(target, min(0.25, max(0.01, deadline - time.monotonic())))
+            if self.native:
+                from fleetdoctor.linux_network import datagram_ping, netlink_route
+
+                route, ping = netlink_route, datagram_ping
+            else:
+                route, ping = _route, _ping
+            route_before = route(target, min(0.25, max(0.01, deadline - time.monotonic())))
+            probe = ping(target, min(2.1, max(0.01, deadline - time.monotonic())))
+            route_after = route(target, min(0.25, max(0.01, deadline - time.monotonic())))
         if route_before[:2] == route_after[:2] and route_before[0] is not None:
             probe = probe.model_copy(
                 update={

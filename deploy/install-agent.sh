@@ -4,6 +4,13 @@ agent_env=${1:?private agent env path required}
 ingest_token=${2:?private token path required}
 trap 'rm -f -- "$agent_env" "$ingest_token"' EXIT
 cd /opt/fleetdoctor/current
+mapfile -t wheel_manifest < wheel.sha256
+wheel_entry='^[[:xdigit:]]{64} [ *](fleetdoctor-[A-Za-z0-9_.+-]+\.whl)$'
+if [[ ${#wheel_manifest[@]} -ne 1 ]] || [[ ! ${wheel_manifest[0]} =~ $wheel_entry ]]; then
+    echo "wheel.sha256 must authorize exactly one FleetDoctor wheel" >&2
+    exit 1
+fi
+wheel=${BASH_REMATCH[1]}
 sha256sum --check --strict wheel.sha256
 if ! command -v ping >/dev/null || ! command -v ip >/dev/null || ! command -v tc >/dev/null || ! command -v sysctl >/dev/null; then
     if command -v dnf >/dev/null; then
@@ -22,7 +29,7 @@ command -v tc >/dev/null
 command -v sysctl >/dev/null
 python3.11 -m venv /opt/fleetdoctor/venv
 /opt/fleetdoctor/venv/bin/pip install --require-hashes -r requirements.txt
-/opt/fleetdoctor/venv/bin/pip install --force-reinstall --no-deps --no-build-isolation ./*.whl
+/opt/fleetdoctor/venv/bin/pip install --force-reinstall --no-deps --no-build-isolation "./$wheel"
 install -m 0600 "$agent_env" /etc/fleetdoctor/agent.env
 install -m 0600 "$ingest_token" /etc/fleetdoctor/ingest-token
 rm "$agent_env" "$ingest_token"

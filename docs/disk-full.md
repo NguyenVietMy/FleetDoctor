@@ -10,12 +10,12 @@ Use `df -B1 -- /var/lib/fleetdoctor/chaos/disk`, `df -i`, `findmnt`, known-workl
 
 ## Retained lab deployment
 
-Use the exact IDs in `C:/Users/VietM/.fleetdoctor/task01-20261011-010631/instances.json`, AWS profile `fleetdoctor`, and the verified SSH key. All existing secrets remain private. Upgrade the retained env once, before deployment:
+Use the exact IDs in `C:/Users/VietM/.fleetdoctor/task01-20261011-010631/instances.json`, AWS profile `fleetdoctor`, and the verified SSH key. Use the wheel and digest from the [Linux lab build procedure](aws-lab.md#deploy-and-view). All existing secrets remain private. Upgrade the retained env once, before deployment:
 
 ```text
 uv run python scripts/upgrade_env.py <retained-lab.env> --disk
 uv run python scripts/lab.py start --profile fleetdoctor --inventory C:/Users/VietM/.fleetdoctor/task01-20261011-010631/instances.json
-uv run python scripts/deploy_lab.py --profile fleetdoctor --inventory C:/Users/VietM/.fleetdoctor/task01-20261011-010631/instances.json --env <retained-lab.env> --key C:/Users/VietM/.ssh/fleetdoctor
+uv run --locked python scripts/deploy_lab.py --agent-wheel <linux-agent.whl> --agent-wheel-sha256 <wheel-sha256> --profile fleetdoctor --inventory C:/Users/VietM/.fleetdoctor/task01-20261011-010631/instances.json --env <retained-lab.env> --key C:/Users/VietM/.ssh/fleetdoctor
 ```
 
 The upgrade preserves every existing secret/setting, adds a private random Grafana reader password and the two filesystem paths if absent, writes atomically with private permissions, and is idempotent. If a filesystem setting already exists it is preserved; explicitly configure `FLEETDOCTOR_FILESYSTEMS='/,/var/lib/fleetdoctor/chaos/disk'` for this scenario. Do not regenerate the retained env. On Windows keep this file in the existing private user directory (POSIX modes alone do not establish Windows ACLs).

@@ -3,7 +3,7 @@ FROM python:3.12-slim AS base
 RUN apt-get update && apt-get install -y --no-install-recommends iproute2 iputils-ping procps && rm -rf /var/lib/apt/lists/*
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
-COPY pyproject.toml uv.lock ./
+COPY pyproject.toml uv.lock hatch_build.py ./
 COPY src ./src
 RUN uv sync --locked --extra collector --no-dev
 RUN groupadd --gid 10001 fleetdoctor && useradd --uid 10001 --gid 10001 --create-home fleetdoctor

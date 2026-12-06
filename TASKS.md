@@ -23,7 +23,7 @@ Approved breakdown: 19 slices. Ticket numbers below are sequential; the discussi
 | 13 | 12 | [DistributedKVStore investigation](.scratch/fleetdoctor/issues/13-distributedkvstore-investigation.md) | Implemented; bounded AWS trace verified; Ticket18/owner verification separate | 05, 06, 08, 09, 11 |
 | 14 | 13A | [Full CI validation](.scratch/fleetdoctor/issues/14-full-ci-validation.md) | Released at `1b34a5d1`; retained main CI run `43136058442` passed | 04, 05, 06, 07, 08, 10, 11, 12 |
 | 15 | 13B | [Chaos measurement validation](.scratch/fleetdoctor/issues/15-chaos-measurement-validation.md) | Campaign implementation locally verified; native/service proof, publication and AWS acceptance pending | 14 |
-| 16 | 13C | [Healthy baseline and agent overhead](.scratch/fleetdoctor/issues/16-healthy-baseline-and-agent-overhead.md) | Not started; blocked | 14 |
+| 16 | 13C | [Healthy baseline and agent overhead](.scratch/fleetdoctor/issues/16-healthy-baseline-and-agent-overhead.md) | Complete. The corrected agent passed its locale regression and the 3,606-second healthy run on both nodes with zero new incidents. CPU and peak service RSS were within limits. [Report](docs/healthy-baseline-remediation.md) | 14 |
 | 17 | 13D | [Postmortem verification](.scratch/fleetdoctor/issues/17-postmortem-verification.md) | Not started; blocked | 15 |
 | 18 | 13E | [KV tracing verification](.scratch/fleetdoctor/issues/18-kv-tracing-verification.md) | Not started; blocked | 13 |
 | 19 | 13F | [Final delivery verification](.scratch/fleetdoctor/issues/19-final-delivery-verification.md) | Not started; blocked | 16, 17, 18 |

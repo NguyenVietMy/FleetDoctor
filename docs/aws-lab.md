@@ -23,15 +23,46 @@ State remains local and untracked. Preserve it privately; it is needed to clean 
 
 ## Deploy and view
 
+The Linux x86-64 lab uses the native agent wheel. Build it from the deployment checkout on Linux with Python, uv, a C compiler and the lab's static libcurl toolchain. Use the measured build configuration and a glibc baseline compatible with the nodes. On a Windows coordinator, run the build in an x86-64 WSL distribution from the same checkout under `/mnt/c`. Put the wheel on the Windows-accessible filesystem and pass its Windows path to the deployer. Building and deploying from the same checkout preserves the exact source bytes, including line endings.
+
+The installed native launcher defaults to one glibc allocator arena, two cached chunks per size class, and a 65,536-byte trim threshold. Explicit `GLIBC_TUNABLES` values take precedence for their keys. `glibc.malloc.arena_test`, `MALLOC_ARENA_MAX`, and `MALLOC_ARENA_TEST` also take precedence over the arena default. `MALLOC_TRIM_THRESHOLD_` takes precedence over the trim default. An explicitly empty `GLIBC_TUNABLES` leaves all allocator defaults to the local runtime.
+
+For a WSL build, set a Linux project environment before running the build:
+
+```sh
+export UV_PROJECT_ENVIRONMENT="$HOME/.local/share/fleetdoctor/lab-build-venv"
+```
+
+Build and record the wheel digest from the Linux shell:
+
+```sh
+uv run --locked python scripts/build_agent_wheel.py --curl-config /path/to/lab/curl-config --out-dir /path/to/new/wheel-directory
+sha256sum /path/to/new/wheel-directory/fleetdoctor-*-py3-none-linux_x86_64.whl
+```
+
+If a measured wheel already exists, use its path and SHA256 from the verification receipt. In PowerShell, use a separate project environment for the coordinator:
+
+```powershell
+$env:UV_PROJECT_ENVIRONMENT = Join-Path $env:LOCALAPPDATA 'FleetDoctor\lab-coordinator-venv'
+```
+
+To assemble and inspect the same release locally from PowerShell or Linux, run the stager with a new output directory:
+
+```text
+uv run --locked python scripts/deploy_lab.py --agent-wheel <linux-agent.whl> --agent-wheel-sha256 <wheel-sha256> --stage-only <new-stage-directory>
+```
+
 Generate secrets with the **monitor's private IP** from Terraform output. For a Task04 run, an independent coordinator first freezes the approved checkout with `audit.py freeze`; that JSON binds the repository, baseline, HEAD, tree, plan hash, changed-file inventory, every inventoried file hash, diff hash and aggregate hash. Keep the freeze and all command outputs private and outside the checkout. Then deploy with the required source gate:
 
 ```text
 uv run python scripts/create_env.py <external-path>/lab.env --collector-ip <monitor-private-ip>
-uv run python scripts/deploy_lab.py --profile fleetdoctor --inventory <retained-inventory> --key <retained-key> --env <external-path>/lab.env --source-freeze <approved-source-freeze.json> --approved-plan-sha256 <approved-plan-sha256> --output <unique-deploy.json>
+uv run --locked python scripts/deploy_lab.py --agent-wheel <linux-agent.whl> --agent-wheel-sha256 <wheel-sha256> --profile fleetdoctor --inventory <retained-inventory> --key <retained-key> --env <external-path>/lab.env --source-freeze <approved-source-freeze.json> --approved-plan-sha256 <approved-plan-sha256> --output <unique-deploy.json>
 uv run python scripts/lab.py show
 ```
 
-The deployer validates every file in the approved freeze before staging, again immediately before live activation, and at completion. A missing, unreviewed or changed file aborts before live effects when detected by the pre-stage gate. It builds a local wheel, ships its SHA256 and an agent-only hash-checked dependency export, and forces wheel reinstallation without rebuilding on nodes. Per-invocation private stage files use exact owned names and bounded cleanup in `finally`; cleanup failure is retained alongside the primary failure. This replaces installed code even when the package version is unchanged. Agents run unprivileged under systemd with `LoadCredential` for per-node tokens and a root-owned environment file for nonsecret configuration. Monitor Compose reads a mode0600 `.env`. Deployer uses exact account/inventory bindings and exact instance IDs to obtain **current public IPs** every time. Keep local secrets/exports private. Treat changed SSH host keys as a reason to verify the instance; the deployer never disables host-key checking.
+The deployer validates every file in the approved freeze before staging, again immediately before live activation, and at completion. A missing, unreviewed or changed file aborts before live effects when detected by the pre-stage gate. The stager checks the wheel digest, Linux tag, native members and source bytes. It ships the wheel with its checksum manifest and an agent-only hash-checked dependency export. The installer verifies and reinstalls the wheel named in that manifest even when the version is unchanged. For a deliberate portable deployment or stage, use `--portable-agent` in place of both wheel arguments. Local portable builds still use `uv build --wheel`.
+
+Per-invocation private stage files use exact owned names and bounded cleanup in `finally`. Cleanup failure is retained alongside the primary failure. Agents run unprivileged under systemd with `LoadCredential` for per-node tokens and a root-owned environment file for nonsecret configuration. Monitor Compose reads a mode0600 `.env`. Deployer uses exact account/inventory bindings and exact instance IDs to obtain **current public IPs** every time. Keep local secrets/exports private. Treat changed SSH host keys as a reason to verify the instance and retain host-key checking.
 
 Ticket15 adds a separate, still-unrun [chaos campaign work order](chaos-measurements.md). It requires frozen protected controller/helper bytes, a fresh live-runtime receipt, exact existing lab IDs, crash-safe monitor/agent scope transactions and a complete cleanup/restore export. Local fixtures and native checks do not authorize or establish the AWS batch.
 

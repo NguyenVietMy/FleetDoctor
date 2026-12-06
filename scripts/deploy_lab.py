@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zipfile import ZipFile
 
 from chaos_harness import write_report
 from lab import ROOT, addresses, aws, command, inventory, validated_lf_shell
@@ -24,6 +25,7 @@ EXPECTED_INSTANCES = {
     "node-a": ("i-01a322f2d65025cde", "10.42.1.101"),
     "node-b": ("i-0a734cc76af61c027", "10.42.1.169"),
 }
+NATIVE_WHEEL_TAG = "py3-none-linux_x86_64"
 
 
 @dataclass
@@ -33,6 +35,115 @@ class RemoteStage:
     prefix: list[str]
     path: str
     files: set[str] = field(default_factory=lambda: {"release.tgz"})
+
+
+def add_wheel_options(parser: argparse.ArgumentParser) -> None:
+    wheel = parser.add_mutually_exclusive_group(required=True)
+    wheel.add_argument("--agent-wheel", type=Path, help="Linux x86-64 agent wheel")
+    wheel.add_argument("--portable-agent", action="store_true", help="build the portable wheel")
+    parser.add_argument("--agent-wheel-sha256", help="expected SHA256 of --agent-wheel")
+
+
+def parse_wheel_digest(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    if args.portable_agent and args.agent_wheel_sha256 is not None:
+        parser.error("--agent-wheel-sha256 requires --agent-wheel")
+    if args.agent_wheel is not None and not re.fullmatch(
+        r"[a-fA-F0-9]{64}", args.agent_wheel_sha256 or ""
+    ):
+        parser.error("--agent-wheel requires a full --agent-wheel-sha256 digest")
+
+
+def validate_native_wheel(wheel: Path) -> None:
+    metadata_path = wheel.name.removesuffix(f"-{NATIVE_WHEEL_TAG}.whl") + ".dist-info/WHEEL"
+    with ZipFile(wheel) as package:
+        names = set(package.namelist())
+        metadata = package.read(metadata_path).decode("utf-8").splitlines()
+        if f"Tag: {NATIVE_WHEEL_TAG}" not in metadata or "Root-Is-Purelib: false" not in metadata:
+            raise ValueError("agent wheel metadata must identify the Linux x86-64 build")
+        for name in ("controller", "journal"):
+            member = package.getinfo(f"fleetdoctor/_agent_artifacts/{name}")
+            if not (member.external_attr >> 16) & 0o111:
+                raise ValueError(f"agent wheel is missing executable permissions for {name}")
+        package.getinfo("fleetdoctor/_agent_artifacts/schemas/manifest.json")
+        sources = {
+            path.relative_to(ROOT / "src").as_posix(): path
+            for path in (ROOT / "src/fleetdoctor").rglob("*")
+            if path.is_file() and path.suffix in {".py", ".c", ".h"}
+        }
+        wheel_sources = {
+            name
+            for name in names
+            if name.startswith("fleetdoctor/") and Path(name).suffix in {".py", ".c", ".h"}
+        }
+        if sources.keys() != wheel_sources:
+            raise ValueError("agent wheel source inventory differs from the deployment checkout")
+        for name, path in sources.items():
+            if package.read(name) != path.read_bytes():
+                raise ValueError(f"agent wheel source differs from the deployment checkout: {name}")
+
+
+def stage_release(
+    stage: Path, agent_wheel: Path | None, expected_digest: str | None
+) -> tuple[Path, dict[str, Any]]:
+    if agent_wheel is None:
+        command(["uv", "build", "--wheel", "--out-dir", str(stage)])
+        (wheel,) = stage.glob("*.whl")
+        if not wheel.name.endswith("-py3-none-any.whl"):
+            raise ValueError("portable build did not produce a py3-none-any wheel")
+    else:
+        if not re.fullmatch(
+            rf"fleetdoctor-[A-Za-z0-9_.+]+-{NATIVE_WHEEL_TAG}\.whl", agent_wheel.name
+        ):
+            raise ValueError("--agent-wheel must point to the FleetDoctor Linux x86-64 wheel")
+        wheel = stage / agent_wheel.name
+        shutil.copyfile(agent_wheel, wheel)
+    digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+    if agent_wheel is not None:
+        if expected_digest is None or digest != expected_digest.lower():
+            raise ValueError("agent wheel SHA256 differs from the supplied digest")
+        validate_native_wheel(wheel)
+    command(
+        [
+            "uv",
+            "export",
+            "--locked",
+            "--no-dev",
+            "--no-emit-project",
+            "--format",
+            "requirements-txt",
+            "--output-file",
+            str(stage / "requirements.txt"),
+        ]
+    )
+    (stage / "wheel.sha256").write_text(f"{digest}  {wheel.name}\n", encoding="utf-8", newline="\n")
+    archive = stage / "release.tgz"
+    with tarfile.open(archive, "w:gz") as tar:
+        for name in (
+            "src",
+            "deploy",
+            "monitoring",
+            "pyproject.toml",
+            "uv.lock",
+            "hatch_build.py",
+            "compose.yaml",
+            "Dockerfile",
+            ".dockerignore",
+        ):
+            tar.add(
+                ROOT / name,
+                arcname=name,
+                filter=lambda info: None if "__pycache__" in info.name else info,
+            )
+        for name in (wheel.name, "wheel.sha256", "requirements.txt"):
+            tar.add(stage / name, arcname=name)
+    return archive, {
+        "agent_build": "portable" if agent_wheel is None else "linux-native",
+        "wheel": wheel.name,
+        "wheel_sha256": digest,
+        "archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+        "source_sha256": source_hashes(),
+        "shell_sha256": validate_release_shells(archive),
+    }
 
 
 def filesystem_paths(settings: dict[str, str]) -> tuple[str, ...]:
@@ -292,7 +403,9 @@ def legacy_main() -> None:
     parser.add_argument("--inventory", type=Path)
     parser.add_argument("--key", type=Path, default=Path.home() / ".ssh/fleetdoctor")
     parser.add_argument("--env", type=Path, required=True)
+    add_wheel_options(parser)
     args = parser.parse_args()
+    parse_wheel_digest(parser, args)
     values = inventory(args.inventory)
     public = addresses(args.profile, values)
     settings = load_env(args.env)
@@ -306,44 +419,7 @@ def legacy_main() -> None:
         raise ValueError("configure exactly two node tokens")
     with tempfile.TemporaryDirectory(prefix="fleetdoctor-release-") as temp:
         stage = Path(temp)
-        command(["uv", "build", "--wheel", "--out-dir", str(stage)])
-        wheel = next(stage.glob("*.whl"))
-        command(
-            [
-                "uv",
-                "export",
-                "--locked",
-                "--no-dev",
-                "--no-emit-project",
-                "--format",
-                "requirements-txt",
-                "--output-file",
-                str(stage / "requirements.txt"),
-            ]
-        )
-        digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
-        (stage / "wheel.sha256").write_text(
-            f"{digest}  {wheel.name}\n", encoding="utf-8", newline="\n"
-        )
-        archive = stage / "release.tgz"
-        with tarfile.open(archive, "w:gz") as tar:
-            for name in (
-                "src",
-                "deploy",
-                "monitoring",
-                "pyproject.toml",
-                "uv.lock",
-                "compose.yaml",
-                "Dockerfile",
-                ".dockerignore",
-            ):
-                tar.add(
-                    ROOT / name,
-                    arcname=name,
-                    filter=lambda info: None if "__pycache__" in info.name else info,
-                )
-            for name in (wheel.name, "wheel.sha256", "requirements.txt"):
-                tar.add(stage / name, arcname=name)
+        archive, _ = stage_release(stage, args.agent_wheel, args.agent_wheel_sha256)
         prepared: dict[str, tuple[str, list[str], str]] = {}
         for role, host in public.items():
             target = f"ec2-user@{host}"
@@ -470,11 +546,16 @@ def main() -> None:
     parser.add_argument("--profile", default="fleetdoctor")
     parser.add_argument("--inventory", type=Path)
     parser.add_argument("--key", type=Path, default=Path.home() / ".ssh/fleetdoctor")
-    parser.add_argument("--env", type=Path, required=True)
+    parser.add_argument("--env", type=Path)
     parser.add_argument("--source-freeze", type=Path)
     parser.add_argument("--approved-plan-sha256")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--stage-only", type=Path, metavar="NEW_DIRECTORY")
+    add_wheel_options(parser)
     args = parser.parse_args()
+    parse_wheel_digest(parser, args)
+    if args.stage_only is None and args.env is None:
+        parser.error("deployment requires --env")
     task04 = args.source_freeze is not None or args.approved_plan_sha256 is not None
     if (args.source_freeze is None) != (args.approved_plan_sha256 is None):
         parser.error("--source-freeze and --approved-plan-sha256 must be supplied together")
@@ -482,6 +563,15 @@ def main() -> None:
         parser.error("Task04 deployment requires --output")
     if args.output is not None and args.output.exists():
         raise ValueError("use a new deployment report path; failed reports are retained")
+    if args.stage_only is not None and not task04:
+        args.stage_only.mkdir()
+        _, release = stage_release(args.stage_only, args.agent_wheel, args.agent_wheel_sha256)
+        if args.output is not None:
+            write_report(args.output, {"status": "passed", "release": release})
+        print(json.dumps(release, indent=2))
+        return
+    if args.stage_only is not None:
+        parser.error("--stage-only does not take deployment source-freeze options")
     report: dict[str, Any] = {
         "schema_version": 1,
         "operation": "fleetdoctor_deploy",
@@ -515,51 +605,9 @@ def main() -> None:
             raise ValueError("configure exactly two node tokens")
         with tempfile.TemporaryDirectory(prefix="fleetdoctor-release-") as temp:
             stage = Path(temp)
-            command(["uv", "build", "--wheel", "--out-dir", str(stage)])
-            wheel = next(stage.glob("*.whl"))
-            command(
-                [
-                    "uv",
-                    "export",
-                    "--locked",
-                    "--no-dev",
-                    "--no-emit-project",
-                    "--format",
-                    "requirements-txt",
-                    "--output-file",
-                    str(stage / "requirements.txt"),
-                ]
+            archive, report["release"] = stage_release(
+                stage, args.agent_wheel, args.agent_wheel_sha256
             )
-            wheel_digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
-            (stage / "wheel.sha256").write_text(
-                f"{wheel_digest}  {wheel.name}\n", encoding="utf-8", newline="\n"
-            )
-            archive = stage / "release.tgz"
-            with tarfile.open(archive, "w:gz") as tar:
-                for name in (
-                    "src",
-                    "deploy",
-                    "monitoring",
-                    "pyproject.toml",
-                    "uv.lock",
-                    "compose.yaml",
-                    "Dockerfile",
-                    ".dockerignore",
-                ):
-                    tar.add(
-                        ROOT / name,
-                        arcname=name,
-                        filter=lambda info: None if "__pycache__" in info.name else info,
-                    )
-                for name in (wheel.name, "wheel.sha256", "requirements.txt"):
-                    tar.add(stage / name, arcname=name)
-            report["release"] = {
-                "wheel": wheel.name,
-                "wheel_sha256": wheel_digest,
-                "archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
-                "source_sha256": source_hashes(),
-            }
-            report["release"]["shell_sha256"] = validate_release_shells(archive)
             if task04:
                 freeze = validate_source_freeze(args.source_freeze, args.approved_plan_sha256)
                 report["source_validation_pre_stage"] = {

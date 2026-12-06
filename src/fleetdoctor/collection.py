@@ -9,7 +9,7 @@ from collections.abc import Callable
 from multiprocessing.connection import Connection
 from typing import Any
 
-from pydantic import ValidationError
+from pydantic_core import ValidationError
 
 from fleetdoctor.schema import Filesystem
 

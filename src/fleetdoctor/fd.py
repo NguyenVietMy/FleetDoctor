@@ -11,9 +11,10 @@ from pathlib import Path
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic_core import ValidationError
 
 from fleetdoctor.cpu import MAX_READ, parse_process_stat
+from fleetdoctor.model_api import BaseModel, ConfigDict, Field, model_validator
 from fleetdoctor.schema import (
     CpuObservation,
     FdObservation,

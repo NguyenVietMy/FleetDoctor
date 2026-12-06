@@ -6,11 +6,14 @@ Requires=fleetdoctor-disk-prepare.service
 After=fleetdoctor-disk-prepare.service
 
 [Service]
-Type=simple
+Type=forking
+RuntimeDirectory=fleetdoctor-agent
+RuntimeDirectoryMode=0700
+PIDFile=/run/fleetdoctor-agent/controller.pid
 User=fleetdoctor
 EnvironmentFile=/etc/fleetdoctor/agent.env
 LoadCredential=ingest-token:/etc/fleetdoctor/ingest-token
-ExecStart=/opt/fleetdoctor/venv/bin/fleetdoctor-agent
+ExecStart=/opt/fleetdoctor/venv/bin/fleetdoctor-agent --daemonize
 ExecStartPre=/bin/sh /opt/fleetdoctor/current/deploy/check-agent-mount.sh
 Restart=on-failure
 RestartSec=5

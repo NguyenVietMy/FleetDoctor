@@ -5,19 +5,22 @@ from __future__ import annotations
 import json
 import os
 import signal
+import subprocess
+import sys
 import time
+from collections.abc import Callable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
-from multiprocessing.connection import Connection
+from multiprocessing.connection import Connection, Pipe
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import ValidationError
+from pydantic_core import ValidationError
 
 from fleetdoctor.collection import collect_filesystem
 from fleetdoctor.cpu import CpuCollector
 from fleetdoctor.dns import DnsCollector
-from fleetdoctor.fd import FdCollectionWorker, FdCollector, WatchIdentity
+from fleetdoctor.fd import FD_COLLECTION_BUDGET, FdCollectionWorker, FdCollector, WatchIdentity
 from fleetdoctor.io import IoCollector
 from fleetdoctor.memory import MemoryCollector
 from fleetdoctor.network import (
@@ -43,6 +46,7 @@ RESULT_LIMIT = 65536
 FRAME_LIMIT = 70000
 TEARDOWN_RESERVE = 0.5
 TERM_GRACE = 0.15
+FD_HANDOFF_RESERVE = FD_COLLECTION_BUDGET + 0.05
 
 
 @dataclass(frozen=True)
@@ -89,14 +93,46 @@ def _collect_filesystems(paths: tuple[str, ...]) -> list[Filesystem]:
     return [collect_filesystem(path) for path in paths]
 
 
-def _supervisor_worker(conn: Connection) -> None:
-    os.setsid()
+def _collect_cpu_and_fd(
+    cpu_collector: CpuCollector,
+    fd_collector: FdCollector,
+    cpu_result: Future[CpuObservation],
+    request: dict[str, Any],
+) -> FdObservation:
+    """Publish CPU independently and keep its follow-up FD probe in the same worker slot."""
+    configured = tuple(request["configured_pids"])
+    try:
+        cpu = cpu_collector.collect(
+            configured,
+            process_deadline=request["response_deadline"] - FD_HANDOFF_RESERVE,
+        )
+    except BaseException as exc:
+        cpu_result.set_exception(exc)
+        raise
+    cpu_result.set_result(cpu)
+    return fd_collector.collect(
+        UUID(request["boot"]),
+        cpu,
+        configured,
+        tuple(WatchIdentity.model_validate(item) for item in request["watches"]),
+        request["watch_coverage"],
+        request["watch_revision"],
+        request["watch_error"],
+    )
+
+
+def _supervisor_worker(conn: Connection, *, native: bool = False) -> None:
+    if native:
+        if os.getpid() != os.getpgrp():
+            raise RuntimeError("controller did not isolate the collection process group")
+    else:
+        os.setsid()
     signal.signal(signal.SIGTERM, _stop)
     cpu_collector = CpuCollector()
     memory_collector = MemoryCollector()
     fd_collector = FdCollector()
-    network_collector = NetworkCollector()
-    dns_collector = DnsCollector()
+    network_collector = NetworkCollector(native=True) if native else NetworkCollector()
+    dns_collector = DnsCollector(native=True) if native else DnsCollector()
     io_collector = IoCollector()
     identity = _proc_identity(os.getpid())
     _send_frame(
@@ -116,9 +152,13 @@ def _supervisor_worker(conn: Connection) -> None:
             token = request["token"]
             executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="fleetdoctor")
             paths = tuple(request["paths"])
+            cpu_result: Future[CpuObservation] = Future()
             futures: dict[Future[Any], str] = {
                 executor.submit(_collect_filesystems, paths): "filesystem",
-                executor.submit(cpu_collector.collect, tuple(request["configured_pids"])): "cpu",
+                cpu_result: "cpu",
+                executor.submit(
+                    _collect_cpu_and_fd, cpu_collector, fd_collector, cpu_result, request
+                ): "fd",
                 executor.submit(memory_collector.collect, tuple(request["cgroups"])): "memory",
                 executor.submit(network_collector.collect, request["network_target"]): "network",
                 executor.submit(
@@ -134,11 +174,8 @@ def _supervisor_worker(conn: Connection) -> None:
                         dns_collector.collect, request["dns_hostname"], request["network_target"]
                     )
                 ] = "dns"
-            completed: set[str] = set()
-            fd_submitted = False
-            expected = 7 if request["dns_hostname"] is not None else 6
             try:
-                while len(completed) < expected:
+                while futures:
                     done, _ = wait(futures, timeout=0.05, return_when=FIRST_COMPLETED)
                     for future in done:
                         result_kind = futures.pop(future)
@@ -159,23 +196,6 @@ def _supervisor_worker(conn: Connection) -> None:
                                     "payload": payload,
                                 },
                             )
-                            if result_kind == "cpu" and not fd_submitted:
-                                futures[
-                                    executor.submit(
-                                        fd_collector.collect,
-                                        UUID(request["boot"]),
-                                        value,
-                                        tuple(request["configured_pids"]),
-                                        tuple(
-                                            WatchIdentity.model_validate(item)
-                                            for item in request["watches"]
-                                        ),
-                                        request["watch_coverage"],
-                                        request["watch_revision"],
-                                        request["watch_error"],
-                                    )
-                                ] = "fd"
-                                fd_submitted = True
                         except (OSError, ValueError, ValidationError) as exc:
                             _send_frame(
                                 conn,
@@ -186,19 +206,6 @@ def _supervisor_worker(conn: Connection) -> None:
                                     "error": type(exc).__name__,
                                 },
                             )
-                        completed.add(result_kind)
-                    if "cpu" in completed and not fd_submitted:
-                        _send_frame(
-                            conn,
-                            {
-                                "kind": "error",
-                                "token": token,
-                                "result_kind": "fd",
-                                "error": "cpu_dependency_unavailable",
-                            },
-                        )
-                        completed.add("fd")
-                        fd_submitted = True
                 executor.shutdown(wait=True)
                 _send_frame(conn, {"kind": "complete", "token": token})
             except BaseException:
@@ -210,11 +217,57 @@ def _supervisor_worker(conn: Connection) -> None:
         conn.close()
 
 
+class _ExecWorker:
+    """The process operations used by the existing group ownership and teardown checks."""
+
+    def __init__(self, fd: int) -> None:
+        self.process = subprocess.Popen(
+            [sys.executable, "-P", "-m", "fleetdoctor.supervisor", str(fd)], pass_fds=(fd,)
+        )
+        self.pid = self.process.pid
+
+    def is_alive(self) -> bool:
+        return self.process.poll() is None
+
+    def join(self, timeout: float) -> None:
+        try:
+            self.process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            pass
+
+    def terminate(self) -> None:
+        self.process.terminate()
+
+    def kill(self) -> None:
+        self.process.kill()
+
+    def close(self) -> None:
+        self.process.wait(timeout=0)
+
+
 class CollectionSupervisor(NetworkCollectionWorker):
     """Streams independently completed typed facts from one owned process group."""
 
-    def __init__(self, target: Any = _supervisor_worker) -> None:
+    def __init__(self, target: Callable[[Connection], None] = _supervisor_worker) -> None:
         super().__init__(target)
+
+    def start(self) -> None:
+        if os.name != "posix" or self.target is not _supervisor_worker:
+            super().start()
+            return
+        if self.process is not None or self.stuck:
+            return
+        conn, child = Pipe()
+        try:
+            self.process = _ExecWorker(child.fileno())
+        except OSError:
+            conn.close()
+            return
+        finally:
+            child.close()
+        self.conn = conn
+        identity = _proc_identity(self.process.pid)
+        self.starttime = identity[2] if identity is not None else None
 
     def wait_ready(self, timeout: float = 0) -> bool:
         self.start()
@@ -404,6 +457,7 @@ class CollectionSupervisor(NetworkCollectionWorker):
         token = {"boot": str(boot), "session": str(session), "sequence": sequence}
         results: dict[str, Any] = {}
         complete = False
+        response_deadline = deadline - TEARDOWN_RESERVE
         try:
             if self.conn is None:
                 raise OSError
@@ -411,6 +465,7 @@ class CollectionSupervisor(NetworkCollectionWorker):
                 self.conn,
                 {
                     "token": token,
+                    "response_deadline": response_deadline,
                     "boot": str(boot),
                     "paths": paths,
                     "configured_pids": configured,
@@ -425,7 +480,6 @@ class CollectionSupervisor(NetworkCollectionWorker):
                     "io_pids": io_pids,
                 },
             )
-            response_deadline = deadline - TEARDOWN_RESERVE
             while time.monotonic() < response_deadline and not complete:
                 message = _receive_frame(self.conn, response_deadline)
                 if message.get("token") != token:
@@ -495,3 +549,7 @@ class CollectionSupervisor(NetworkCollectionWorker):
         except (KeyError, TypeError, ValidationError):
             self.close()
             return fallback
+
+
+if __name__ == "__main__":
+    _supervisor_worker(Connection(int(sys.argv[1])))

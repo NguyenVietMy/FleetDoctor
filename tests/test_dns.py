@@ -18,6 +18,7 @@ from pydantic import SecretStr, ValidationError
 import fleetdoctor.dns as dns_module
 import fleetdoctor.network as network_module
 from fleetdoctor.agent import make_sample
+from fleetdoctor.agent_state import StateSlot
 from fleetdoctor.collector import create_app
 from fleetdoctor.delivery import DeliveryQueue
 from fleetdoctor.dns import (
@@ -602,6 +603,70 @@ def test_history_cap_duplicate_and_serialized_bounds() -> None:
         monotonic_now=100 + MAX_BASELINES,
     )
     assert history.count == before
+
+
+@pytest.mark.skipif(not hasattr(os, "pwrite"), reason="requires POSIX checkpoint I/O")
+def test_full_checkpoint_preserves_old_index_if_publication_is_interrupted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def append(
+        history: DnsBaselineHistory, sequence: int, session: UUID = SESSION
+    ) -> DnsObservation:
+        return history.attach(
+            raw_dns("success"),
+            node_id="node-a",
+            boot_id=BOOT,
+            agent_session_id=session,
+            sequence=sequence,
+            observed_at=NOW + timedelta(seconds=sequence * 5),
+            direct_ip_probe=probe(),
+            monotonic_now=100 + sequence * 5,
+        )
+
+    with (tmp_path / "history").open("w+b") as checkpoint:
+        fd = checkpoint.fileno()
+        history = DnsBaselineHistory()
+        history.enable_checkpoint(fd, 0)
+        for sequence in range(MAX_BASELINES):
+            latest = append(history, sequence)
+            assert latest.baseline == baseline_for(sequence=sequence)
+        assert history.count == MAX_BASELINES
+        previous_size = history.serialized_bytes
+        old_save = StateSlot.save
+
+        def interrupted(slot: StateSlot, value: Any) -> None:
+            if slot.offset == 0:
+                raise OSError("interrupted DNS index commit")
+            old_save(slot, value)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(StateSlot, "save", interrupted)
+            with pytest.raises(OSError, match="interrupted DNS index"):
+                append(history, MAX_BASELINES)
+
+        restored = DnsBaselineHistory()
+        restored.enable_checkpoint(fd, 0)
+        assert restored.count == MAX_BASELINES and restored.serialized_bytes == previous_size
+        retained = restored.attach(
+            raw_dns("failure"),
+            node_id="node-a",
+            boot_id=BOOT,
+            agent_session_id=SESSION,
+            sequence=MAX_BASELINES,
+            observed_at=NOW + timedelta(seconds=(MAX_BASELINES - 1) * 5),
+            direct_ip_probe=probe(),
+            monotonic_now=100 + (MAX_BASELINES - 1) * 5,
+        )
+        assert retained.baseline == baseline_for(sequence=MAX_BASELINES - 1)
+        rolled = append(restored, MAX_BASELINES)
+        assert rolled.baseline == baseline_for(sequence=MAX_BASELINES)
+        assert restored.count == MAX_BASELINES and restored.coverage_complete
+        new_session = UUID(int=3)
+        assert append(restored, MAX_BASELINES + 1, new_session).baseline is not None
+        assert restored.count == 1
+        again = DnsBaselineHistory()
+        again.enable_checkpoint(fd, 0)
+        assert again.count == 1 and again.serialized_bytes == restored.serialized_bytes
 
 
 def test_history_prunes_expired_boundary_before_capacity_admission() -> None:

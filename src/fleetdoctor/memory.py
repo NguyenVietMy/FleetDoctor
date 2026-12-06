@@ -14,9 +14,10 @@ from pathlib import Path
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import ValidationError
+from pydantic_core import ValidationError
 
 from fleetdoctor.cpu import parse_process_stat
+from fleetdoctor.native_client import spawn_probe
 from fleetdoctor.schema import (
     HostMemoryObservation,
     KernelOomLog,
@@ -226,7 +227,7 @@ class MemoryCollector:
         return records, latest, "available"
 
     def _bounded_journal_command(self, command: list[str]) -> tuple[bytes, bytes, int]:
-        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        process = spawn_probe(command)
         if process.stdout is None or process.stderr is None:
             process.kill()
             raise RuntimeError("journal pipes unavailable")
@@ -259,6 +260,8 @@ class MemoryCollector:
             if process.poll() is None:
                 process.kill()
                 process.wait(timeout=0.1)
+            process.stdout.close()
+            process.stderr.close()
 
     @staticmethod
     def _exact_memcg(message: str, paths: tuple[str, ...]) -> str | None:

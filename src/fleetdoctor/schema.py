@@ -9,7 +9,14 @@ from datetime import datetime
 from typing import Annotated, Any, Literal, Self
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
+from fleetdoctor.model_api import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictInt,
+    field_validator,
+    model_validator,
+)
 
 Count = Annotated[StrictInt, Field(ge=0, le=2**64 - 1)]
 Percent = Annotated[float, Field(ge=0, le=100, allow_inf_nan=False)]

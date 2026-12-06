@@ -3,14 +3,14 @@
 import multiprocessing as mp
 import os
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Generator
+from contextlib import closing
 from dataclasses import dataclass
-from itertools import chain
 from multiprocessing.connection import Connection
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import ValidationError
+from pydantic_core import ValidationError
 
 from fleetdoctor.schema import CpuCounters, CpuObservation, ProcessIdentity, ProcessObservation
 
@@ -111,7 +111,7 @@ class CpuCollector:
         self.previous_counters: CpuCounters | None = None
         self.previous_time: float | None = None
         self.previous_cores: tuple[int, ...] | None = None
-        self.previous_processes: dict[tuple[int, int], int] = {}
+        self.previous_processes: dict[tuple[int, int], tuple[int, float]] = {}
 
     def _read(self, path: Path) -> str:
         with path.open("rb") as stream:
@@ -121,53 +121,66 @@ class CpuCollector:
         return body.decode("utf-8", errors="strict")
 
     def _processes(
-        self, started: float, configured: frozenset[int]
+        self, configured: frozenset[int], deadline: float
     ) -> tuple[
         list[ProcessObservation],
-        dict[tuple[int, int], int],
+        dict[tuple[int, int], tuple[int, float]],
         int,
         Literal["complete", "partial", "unavailable"],
         list[str],
     ]:
         observations: list[tuple[ProcessStat, float | None, bool]] = []
-        baseline: dict[tuple[int, int], int] = {}
+        baseline: dict[tuple[int, int], tuple[int, float]] = {}
         errors: list[str] = []
         scanned = 0
-        try:
-            entries: Iterable[Path] = chain(
-                (self.proc / str(pid) for pid in sorted(configured)), self.proc.iterdir()
-            )
-        except OSError as exc:
-            return [], {}, 0, "unavailable", [f"process_list_{type(exc).__name__}"]
         partial = False
         seen_pids: set[int] = set()
-        for entry in entries:
-            if scanned >= MAX_PROCESSES or self.clock() - started > PROCESS_BUDGET:
-                partial = True
-                break
-            if not entry.name.isdigit():
-                continue
-            if int(entry.name) in seen_pids:
-                continue
-            seen_pids.add(int(entry.name))
-            scanned += 1
-            try:
-                stat = parse_process_stat(self._read(entry / "stat"))
-            except (OSError, UnicodeError, ValueError):
-                partial = True
-                continue
-            key = stat.pid, stat.starttime
-            baseline[key] = stat.ticks
-            rate = None
-            if (
-                self.previous_time is not None
-                and (elapsed := self.clock() - self.previous_time) > 0
-                and elapsed <= 10
-                and key in self.previous_processes
-                and stat.ticks >= self.previous_processes[key]
-            ):
-                rate = 100 * (stat.ticks - self.previous_processes[key]) / self.ticks / elapsed
-            observations.append((stat, rate, stat.pid in configured))
+
+        def process_names() -> Generator[str, None, None]:
+            yield from map(str, sorted(configured))
+            with os.scandir(self.proc) as entries:
+                for entry in entries:
+                    yield entry.name
+
+        try:
+            with closing(process_names()) as names:
+                while scanned < MAX_PROCESSES and self.clock() < deadline:
+                    name = next(names, None)
+                    if name is None:
+                        break
+                    if self.clock() >= deadline:
+                        partial = True
+                        break
+                    if not name.isascii() or not name.isdigit() or int(name) in seen_pids:
+                        continue
+                    pid = int(name)
+                    seen_pids.add(pid)
+                    scanned += 1
+                    try:
+                        raw = self._read(self.proc / name / "stat")
+                        sampled_at = self.clock()
+                        stat = parse_process_stat(raw)
+                        if stat.pid != pid:
+                            raise ValueError("process stat PID does not match path")
+                    except (OSError, UnicodeError, ValueError):
+                        partial = True
+                        continue
+                    key = pid, stat.starttime
+                    baseline[key] = (stat.ticks, sampled_at)
+                    rate = None
+                    if key in self.previous_processes:
+                        previous_ticks, previous_sample = self.previous_processes[key]
+                        elapsed = sampled_at - previous_sample
+                        if 0 < elapsed <= 10 and stat.ticks >= previous_ticks:
+                            rate = 100 * (stat.ticks - previous_ticks) / self.ticks / elapsed
+                    observations.append((stat, rate, pid in configured))
+                else:
+                    partial = True
+        except OSError as exc:
+            errors.append(f"process_list_{type(exc).__name__}")
+            if not scanned:
+                return [], {}, 0, "unavailable", errors
+            partial = True
         by_cpu = sorted(
             observations, key=lambda item: item[1] if item[1] is not None else -1, reverse=True
         )[:10]
@@ -192,15 +205,21 @@ class CpuCollector:
             errors.append("process_inventory_partial")
         return processes, baseline, scanned, "partial" if partial else "complete", errors
 
-    def collect(self, configured_pids: tuple[int, ...] = ()) -> CpuObservation:
+    def collect(
+        self,
+        configured_pids: tuple[int, ...] = (),
+        *,
+        process_deadline: float | None = None,
+    ) -> CpuObservation:
         if len(configured_pids) > 16 or len(set(configured_pids)) != len(configured_pids):
             raise ValueError("configure at most 16 unique process IDs")
         if any(type(pid) is not int or pid < 1 or pid > 2**31 - 1 for pid in configured_pids):
             raise ValueError("configured process IDs must be positive integers")
-        started = self.clock()
         errors: list[str] = []
         try:
-            counters, cores, runnable = parse_proc_stat(self._read(self.proc / "stat"))
+            raw = self._read(self.proc / "stat")
+            sampled_at = self.clock()
+            counters, cores, runnable = parse_proc_stat(raw)
         except (OSError, UnicodeError, ValueError, ValidationError) as exc:
             return CpuObservation(errors=[f"proc_stat_{type(exc).__name__}"])
         try:
@@ -210,11 +229,14 @@ class CpuCollector:
         except (OSError, UnicodeError, ValueError) as exc:
             loads = (None, None, None)
             errors.append(f"loadavg_{type(exc).__name__}")
+        scan_deadline = self.clock() + PROCESS_BUDGET
+        if process_deadline is not None:
+            scan_deadline = min(process_deadline, scan_deadline)
         processes, baseline, scanned, inventory, process_errors = self._processes(
-            started, frozenset(configured_pids)
+            frozenset(configured_pids), scan_deadline
         )
         errors.extend(process_errors)
-        elapsed = started - self.previous_time if self.previous_time is not None else None
+        elapsed = sampled_at - self.previous_time if self.previous_time is not None else None
         busy = iowait = steal = interval = None
         if (
             self.previous_counters is not None
@@ -229,7 +251,9 @@ class CpuCollector:
                 errors.append("cpu_counter_reset")
         else:
             errors.append("cpu_rate_baseline_unavailable")
-        self.previous_counters, self.previous_time, self.previous_cores = counters, started, cores
+        self.previous_counters = counters
+        self.previous_time = sampled_at
+        self.previous_cores = cores
         self.previous_processes = baseline
         return CpuObservation(
             interval_seconds=interval,

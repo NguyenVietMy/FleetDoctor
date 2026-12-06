@@ -1,5 +1,9 @@
+import os
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 from uuid import UUID
 
 import pytest
@@ -139,6 +143,30 @@ def process_line(pid: int, comm: str, ticks: int, start: int, rss: int = 7) -> s
     return f"{pid} ({comm}) " + " ".join(rest)
 
 
+def test_process_selection_is_top_cpu_top_rss_and_configured_union(tmp_path: Path) -> None:
+    clock = [0.0]
+    collector = CpuCollector(tmp_path, clock=lambda: clock[0], ticks_per_second=100, page_size=4096)
+    (tmp_path / "stat").write_text("cpu 100 0 0 100 0 0 0 0\ncpu0 1\nprocs_running 2\n")
+    (tmp_path / "loadavg").write_text("1 2 3 1/10 1\n")
+    for pid in range(1, 38):
+        directory = tmp_path / str(pid)
+        directory.mkdir()
+        (directory / "stat").write_text(
+            process_line(pid, "process", 0, pid, rss=100 if pid >= 28 else 1)
+        )
+    configured = tuple(range(1, 17))
+    collector.collect(configured)
+    clock[0] = 5
+    for pid in range(17, 27):
+        (tmp_path / str(pid) / "stat").write_text(process_line(pid, "process", 25, pid, rss=1))
+    selected = collector.collect(configured)
+    assert len(selected.processes) == 36
+    assert {row.identity.pid for row in selected.processes if row.configured} == set(configured)
+    assert {(row.identity.pid, row.identity.starttime_ticks) for row in selected.processes} == {
+        (pid, pid) for pid in (*range(1, 27), *range(28, 38))
+    }
+
+
 def test_collector_rates_pid_reuse_hotplug_and_interval_reset(tmp_path: Path) -> None:
     proc = tmp_path / "proc"
     proc.mkdir()
@@ -177,6 +205,102 @@ def test_collector_rates_pid_reuse_hotplug_and_interval_reset(tmp_path: Path) ->
     assert long_interval.busy_percent is None
     with pytest.raises(ValueError, match="at most 16"):
         collector.collect(tuple(range(1, 18)))
+
+
+def test_host_read_delay_leaves_a_scan_budget_and_process_sample_times(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    proc = tmp_path / "proc"
+    proc.mkdir()
+    (proc / "loadavg").write_text("1 2 3 1/10 1\n")
+    for pid in (42, 43):
+        (proc / str(pid)).mkdir()
+    clock = [0.0]
+    delay = [0.0]
+    collector = CpuCollector(proc, clock=lambda: clock[0], ticks_per_second=100, page_size=4096)
+    original_open = Path.open
+
+    def delayed_open(path: Path, *args: Any, **kwargs: Any) -> Any:
+        if path == proc / "loadavg" and args == ("rb",):
+            clock[0] += delay[0]
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", delayed_open)
+
+    def write(user: int, ticks: int, start: int) -> None:
+        (proc / "stat").write_text(f"cpu {user} 0 0 100 0 0 0 0\ncpu0 1\nprocs_running 3\n")
+        (proc / "42" / "stat").write_text(process_line(42, "configured", ticks, 100))
+        (proc / "43" / "stat").write_text(process_line(43, "any process", ticks, start))
+
+    write(100, 100, 200)
+    assert len(collector.collect((42,)).processes) == 2
+    clock[0], delay[0] = 5.0, 1.0
+    write(200, 700, 200)
+    second = collector.collect((42,))
+    assert second.busy_percent == 100 and second.interval_seconds == 5
+    assert second.process_inventory == "complete" and second.scanned_processes == 2
+    assert {item.identity.pid: item.cpu_percent for item in second.processes} == {42: 100, 43: 100}
+
+    clock[0], delay[0] = 10.0, 0.0
+    write(300, 1100, 201)
+    third = collector.collect((42,))
+    assert {item.identity.pid: item.cpu_percent for item in third.processes} == {42: 100, 43: None}
+
+
+@pytest.mark.parametrize("fault", ["first_advance_delay", "open_denied", "iteration_denied"])
+def test_process_scan_fault_preserves_completed_host_and_process_evidence(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str
+) -> None:
+    proc = tmp_path / "proc"
+    proc.mkdir()
+    stat = proc / "stat"
+    stat.write_text("cpu 100 0 0 100 0 0 0 0\ncpu0 1\nprocs_running 2\n")
+    (proc / "loadavg").write_text("1 2 3 1/10 1\n")
+    for pid in (42, 43, 44):
+        (proc / str(pid)).mkdir()
+        (proc / str(pid) / "stat").write_text(process_line(pid, "worker", 100, pid + 100))
+    clock = [0.0]
+    collector = CpuCollector(proc, clock=lambda: clock[0], ticks_per_second=100, page_size=4096)
+    assert collector.collect((42,)).scanned_processes == 3
+    clock[0] = 5.0
+    stat.write_text("cpu 200 0 0 100 0 0 0 0\ncpu0 1\nprocs_running 2\n")
+
+    @contextmanager
+    def scan(path: Path) -> Iterator[Iterator[Path]]:
+        assert path == proc
+        if fault == "open_denied":
+            raise PermissionError
+
+        def entries() -> Iterator[Path]:
+            if fault == "first_advance_delay":
+                clock[0] += 0.75
+                yield proc / "44"
+            else:
+                yield proc / "43"
+                raise PermissionError
+
+        yield entries()
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "scandir", scan)
+        result = collector.collect((42,))
+    assert result.busy_percent == 100
+    assert result.process_inventory == "partial"
+    expected = {42, 43} if fault == "iteration_denied" else {42}
+    assert {item.identity.pid for item in result.processes} == expected
+    assert result.scanned_processes == len(expected)
+    assert ("process_list_PermissionError" in result.errors) == (fault != "first_advance_delay")
+    assert all(item.cpu_percent == 0 for item in result.processes)
+
+    if fault == "open_denied":
+        clock[0] = 10.0
+        stat.write_text("cpu 300 0 0 100 0 0 0 0\ncpu0 1\nprocs_running 2\n")
+        with monkeypatch.context() as patch:
+            patch.setattr(os, "scandir", scan)
+            denied = collector.collect()
+        assert denied.busy_percent == 100
+        assert denied.process_inventory == "unavailable" and denied.scanned_processes == 0
+        assert denied.processes == [] and denied.errors == ["process_list_PermissionError"]
 
 
 def test_v2_contract_is_strict_and_v1_shape_has_no_cpu_key() -> None:

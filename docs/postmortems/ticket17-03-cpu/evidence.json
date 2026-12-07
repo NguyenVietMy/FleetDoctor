@@ -1,0 +1,1120 @@
+{
+  "attribution_limits": [
+    "Scenario and injector metadata describe test setup, not FleetDoctor diagnosis attribution.",
+    "A source pointer does not prove a sole culprit or telemetry-derived process/path identity."
+  ],
+  "incident": {
+    "configuration": {
+      "consecutive_samples": 3,
+      "max_gap_seconds": 10.0,
+      "recovery_busy_percent": 80.0,
+      "severity": "warning",
+      "trigger_busy_percent": 90.0
+    },
+    "diagnosis": "Host CPU is saturated with runnable demand exceeding online logical cores; listed processes are observed contributors, not proven sole causes",
+    "evaluated_at": "2026-11-29T20:41:38.976089Z",
+    "id": "c367a34c-9073-451d-822e-d87d2c0ada93",
+    "investigation_steps": [
+      "Confirm busy CPU, runnable demand, online cores, load, I/O wait and steal in the same interval.",
+      "Inspect thread and process statistics for the recorded PID and start time.",
+      "Check cgroup CPU quotas, affinity, throttling and CPU credits before attributing CPU pressure.",
+      "Remove only the owned bounded workload and require fresh busy CPU under the recovery threshold."
+    ],
+    "latest_evidence": {
+      "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "coverage": {
+        "host_rates": "available",
+        "logical_cores": "available",
+        "process_inventory": "complete",
+        "runnable": "available"
+      },
+      "cpu": {
+        "busy_percent": 0.9027081243731193,
+        "interval_seconds": 4.99586283500048,
+        "iowait_percent": 0.0,
+        "load_15m": 0.15,
+        "load_1m": 0.89,
+        "load_5m": 0.26,
+        "logical_cores": 2,
+        "runnable_processes": 3,
+        "scope": "host",
+        "steal_percent": 0.0
+      },
+      "cpu_available": true,
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:41:38.401233+00:00",
+      "sequence": 126
+    },
+    "node_id": "node-a",
+    "observed_at": "2026-11-29T20:41:38.401233Z",
+    "opened_at": "2026-11-29T20:41:24.057190Z",
+    "opening_evidence": {
+      "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "coverage": {
+        "host_rates": "available",
+        "logical_cores": "available",
+        "process_inventory": "complete",
+        "runnable": "available"
+      },
+      "cpu": {
+        "busy_percent": 100.0,
+        "interval_seconds": 4.999912364000011,
+        "iowait_percent": 0.0,
+        "load_15m": 0.15,
+        "load_1m": 1.14,
+        "load_5m": 0.28,
+        "logical_cores": 2,
+        "runnable_processes": 7,
+        "scope": "host",
+        "steal_percent": 0.0
+      },
+      "cpu_available": true,
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:41:23.402409+00:00",
+      "sequence": 123
+    },
+    "resolution_reason": null,
+    "resolved_at": "2026-11-29T20:41:38.976089Z",
+    "resource": "cpu",
+    "rule": "cpu_saturation",
+    "severity": "warning",
+    "status": "resolved",
+    "updated_at": "2026-11-29T20:41:38.976089Z"
+  },
+  "omission_scope": "Omissions name top-level source fields not projected at their original location. Selected incident fields are relocated with leaf provenance. An omitted root field is not a claim of redaction: the same value may occur in retained harness subtrees. The full original records remain in the private bundle.",
+  "omissions": [
+    "incident_id",
+    "opening_detail"
+  ],
+  "omitted_selected_incident_fields": [
+    "evidence_fresh"
+  ],
+  "provenance": {
+    "/incident/configuration/consecutive_samples": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/consecutive_samples",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/max_gap_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/max_gap_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/recovery_busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/recovery_busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/severity",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/trigger_busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/trigger_busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/diagnosis": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/diagnosis",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/evaluated_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/evaluated_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/0": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/0",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/1": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/1",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/2": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/2",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/3": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/3",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/agent_session_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/boot_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/host_rates": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/host_rates",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/logical_cores": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/logical_cores",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/process_inventory": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/process_inventory",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/runnable": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/runnable",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/interval_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/interval_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/iowait_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/iowait_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/load_15m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/load_15m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/load_1m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/load_1m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/load_5m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/load_5m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/logical_cores": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/logical_cores",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/runnable_processes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/runnable_processes",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/scope",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu/steal_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu/steal_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/cpu_available": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/cpu_available",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/sequence",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opened_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opened_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/agent_session_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/boot_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/host_rates": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/host_rates",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/logical_cores": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/logical_cores",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/process_inventory": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/process_inventory",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/runnable": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/runnable",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/interval_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/interval_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/iowait_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/iowait_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/load_15m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/load_15m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/load_1m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/load_1m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/load_5m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/load_5m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/logical_cores": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/logical_cores",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/runnable_processes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/runnable_processes",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/scope",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu/steal_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu/steal_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/cpu_available": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/cpu_available",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/sequence",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/resolution_reason": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resolution_reason",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/resolved_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resolved_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/resource": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resource",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/rule": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/rule",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/severity",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/status",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/incident/updated_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/updated_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "collector_incident"
+    },
+    "/scenario/cleanup/cleanup_verified": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/cleanup_verified",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/helper/cleaned": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/helper/cleaned",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_reporting_restored": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_reporting_restored",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/agent_session_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/boot_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/sequence",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/agent_session_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/boot_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/sequence",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/worker_state_after": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/worker_state_after",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_injector"
+    },
+    "/scenario/configuration/accepted_slot": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/accepted_slot",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cadence_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cadence_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cpu_rule/consecutive_samples": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cpu_rule/consecutive_samples",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cpu_rule/max_gap_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cpu_rule/max_gap_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cpu_rule/recovery_busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cpu_rule/recovery_busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cpu_rule/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cpu_rule/severity",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cpu_rule/trigger_busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cpu_rule/trigger_busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/input_scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/input_scope",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_diagnosis/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_diagnosis/monotonic_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_diagnosis/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_diagnosis/utc",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_resolution/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_resolution/monotonic_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_resolution/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_resolution/utc",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/cleanup_complete/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/cleanup_complete/monotonic_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/cleanup_complete/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/cleanup_complete/utc",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/injection_start/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/injection_start/monotonic_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/injection_start/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/injection_start/utc",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/threshold_observed/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/threshold_observed/monotonic_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/threshold_observed/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/threshold_observed/utc",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/injection_to_diagnosis_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/injection_to_diagnosis_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/original_observation/reference_first/active_incident_count": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/active_incident_count",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/interval_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/interval_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/iowait_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/iowait_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/load_15m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/load_15m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/load_1m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/load_1m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/load_5m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/load_5m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/logical_cores": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/logical_cores",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/runnable_processes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/runnable_processes",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/scope",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/cpu/steal_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/cpu/steal_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/fresh": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/fresh",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/active_incident_count": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/active_incident_count",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/interval_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/interval_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/iowait_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/iowait_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/load_15m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/load_15m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/load_1m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/load_1m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/load_5m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/load_5m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/logical_cores": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/logical_cores",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/runnable_processes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/runnable_processes",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/scope",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/cpu/steal_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/cpu/steal_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/fresh": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/fresh",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_points_checked": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_points_checked",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/reference": {
+      "artifact": "scenario-record.json",
+      "pointer": "/reference",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/resource": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resource",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/scenario": {
+      "artifact": "scenario-record.json",
+      "pointer": "/scenario",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/status",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/target",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/timing/injection_to_diagnosis_seconds_definition": {
+      "artifact": "scenario-record.json",
+      "pointer": "/timing/injection_to_diagnosis_seconds_definition",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/timing/trigger_to_diagnosis_seconds_definition": {
+      "artifact": "scenario-record.json",
+      "pointer": "/timing/trigger_to_diagnosis_seconds_definition",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/trigger_observation/cpu/busy_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/busy_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/interval_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/interval_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/iowait_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/iowait_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/load_15m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/load_15m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/load_1m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/load_1m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/load_5m": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/load_5m",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/logical_cores": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/logical_cores",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/runnable_processes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/runnable_processes",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/scope",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/cpu/steal_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/cpu/steal_percent",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/sample/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/sample/agent_session_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/sample/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/sample/boot_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/sample/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/sample/node_id",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/sample/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/sample/observed_at",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/sample/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/sample/sequence",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/worker_count": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/worker_count",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_to_diagnosis_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_to_diagnosis_seconds",
+      "sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+      "source_class": "harness_measurement"
+    }
+  },
+  "relocated_scenario_fields": {
+    "resolved_detail": "/incident"
+  },
+  "scenario": {
+    "cleanup": {
+      "cleanup_verified": true,
+      "helper": {
+        "cleaned": true
+      },
+      "ordinary_reporting_restored": true,
+      "ordinary_samples_after": {
+        "node-a": {
+          "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+          "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+          "node_id": "node-a",
+          "observed_at": "2026-11-29T20:41:43.405076Z",
+          "sequence": 127
+        },
+        "node-b": {
+          "agent_session_id": "cd905a5d-0296-4db6-8265-942fe5bec082",
+          "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+          "node_id": "node-b",
+          "observed_at": "2026-11-29T20:41:45.286189Z",
+          "sequence": 127
+        }
+      },
+      "worker_state_after": "absent"
+    },
+    "configuration": {
+      "accepted_slot": 3,
+      "cadence_seconds": 5,
+      "cpu_rule": {
+        "consecutive_samples": 3,
+        "max_gap_seconds": 10,
+        "recovery_busy_percent": 80,
+        "severity": "warning",
+        "trigger_busy_percent": 90
+      },
+      "input_scope": "Sanitized evidence projection of the accepted local drill. Rule guidance describes investigation options only."
+    },
+    "events": {
+      "api_diagnosis": {
+        "monotonic_seconds": 7969.373170595,
+        "utc": "2026-11-29T20:41:24.066793+00:00"
+      },
+      "api_resolution": {
+        "monotonic_seconds": 7984.999882581,
+        "utc": "2026-11-29T20:41:39.693512+00:00"
+      },
+      "cleanup_complete": {
+        "monotonic_seconds": 7969.476208389,
+        "utc": "2026-11-29T20:41:24.169830+00:00"
+      },
+      "injection_start": {
+        "monotonic_seconds": 7950.686904132,
+        "utc": "2026-11-29T20:41:05.380526+00:00"
+      },
+      "threshold_observed": {
+        "monotonic_seconds": 7960.033739059,
+        "utc": "2026-11-29T20:41:14.727366+00:00"
+      }
+    },
+    "injection_to_diagnosis_seconds": 18.68626646300072,
+    "original_observation": {
+      "reference_first": {
+        "active_incident_count": 0,
+        "cpu": {
+          "busy_percent": 0.6,
+          "interval_seconds": 5.00344289900022,
+          "iowait_percent": 0.0,
+          "load_15m": 0.04,
+          "load_1m": 0.0,
+          "load_5m": 0.0,
+          "logical_cores": 2,
+          "runnable_processes": 7,
+          "scope": "host",
+          "steal_percent": 0.0
+        },
+        "fresh": true,
+        "node_id": "node-b",
+        "observed_at": "2026-11-29T20:41:00.287782Z"
+      },
+      "reference_last": {
+        "active_incident_count": 0,
+        "cpu": {
+          "busy_percent": 0.6006006006006006,
+          "interval_seconds": 4.99756674299897,
+          "iowait_percent": 0.0,
+          "load_15m": 0.03,
+          "load_1m": 0.0,
+          "load_5m": 0.0,
+          "logical_cores": 2,
+          "runnable_processes": 3,
+          "scope": "host",
+          "steal_percent": 0.0
+        },
+        "fresh": true,
+        "node_id": "node-b",
+        "observed_at": "2026-11-29T20:41:35.287084Z"
+      },
+      "reference_points_checked": 37
+    },
+    "reference": "node-b",
+    "resource": "cpu",
+    "scenario": "cpu",
+    "status": "passed",
+    "target": "node-a",
+    "timing": {
+      "injection_to_diagnosis_seconds_definition": "injection_start to api_diagnosis on the measurement controller's monotonic clock",
+      "trigger_to_diagnosis_seconds_definition": "threshold_observed to api_diagnosis on the measurement controller's monotonic clock"
+    },
+    "trigger_observation": {
+      "cpu": {
+        "busy_percent": 100.0,
+        "interval_seconds": 4.993159915999968,
+        "iowait_percent": 0.0,
+        "load_15m": 0.11,
+        "load_1m": 0.62,
+        "load_5m": 0.15,
+        "logical_cores": 2,
+        "runnable_processes": 7,
+        "scope": "host",
+        "steal_percent": 0.0
+      },
+      "sample": {
+        "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+        "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+        "node_id": "node-a",
+        "observed_at": "2026-11-29T20:41:13.400805Z",
+        "sequence": 121
+      },
+      "worker_count": 4
+    },
+    "trigger_to_diagnosis_seconds": 9.33943153600012
+  },
+  "schema_version": 1
+}

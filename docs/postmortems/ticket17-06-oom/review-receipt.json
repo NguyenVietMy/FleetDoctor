@@ -1,0 +1,1498 @@
+{
+  "actual_model": "claude-opus-5-5",
+  "claim_count": 45,
+  "claim_dispositions": [
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/rule",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/severity",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/node_id",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/resource",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/cgroup_path",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:0",
+      "draft_citations": [
+        "/incident/rule",
+        "/incident/severity",
+        "/incident/node_id",
+        "/incident/resource",
+        "/incident/opening_evidence/cgroup_path"
+      ],
+      "original_kind": "observed",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/event_delta/oom",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/event_delta/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events/oom",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events/max",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events/high",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:1",
+      "draft_citations": [
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/event_delta/oom",
+        "/incident/opening_evidence/event_delta/oom_kill",
+        "/incident/opening_evidence/workload/events/oom",
+        "/incident/opening_evidence/workload/events/oom_kill",
+        "/incident/opening_evidence/workload/events/max",
+        "/incident/opening_evidence/workload/events/high"
+      ],
+      "original_kind": "observed",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/usage_ratio",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/max_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/max_unlimited",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/swap_max_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/swap_max_unlimited",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/swap_current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:2",
+      "draft_citations": [
+        "/incident/opening_evidence/workload/current_bytes",
+        "/incident/opening_evidence/workload/usage_ratio",
+        "/incident/opening_evidence/workload/max_bytes",
+        "/incident/opening_evidence/workload/max_unlimited",
+        "/incident/opening_evidence/workload/swap_max_bytes",
+        "/incident/opening_evidence/workload/swap_max_unlimited",
+        "/incident/opening_evidence/workload/swap_current_bytes"
+      ],
+      "original_kind": "observed",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/usage_ratio",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/event_delta/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/real_kill_status/allocator_absent_before_stop",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/incident/opening_evidence/workload/current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "symptoms:3",
+      "draft_citations": [
+        "/incident/opening_evidence/workload/current_bytes",
+        "/incident/opening_evidence/workload/usage_ratio",
+        "/incident/opening_evidence/event_delta/oom_kill"
+      ],
+      "original_kind": "inference",
+      "reason": "Zero bytes is the observed post-event sample. The harness readback confirms allocator absence before stop. A causal or pre-event memory trajectory should not be reconstructed."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events/max",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events_before/max",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/max_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "symptoms:4",
+      "draft_citations": [
+        "/incident/opening_evidence/workload/events/max",
+        "/incident/opening_evidence/workload/events_before/max",
+        "/incident/opening_evidence/workload/max_bytes"
+      ],
+      "original_kind": "inference",
+      "reason": "The cumulative max counter is compatible with memory-max events. It does not establish their time or that this limit triggered the kill."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/preflight/reference/active_incident_count",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/preflight/reference/node_id",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/preflight/reference/observed_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/preflight/reference/fresh",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:0",
+      "draft_citations": [
+        "/scenario/original_observation/reference_points_checked",
+        "/scenario/original_observation/reference_first/node_id",
+        "/scenario/original_observation/reference_first/observed_at",
+        "/scenario/original_observation/reference_first/active_incident_count",
+        "/scenario/original_observation/reference_first/fresh",
+        "/scenario/original_observation/reference_last/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/injection_start/utc",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/injection_start/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/5/scenario",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/5/target",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:1",
+      "draft_citations": [
+        "/scenario/events/injection_start/utc",
+        "/scenario/events/injection_start/monotonic_seconds",
+        "/scenario/scenario",
+        "/scenario/target"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/observed_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opened_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:2",
+      "draft_citations": [
+        "/incident/opening_evidence/observed_at",
+        "/incident/opening_evidence/sequence",
+        "/incident/opened_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/ordinary_trigger_samples/0/observed_by_harness_monotonic",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/diagnosis_received_monotonic",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/injection_start/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:3",
+      "draft_citations": [
+        "/scenario/events/local_oom_event_observed_by_harness/monotonic_seconds",
+        "/scenario/events/diagnosis_detail_receipt/monotonic_seconds",
+        "/scenario/injection_to_diagnosis_seconds",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/timing/injection_to_diagnosis_seconds_definition",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/stop_acknowledged/utc",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/stop_acknowledged/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:4",
+      "draft_citations": [
+        "/scenario/events/stop_acknowledged/utc",
+        "/scenario/events/stop_acknowledged/monotonic_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/0/identity/3",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/1/identity/3",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/identity/3",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/identity/2",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/configuration/max_gap_seconds",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:5",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/1/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/2/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/2/identity/sequence",
+        "/scenario/configuration/cadence_seconds",
+        "/incident/configuration/max_gap_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/evaluated_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/updated_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/status",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/oom_timing/resolution_receipt/0",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/release_acknowledged/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:6",
+      "draft_citations": [
+        "/incident/resolved_at",
+        "/incident/evaluated_at",
+        "/incident/updated_at",
+        "/incident/status",
+        "/scenario/events/resolved_detail_receipt/monotonic_seconds",
+        "/scenario/events/cgroup_release_acknowledged/monotonic_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/after/node-b/sequence",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/after/node-b/observed_at",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/after/node-a/sequence",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/after/node-a/observed_at",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:7",
+      "draft_citations": [
+        "/scenario/cleanup/ordinary_samples_after/node-b/sequence",
+        "/scenario/cleanup/ordinary_samples_after/node-b/observed_at",
+        "/scenario/cleanup/ordinary_samples_after/node-a/sequence",
+        "/scenario/cleanup/ordinary_samples_after/node-a/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/injection_start/utc",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/injection_start/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/stop_acknowledged/utc",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/stop_acknowledged/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/ordinary_trigger_samples/0/observed_by_harness_monotonic",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opened_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/diagnosis_received_monotonic",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "timeline:8",
+      "draft_citations": [
+        "/scenario/events/injection_start/utc",
+        "/scenario/events/injection_start/monotonic_seconds",
+        "/scenario/events/stop_acknowledged/utc",
+        "/scenario/events/stop_acknowledged/monotonic_seconds",
+        "/scenario/events/local_oom_event_observed_by_harness/monotonic_seconds",
+        "/incident/opened_at",
+        "/scenario/trigger_to_diagnosis_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "Do not map controller monotonic marks into collector UTC to infer ordering or transport delay. State the accepted 0.078 s from validated harness observation to diagnosis detail receipt, and the separate 4.734 s injection-origin interval."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opened_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/diagnosis_received_monotonic",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/oom_timing/resolution_receipt/0",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:9",
+      "draft_citations": [
+        "/incident/opened_at",
+        "/incident/resolved_at",
+        "/scenario/events/diagnosis_detail_receipt/monotonic_seconds",
+        "/scenario/events/resolved_detail_receipt/monotonic_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "The preflight, controller times, collector lifecycle and all three fresh samples match the archives. Each elapsed interval keeps a single clock basis."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "timeline:10",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Latest evidence sequence 21 and post-cleanup ordinary sequence 23 are observed endpoints. The raw record does not determine the precise kernel kill timestamp."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:0",
+      "draft_citations": [
+        "/incident/diagnosis"
+      ],
+      "original_kind": "observed",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/kernel_log_coverage",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/kernel_log_coverage",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/local_events",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/usage_limit",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/process_inventory",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/snapshot",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:1",
+      "draft_citations": [
+        "/incident/opening_evidence/kernel_log_coverage",
+        "/incident/latest_evidence/kernel_log_coverage",
+        "/incident/opening_evidence/coverage/local_events",
+        "/incident/opening_evidence/coverage/usage_limit",
+        "/incident/opening_evidence/coverage/process_inventory",
+        "/incident/opening_evidence/coverage/snapshot"
+      ],
+      "original_kind": "observed",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/max_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/swap_max_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events/max",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/kernel_log_coverage",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "diagnosis:2",
+      "draft_citations": [
+        "/incident/opening_evidence/workload/max_bytes",
+        "/incident/opening_evidence/workload/swap_max_bytes",
+        "/incident/opening_evidence/workload/events/max",
+        "/incident/diagnosis",
+        "/incident/opening_evidence/kernel_log_coverage"
+      ],
+      "original_kind": "inference",
+      "reason": "Retain the configured 48 MiB bound, zero swap cap and cumulative event counts as context. Exact limiting mechanism remains unestablished."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/5/scenario",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/5/target",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/5/status",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/real_kill_status/allocator_absent_before_stop",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/real_kill_status/kernel_local_oom_kill_advanced",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:3",
+      "draft_citations": [
+        "/scenario/scenario",
+        "/scenario/target",
+        "/scenario/status",
+        "/scenario/trigger_observation/allocator_absent_before_stop",
+        "/scenario/trigger_observation/kernel_local_oom_kill_advanced"
+      ],
+      "original_kind": "observed",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The generation identity, counters and limits match the raw data. Local counter evidence supports a scoped kill and victim or exact limiting mechanism remain unestablished."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/generation/boot_id",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/generation/st_dev",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/generation/st_ino",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/generation/boot_id",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/generation/st_ino",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/agent_session_id",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/agent_session_id",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:0",
+      "draft_citations": [
+        "/incident/opening_evidence/generation/boot_id",
+        "/incident/opening_evidence/generation/st_dev",
+        "/incident/opening_evidence/generation/st_ino",
+        "/incident/latest_evidence/generation/boot_id",
+        "/incident/latest_evidence/generation/st_ino",
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/latest_evidence/agent_session_id"
+      ],
+      "original_kind": "observed",
+      "reason": "Archived observations confirm matching cgroup generation and stable event counter snapshots. The remaining descriptions match frozen settings and guidance."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/0/workload/cgroup_path",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/0/workload/st_ino",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/1/workload/st_ino",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/workload/st_ino",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/workload/boot_id",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/identity/1",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:1",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/workload/cgroup_path",
+        "/scenario/recovery_observation/confirmations/0/workload/st_ino",
+        "/scenario/recovery_observation/confirmations/1/workload/st_ino",
+        "/scenario/recovery_observation/confirmations/2/workload/st_ino",
+        "/scenario/recovery_observation/confirmations/2/workload/boot_id",
+        "/scenario/recovery_observation/confirmations/2/identity/agent_session_id"
+      ],
+      "original_kind": "observed",
+      "reason": "Archived observations confirm matching cgroup generation and stable event counter snapshots. The remaining descriptions match frozen settings and guidance."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events_stable",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/workload/events_stable",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/0/workload/events_stable",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/workload/events_stable",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events_before/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/workload/events_before/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:2",
+      "draft_citations": [
+        "/incident/opening_evidence/workload/events_stable",
+        "/incident/latest_evidence/workload/events_stable",
+        "/scenario/recovery_observation/confirmations/0/workload/events_stable",
+        "/scenario/recovery_observation/confirmations/2/workload/events_stable",
+        "/incident/opening_evidence/workload/events_before/oom_kill",
+        "/incident/latest_evidence/workload/events_before/oom_kill"
+      ],
+      "original_kind": "observed",
+      "reason": "Archived observations confirm matching cgroup generation and stable event counter snapshots. The remaining descriptions match frozen settings and guidance."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/memory_available",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/memory_available",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/scope",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/workload/scope",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:3",
+      "draft_citations": [
+        "/incident/opening_evidence/memory_available",
+        "/incident/latest_evidence/memory_available",
+        "/incident/opening_evidence/workload/scope",
+        "/incident/latest_evidence/workload/scope"
+      ],
+      "original_kind": "observed",
+      "reason": "Archived observations confirm matching cgroup generation and stable event counter snapshots. The remaining descriptions match frozen settings and guidance."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/configuration/max_gap_seconds",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/configuration/recovery_percent",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/configuration/severity",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/oom_rule/consecutive_samples",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/oom_rule/recovery_percent",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:4",
+      "draft_citations": [
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/incident/configuration/recovery_percent",
+        "/incident/configuration/severity",
+        "/scenario/configuration/oom_rule/consecutive_samples",
+        "/scenario/configuration/oom_rule/recovery_percent"
+      ],
+      "original_kind": "observed",
+      "reason": "Archived observations confirm matching cgroup generation and stable event counter snapshots. The remaining descriptions match frozen settings and guidance."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/0",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/1",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/2",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/3",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:5",
+      "draft_citations": [
+        "/incident/investigation_steps/0",
+        "/incident/investigation_steps/1",
+        "/incident/investigation_steps/2",
+        "/incident/investigation_steps/3"
+      ],
+      "original_kind": "observed",
+      "reason": "Archived observations confirm matching cgroup generation and stable event counter snapshots. The remaining descriptions match frozen settings and guidance."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/1",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/2",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/kernel_log_coverage",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/stop_acknowledged/utc",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/release_acknowledged/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "evidence:6",
+      "draft_citations": [
+        "/incident/investigation_steps/1",
+        "/incident/investigation_steps/2",
+        "/incident/opening_evidence/kernel_log_coverage",
+        "/scenario/events/stop_acknowledged/utc",
+        "/scenario/events/cgroup_release_acknowledged/monotonic_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "The report retains usage, limits and event counter observations plus the separate stop and recovery workflow. The guideline's suggested kernel and application investigations are not established actions."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/incident/evidence_fresh",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/evidence_fresh",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:7",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw active and resolved details each contain evidence_fresh=true. The compact projection keeps matching UUID and opening evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/injection/memory_current",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/ordinary_trigger_samples/0/workload/current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:8",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw injector report retains a setup memory_current value of 1,597,440 bytes, with no continuous lead-up or peak trajectory. The opening agent evidence was sampled after the local event."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/0/workload/current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/1/workload/usage_ratio",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/workload/usage_ratio",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/0/workload/events/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/1/workload/events/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/workload/events/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/workload/swap_current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:0",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/workload/current_bytes",
+        "/scenario/recovery_observation/confirmations/1/workload/usage_ratio",
+        "/scenario/recovery_observation/confirmations/2/workload/usage_ratio",
+        "/scenario/recovery_observation/confirmations/0/workload/events/oom_kill",
+        "/scenario/recovery_observation/confirmations/1/workload/events/oom_kill",
+        "/scenario/recovery_observation/confirmations/2/workload/events/oom_kill",
+        "/scenario/recovery_observation/confirmations/2/workload/swap_current_bytes"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed same-generation recoveries, monotonic resolution-before-release, post-release absence and the limited workload outcome."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/sequence",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/event_delta/oom",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/event_delta/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/latest_evidence/workload/usage_ratio",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:1",
+      "draft_citations": [
+        "/incident/latest_evidence/sequence",
+        "/incident/latest_evidence/event_delta/oom",
+        "/incident/latest_evidence/event_delta/oom_kill",
+        "/incident/latest_evidence/workload/usage_ratio"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed same-generation recoveries, monotonic resolution-before-release, post-release absence and the limited workload outcome."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/status",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/resolution_reason",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:2",
+      "draft_citations": [
+        "/incident/status",
+        "/incident/resolved_at",
+        "/incident/resolution_reason"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed same-generation recoveries, monotonic resolution-before-release, post-release absence and the limited workload outcome."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/configuration/recovery_percent",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples/2/identity/3",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/incident/configuration/recovery_percent",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery_samples",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "recovery:3",
+      "draft_citations": [
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/recovery_percent",
+        "/scenario/recovery_observation/confirmations/2/identity/observed_at",
+        "/incident/resolved_at"
+      ],
+      "original_kind": "inference",
+      "reason": "The rule requires stable counters with zero new OOM/kill events, usage below 80%, and three consecutive qualifying observations. The recorded confirmations satisfy the selected conditions. Use the receipt clock only for elapsed receipt intervals."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/release/released",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/ordinary_reporting_restored",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/absent/node-a/unit_load_state",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/absent/node-b/unit_load_state",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/absent/node-a/leaf_and_state_files_absent",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/absent/node-b/leaf_and_state_files_absent",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:4",
+      "draft_citations": [
+        "/scenario/cleanup/cgroup_released",
+        "/scenario/cleanup/cleanup_verified",
+        "/scenario/cleanup/ordinary_reporting_restored",
+        "/scenario/cleanup/post_release/node-a/unit_load_state",
+        "/scenario/cleanup/post_release/node-b/unit_load_state",
+        "/scenario/cleanup/post_release/node-a/leaf_and_state_files_absent",
+        "/scenario/cleanup/post_release/node-b/leaf_and_state_files_absent"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed same-generation recoveries, monotonic resolution-before-release, post-release absence and the limited workload outcome."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/events/release_acknowledged/monotonic_seconds",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/boundary.json",
+          "pointer": "/oom_timing/resolution_receipt/0",
+          "sha256": "ee097f471300152869da6a1c36e548c35ab58084647642a6a7f6d5130418e547"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/3",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:5",
+      "draft_citations": [
+        "/scenario/events/cgroup_release_acknowledged/monotonic_seconds",
+        "/scenario/events/resolved_detail_receipt/monotonic_seconds",
+        "/incident/investigation_steps/3"
+      ],
+      "original_kind": "inference",
+      "reason": "Confirmed same-generation recoveries, monotonic resolution-before-release, post-release absence and the limited workload outcome."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:6",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Confirmed same-generation recoveries, monotonic resolution-before-release, post-release absence and the limited workload outcome."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/kernel_log_coverage",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/investigation_steps/1",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:0",
+      "draft_citations": [
+        "/incident/opening_evidence/kernel_log_coverage",
+        "/incident/diagnosis",
+        "/incident/investigation_steps/1"
+      ],
+      "original_kind": "inference",
+      "reason": "Kernel log coverage was unavailable. Scoped logs could add context in another run, with no guarantee of identifying the exact limiting mechanism."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/current_bytes",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:1",
+      "draft_citations": [
+        "/incident/opening_evidence/workload/current_bytes",
+        "/scenario/configuration/cadence_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "Retain the zero-byte post-event snapshot and nominal cadence. Event-triggered/peak collection is a proposal outside the observed drill."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/workload/events/max",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/event_delta/oom",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opening_evidence/event_delta/oom_kill",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "omitted",
+      "claim_id": "lessons:2",
+      "draft_citations": [
+        "/incident/opening_evidence/workload/events/max",
+        "/incident/opening_evidence/event_delta/oom",
+        "/incident/opening_evidence/event_delta/oom_kill"
+      ],
+      "original_kind": "inference",
+      "reason": "The raw max/high counters and event stability are retained. A new counter-delta feature is outside this factual review."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/ordinary_trigger_samples/0/observed_by_harness_monotonic",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/diagnosis_received_monotonic",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/opened_at",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "lessons:3",
+      "draft_citations": [
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/events/local_oom_event_observed_by_harness/monotonic_seconds",
+        "/incident/opened_at"
+      ],
+      "original_kind": "inference",
+      "reason": "Use the defined harness trigger-to-receipt interval. No cross-clock ordering or sub-second injection-to-diagnosis claim follows."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/resolution_reason",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/recovery/status",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        }
+      ],
+      "assessment": "omitted",
+      "claim_id": "lessons:4",
+      "draft_citations": [
+        "/incident/resolution_reason",
+        "/incident/status"
+      ],
+      "original_kind": "inference",
+      "reason": "The field is null. Introducing a resolution label is a product change outside this review."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/06-oom-node-b/report.json",
+          "pointer": "/preflight/reference/active_incident_count",
+          "sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/5/reference",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:5",
+      "draft_citations": [
+        "/scenario/original_observation/reference_points_checked",
+        "/scenario/reference"
+      ],
+      "original_kind": "inference",
+      "reason": "The report includes one checked preflight reference view and a later ordinary post-cleanup sample. These are scoped checks."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "lessons:6",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The evidence does not establish execution of kernel victim correlation or application-log review. Treat them as rule guidance only."
+    }
+  ],
+  "draft_sha256": "934794caff669296e88e4e5a490e9548728c45c8f5d0456f859d9a3a69a6a470",
+  "evidence_sha256": "8142369c330c595986e847756233fcb0d63c79551b30ef0602154f5371c92ece",
+  "incident_id": "4cd6f7d1-4a17-4d0f-bcdd-50ccbc0258b5",
+  "owner_author_acceptance": "pending",
+  "projection_sha256": "3120faeaad7f91e79dad994dcf4e76a4774d8b112a08549d04b74cfeb1c8346d",
+  "reviewed_at": "2026-12-06T19:55:01.775315+00:00",
+  "reviewed_final_sha256": "4cfda86391728e50bbf3de410f19399550336b78ba7b354f326b0fb28efb66c5",
+  "reviewer": "coordinator/agent",
+  "schema_version": 1,
+  "source_record_sha256": "05db76a33ca58db926d2c0d3cf2a3c3fecbf79800dad9ee5635c6490a800c213",
+  "source_slot": 6,
+  "validated_claim_citations": 172
+}

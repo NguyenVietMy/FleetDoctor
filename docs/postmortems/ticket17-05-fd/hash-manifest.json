@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "draft.md": "e6cff1ffdd0a2b8e795953837b49d1414b3ed7037dd2b5d32b84f7f3b4d0a346",
+    "evidence.json": "cee03f9b13149559fe260fadc122ad935e5515d5fe4b2457c0b5df85bc9671d5",
+    "model-usage.json": "ae87b456a331c45588718c93de9fa9b84acf884d4519b0a39d965997106afd2e",
+    "review-receipt.json": "e9ab3f334ebecdc3825a2aa88084c48299a2d3938c722cb3e4b7df27df91ba1d",
+    "reviewed-final.md": "6e6fca9e9629e835409f49a751daadf2619f59f5cdfceee6bca604970a6d06cd"
+  },
+  "schema_version": 1
+}

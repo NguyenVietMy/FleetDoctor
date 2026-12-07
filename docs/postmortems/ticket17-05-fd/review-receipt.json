@@ -1,0 +1,1148 @@
+{
+  "actual_model": "claude-opus-5-5",
+  "claim_count": 42,
+  "claim_dispositions": [
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/rule",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/severity",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/node_id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/resource",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:0",
+      "draft_citations": [
+        "/incident/rule",
+        "/incident/severity",
+        "/incident/node_id",
+        "/incident/resource"
+      ],
+      "original_kind": "observed",
+      "reason": "Raw opening identity, pressure and growth counters support this assessment."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/descriptor_count",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/soft_limit",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/limit_unlimited",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/pressure_ratio",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:1",
+      "draft_citations": [
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/observation/descriptor_count",
+        "/incident/opening_evidence/observation/soft_limit",
+        "/incident/opening_evidence/observation/limit_unlimited",
+        "/incident/opening_evidence/observation/pressure_ratio"
+      ],
+      "original_kind": "observed",
+      "reason": "Raw opening identity, pressure and growth counters support this assessment."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/pressure_ratio",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/trigger_percent",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:2",
+      "draft_citations": [
+        "/incident/opening_evidence/observation/pressure_ratio",
+        "/incident/configuration/trigger_percent"
+      ],
+      "original_kind": "inference",
+      "reason": "Raw opening identity, pressure and growth counters support this assessment."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/count_delta",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/growth_per_second",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/growth_interval_seconds",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/suspected_leak",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:3",
+      "draft_citations": [
+        "/incident/opening_evidence/observation/count_delta",
+        "/incident/opening_evidence/observation/growth_per_second",
+        "/incident/opening_evidence/observation/growth_interval_seconds",
+        "/incident/opening_evidence/suspected_leak"
+      ],
+      "original_kind": "observed",
+      "reason": "Raw opening identity, pressure and growth counters support this assessment."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/configured",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/watched",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/watch",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/watch_revision",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:4",
+      "draft_citations": [
+        "/incident/opening_evidence/observation/configured",
+        "/incident/opening_evidence/observation/watched",
+        "/incident/opening_evidence/coverage/watch",
+        "/incident/opening_evidence/coverage/watch_revision"
+      ],
+      "original_kind": "observed",
+      "reason": "Raw opening identity, pressure and growth counters support this assessment."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/events/pressure_requested/utc",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:0",
+      "draft_citations": [
+        "/scenario/events/wrapper_pressure_requested/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/events/actual_resource_trigger_observed/utc",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:1",
+      "draft_citations": [
+        "/scenario/events/actual_resource_trigger_observed/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observed_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:2",
+      "draft_citations": [
+        "/incident/opening_evidence/observed_at",
+        "/incident/opening_evidence/sequence"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opened_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:3",
+      "draft_citations": [
+        "/incident/opened_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/events/matching_incident_observed/utc",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:4",
+      "draft_citations": [
+        "/scenario/events/matching_incident_observed/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observed_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/sequence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/observed_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:5",
+      "draft_citations": [
+        "/incident/latest_evidence/observed_at",
+        "/incident/latest_evidence/sequence",
+        "/incident/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/evaluated_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/updated_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/status",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:6",
+      "draft_citations": [
+        "/incident/evaluated_at",
+        "/incident/resolved_at",
+        "/incident/updated_at",
+        "/incident/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/events/matching_recovery_observed/utc",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:7",
+      "draft_citations": [
+        "/scenario/events/matching_recovery_observed/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/after/node-a/observed_at",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/after/node-b/observed_at",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:8",
+      "draft_citations": [
+        "/scenario/cleanup/ordinary_samples_after/node-a/observed_at",
+        "/scenario/cleanup/ordinary_samples_after/node-b/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/events/matching_incident_observed/monotonic_seconds",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/events/actual_resource_trigger_observed/monotonic_seconds",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/polls/64/completed_monotonic",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/events/pressure_requested/monotonic_seconds",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:9",
+      "draft_citations": [
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/injection_to_diagnosis_seconds",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition",
+        "/scenario/timing/injection_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "observed",
+      "reason": "The wrapper start/timing and stock marks reproduce the accepted measurements. The raw lifecycle and ordinary samples match their stated timestamps."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/events/actual_resource_trigger_observed/utc",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observed_at",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:10",
+      "draft_citations": [
+        "/scenario/events/actual_resource_trigger_observed/utc",
+        "/incident/opening_evidence/observed_at",
+        "/incident/configuration/consecutive_samples",
+        "/scenario/configuration/cadence_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "The collector sample and harness trigger mark use distinct origins. Use 12.187 s for the accepted trigger stopwatch interval. The rule requires three samples."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/polls",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/incident/opening_evidence/sequence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/sequence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:11",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Raw polling holds pressure readings and controller marks, while the selected detail has the opening and latest sequences. Specific intermediate sample identities are not established by those polling rows."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:0",
+      "draft_citations": [
+        "/incident/diagnosis"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the embedded diagnosis, the boot/PID/start identity and zero growth in the raw opening and recovery samples."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/growth_per_second",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/suspected_leak",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/growth_per_second",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/suspected_leak",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:1",
+      "draft_citations": [
+        "/incident/diagnosis",
+        "/incident/opening_evidence/observation/growth_per_second",
+        "/incident/opening_evidence/suspected_leak",
+        "/incident/latest_evidence/observation/growth_per_second",
+        "/incident/latest_evidence/suspected_leak"
+      ],
+      "original_kind": "inference",
+      "reason": "Checked the embedded diagnosis, the boot/PID/start identity and zero growth in the raw opening and recovery samples."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/identity/boot_id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/identity/pid",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/identity/starttime_ticks",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/identity/boot_id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/identity/pid",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/identity/starttime_ticks",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:2",
+      "draft_citations": [
+        "/incident/opening_evidence/identity/boot_id",
+        "/incident/opening_evidence/identity/pid",
+        "/incident/opening_evidence/identity/starttime_ticks",
+        "/incident/latest_evidence/identity/boot_id",
+        "/incident/latest_evidence/identity/pid",
+        "/incident/latest_evidence/identity/starttime_ticks"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the embedded diagnosis, the boot/PID/start identity and zero growth in the raw opening and recovery samples."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/identity/starttime_ticks",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/identity/starttime_ticks",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:3",
+      "draft_citations": [
+        "/incident/opening_evidence/identity/starttime_ticks",
+        "/incident/latest_evidence/identity/starttime_ticks"
+      ],
+      "original_kind": "inference",
+      "reason": "Checked the embedded diagnosis, the boot/PID/start identity and zero growth in the raw opening and recovery samples."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/incident/opening_evidence/observation/comm",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The original observation contains the process comm label. The compact projection intentionally omits it. The label does not identify descriptor targets or establish a causal mechanism."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Checked the embedded diagnosis, the boot/PID/start identity and zero growth in the raw opening and recovery samples."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/trigger_percent",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/recovery_percent",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/max_gap_seconds",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/severity",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:0",
+      "draft_citations": [
+        "/incident/configuration/trigger_percent",
+        "/incident/configuration/recovery_percent",
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/incident/configuration/severity"
+      ],
+      "original_kind": "observed",
+      "reason": "The frozen settings, raw selected samples, helper measurements and accepted journal agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/descriptor_count",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/soft_limit",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/pressure_ratio",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/count_delta",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/growth_per_second",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/suspected_leak",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:1",
+      "draft_citations": [
+        "/incident/latest_evidence/observation/descriptor_count",
+        "/incident/latest_evidence/observation/soft_limit",
+        "/incident/latest_evidence/observation/pressure_ratio",
+        "/incident/latest_evidence/observation/count_delta",
+        "/incident/latest_evidence/observation/growth_per_second",
+        "/incident/latest_evidence/suspected_leak"
+      ],
+      "original_kind": "observed",
+      "reason": "The frozen settings, raw selected samples, helper measurements and accepted journal agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/watched",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/coverage/watch_revision",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/coverage/admission_capacity",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/fd_available",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:2",
+      "draft_citations": [
+        "/incident/latest_evidence/observation/watched",
+        "/incident/latest_evidence/coverage/watch_revision",
+        "/incident/latest_evidence/coverage/admission_capacity",
+        "/incident/latest_evidence/fd_available"
+      ],
+      "original_kind": "observed",
+      "reason": "The frozen settings, raw selected samples, helper measurements and accepted journal agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/agent_session_id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/agent_session_id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/node_id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:3",
+      "draft_citations": [
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/latest_evidence/agent_session_id",
+        "/incident/latest_evidence/node_id"
+      ],
+      "original_kind": "observed",
+      "reason": "The frozen settings, raw selected samples, helper measurements and accepted journal agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/actual_trigger/helper/measurement/descriptor_count",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/actual_trigger/helper/measurement/pressure_ratio",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/release/measurement/descriptor_count",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/release/measurement/pressure_ratio",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/release/measurement/pid",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:4",
+      "draft_citations": [
+        "/scenario/trigger_observation/helper/descriptor_count",
+        "/scenario/trigger_observation/helper/pressure_ratio",
+        "/scenario/recovery_observation/helper/descriptor_count",
+        "/scenario/recovery_observation/helper/pressure_ratio",
+        "/scenario/recovery_observation/helper/pid"
+      ],
+      "original_kind": "observed",
+      "reason": "The frozen settings, raw selected samples, helper measurements and accepted journal agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/4/reference",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/4/target",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/4/scenario",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/4/status",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:5",
+      "draft_citations": [
+        "/scenario/reference",
+        "/scenario/target",
+        "/scenario/scenario",
+        "/scenario/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The frozen settings, raw selected samples, helper measurements and accepted journal agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/incident/evidence_fresh",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/evidence_fresh",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:6",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Both archived view freshness flags are true. The drafter excludes those flags from compact evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/incident/id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/incident/opening_evidence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:7",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The source uses incident and recovery detail objects. Their same UUID and opening evidence are retained in the selected projection."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/resolution_reason",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/resolution_reason",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/status",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:0",
+      "draft_citations": [
+        "/incident/resolution_reason",
+        "/incident/latest_evidence/resolution_reason",
+        "/incident/status"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked descriptor release, matched below-threshold resolution and later wrapper cleanup and normal reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/pressure_ratio",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/recovery_percent",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:1",
+      "draft_citations": [
+        "/incident/latest_evidence/observation/pressure_ratio",
+        "/incident/configuration/recovery_percent"
+      ],
+      "original_kind": "inference",
+      "reason": "Checked descriptor release, matched below-threshold resolution and later wrapper cleanup and normal reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/release/released",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/fd_cleanup/cleaned",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/fd_status_after/state",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:2",
+      "draft_citations": [
+        "/scenario/cleanup/descriptors_released",
+        "/scenario/cleanup/worker_cleaned",
+        "/scenario/cleanup/cleanup_verified",
+        "/scenario/cleanup/worker_state_after"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked descriptor release, matched below-threshold resolution and later wrapper cleanup and normal reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/original_agent_configuration_restored",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/ordinary_reporting_restored",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:3",
+      "draft_citations": [
+        "/scenario/cleanup/original_agent_configuration_restored",
+        "/scenario/cleanup/ordinary_reporting_restored"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked descriptor release, matched below-threshold resolution and later wrapper cleanup and normal reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/after/node-a/agent_session_id",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/after/node-a/sequence",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/boundary.json",
+          "pointer": "/after/node-a/boot_id",
+          "sha256": "a438463afad6d73c025809a676b046f2c03469a3b52224b75ea071466ce025f4"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/agent_session_id",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "recovery:4",
+      "draft_citations": [
+        "/scenario/cleanup/ordinary_samples_after/node-a/agent_session_id",
+        "/scenario/cleanup/ordinary_samples_after/node-a/sequence",
+        "/scenario/cleanup/ordinary_samples_after/node-a/boot_id",
+        "/incident/latest_evidence/agent_session_id"
+      ],
+      "original_kind": "inference",
+      "reason": "Restoration of the original agent configuration is expressly recorded by the boundary. The target had a new ordinary session on the same boot."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/release/released",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "recovery:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The owned helper release and wrapper cleanup prove the drill actions. No fact about operator execution of rule guidance follows from those records."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/growth_per_second",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/growth_per_second",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:0",
+      "draft_citations": [
+        "/incident/diagnosis",
+        "/incident/opening_evidence/observation/growth_per_second",
+        "/incident/latest_evidence/observation/growth_per_second"
+      ],
+      "original_kind": "inference",
+      "reason": "Retain the actual zero growth and false suspected_leak in both cited samples. The diagnosis's generic conditional phrase cannot support a leak inference here."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observation/watched",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observation/watched",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:1",
+      "draft_citations": [
+        "/incident/opening_evidence/observation/watched",
+        "/incident/latest_evidence/observation/watched"
+      ],
+      "original_kind": "inference",
+      "reason": "The samples record differing watched flags on a configured identity. No cause, lag mechanism or evidence quality impact follows from these two flags alone."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/investigation_steps/0",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/investigation_steps/3",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:2",
+      "draft_citations": [
+        "/incident/investigation_steps/0",
+        "/incident/investigation_steps/3"
+      ],
+      "original_kind": "observed",
+      "reason": "The rule guidance describes later options about identity and owned cleanup. The draft identifies it as guidance."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/sequence",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/incident/evidence_fresh",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/recovery/evidence_fresh",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/05-fd-node-a/report.json",
+          "pointer": "/events/matching_recovery_observed",
+          "sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "lessons:3",
+      "draft_citations": [
+        "/incident/opening_evidence/sequence",
+        "/incident/latest_evidence/sequence",
+        "/incident/configuration/consecutive_samples"
+      ],
+      "original_kind": "inference",
+      "reason": "Raw details include freshness and match by resource and UUID. The frozen rule and helper/API stamps establish the reported drill result without constructing unseen sample values."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "lessons:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The run measures scoped pressure and recovery. Workload impact remains unmeasured."
+    }
+  ],
+  "draft_sha256": "e6cff1ffdd0a2b8e795953837b49d1414b3ed7037dd2b5d32b84f7f3b4d0a346",
+  "evidence_sha256": "cee03f9b13149559fe260fadc122ad935e5515d5fe4b2457c0b5df85bc9671d5",
+  "incident_id": "6464c904-ac5e-47ff-bbc7-ff26e125f882",
+  "owner_author_acceptance": "pending",
+  "projection_sha256": "cfd9c5e0d9b0da54ac5a26c5da5e15a3c1c8d3cd6ffec351182f1c8c612e80fc",
+  "reviewed_at": "2026-12-06T19:53:41.056683+00:00",
+  "reviewed_final_sha256": "6e6fca9e9629e835409f49a751daadf2619f59f5cdfceee6bca604970a6d06cd",
+  "reviewer": "coordinator/agent",
+  "schema_version": 1,
+  "source_record_sha256": "fdaf4edc89adf0949eef237482efbac5139ef2120ffed239dd7f0f80f2724b35",
+  "source_slot": 5,
+  "validated_claim_citations": 109
+}

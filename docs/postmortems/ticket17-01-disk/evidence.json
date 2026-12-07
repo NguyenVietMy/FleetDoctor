@@ -1,0 +1,1127 @@
+{
+  "attribution_limits": [
+    "Scenario and injector metadata describe test setup, not FleetDoctor diagnosis attribution.",
+    "A source pointer does not prove a sole culprit or telemetry-derived process/path identity."
+  ],
+  "incident": {
+    "configuration": {
+      "consecutive_samples": 3,
+      "max_gap_seconds": 10.0,
+      "recovery_percent": 90.0,
+      "severity": "critical",
+      "trigger_percent": 95.0
+    },
+    "diagnosis": "Filesystem /var/lib/fleetdoctor/chaos/disk has exhausted workload block space",
+    "evaluated_at": "2026-11-29T20:39:54.076996Z",
+    "id": "e882cc59-d0dc-468e-8606-5df9de550482",
+    "investigation_steps": [
+      "Check block and inode capacity for the monitored mount.",
+      "Verify mount and device identity before changing files.",
+      "Inspect usage in known workload directories and check for deleted files still held open.",
+      "Remove only owned expendable data or expand capacity. Confirm fresh usage below the recovery threshold.",
+      "Filesystem capacity telemetry does not identify the writer PID or file path."
+    ],
+    "latest_evidence": {
+      "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+      "block_available": true,
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "coverage": {
+        "block": "available"
+      },
+      "filesystem": {
+        "available_bytes": 377298944,
+        "block_usage_percent": 0.006513243595310464,
+        "free_bytes": 385351680,
+        "inode_usage_percent": 3.8194444444444446,
+        "inodes_free": 277,
+        "inodes_total": 288,
+        "mountpoint": "/var/lib/fleetdoctor/chaos/disk",
+        "total_bytes": 385376256,
+        "used_bytes": 24576
+      },
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:39:53.411239+00:00",
+      "sequence": 105
+    },
+    "node_id": "node-a",
+    "observed_at": "2026-11-29T20:39:53.411239Z",
+    "opened_at": "2026-11-29T20:39:33.992053Z",
+    "opening_evidence": {
+      "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+      "block_available": true,
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "coverage": {
+        "block": "available"
+      },
+      "filesystem": {
+        "available_bytes": 10297344,
+        "block_usage_percent": 97.27095093356492,
+        "free_bytes": 18350080,
+        "inode_usage_percent": 4.166666666666667,
+        "inodes_free": 276,
+        "inodes_total": 288,
+        "mountpoint": "/var/lib/fleetdoctor/chaos/disk",
+        "total_bytes": 385376256,
+        "used_bytes": 367026176
+      },
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:39:33.401578+00:00",
+      "sequence": 101
+    },
+    "resolution_reason": null,
+    "resolved_at": "2026-11-29T20:39:54.076996Z",
+    "resource": "/var/lib/fleetdoctor/chaos/disk",
+    "rule": "disk_block_exhaustion",
+    "severity": "critical",
+    "status": "resolved",
+    "updated_at": "2026-11-29T20:39:54.076996Z"
+  },
+  "omission_scope": "Omissions name top-level source fields not projected at their original location. Selected incident fields are relocated with leaf provenance. An omitted root field is not a claim of redaction: the same value may occur in retained harness subtrees. The full original records remain in the private bundle.",
+  "omissions": [
+    "incident_id",
+    "opening_detail"
+  ],
+  "omitted_selected_incident_fields": [
+    "evidence_fresh"
+  ],
+  "provenance": {
+    "/incident/configuration/consecutive_samples": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/consecutive_samples",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/max_gap_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/max_gap_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/recovery_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/recovery_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/severity",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/trigger_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/trigger_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/diagnosis": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/diagnosis",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/evaluated_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/evaluated_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/0": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/0",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/1": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/1",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/2": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/2",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/3": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/3",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/4": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/4",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/agent_session_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/block_available": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/block_available",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/boot_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/block": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/block",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/available_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/available_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/block_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/block_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/free_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/free_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/inode_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/inode_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/inodes_free": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/inodes_free",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/inodes_total": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/inodes_total",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/mountpoint": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/mountpoint",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/total_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/total_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/filesystem/used_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/filesystem/used_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/sequence",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opened_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opened_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/agent_session_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/block_available": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/block_available",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/boot_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/block": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/block",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/available_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/available_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/block_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/block_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/free_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/free_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/inode_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/inode_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/inodes_free": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/inodes_free",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/inodes_total": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/inodes_total",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/mountpoint": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/mountpoint",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/total_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/total_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/filesystem/used_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/filesystem/used_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/sequence",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/resolution_reason": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resolution_reason",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/resolved_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resolved_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/resource": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resource",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/rule": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/rule",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/severity",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/status",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/incident/updated_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/updated_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "collector_incident"
+    },
+    "/scenario/cleanup/cleanup_verified": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/cleanup_verified",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/helper/cleanup_complete": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/helper/cleanup_complete",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/helper/cleanup_utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/helper/cleanup_utc",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/mount_and_backing_inode_unchanged": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/mount_and_backing_inode_unchanged",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/mountpoint_after": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/mountpoint_after",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_reporting_restored": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_reporting_restored",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/agent_session_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/boot_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-a/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-a/sequence",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/agent_session_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/boot_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_samples_after/node-b/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_samples_after/node-b/sequence",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_injector"
+    },
+    "/scenario/configuration/accepted_slot": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/accepted_slot",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cadence_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cadence_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/disk_rule/consecutive_samples": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/disk_rule/consecutive_samples",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/disk_rule/max_gap_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/disk_rule/max_gap_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/disk_rule/recovery_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/disk_rule/recovery_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/disk_rule/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/disk_rule/severity",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/disk_rule/trigger_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/disk_rule/trigger_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/input_scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/input_scope",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_diagnosis/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_diagnosis/monotonic_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_diagnosis/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_diagnosis/utc",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_resolution/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_resolution/monotonic_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/api_resolution/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/api_resolution/utc",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/cleanup_complete/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/cleanup_complete/monotonic_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/cleanup_complete/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/cleanup_complete/utc",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/injection_start/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/injection_start/monotonic_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/injection_start/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/injection_start/utc",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/threshold_observed/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/threshold_observed/monotonic_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/threshold_observed/utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/threshold_observed/utc",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/injection_to_diagnosis_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/injection_to_diagnosis_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/original_observation/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/agent_session_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/boot_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/available_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/available_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/block_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/block_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/free_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/free_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/inode_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/inode_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/inodes_free": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/inodes_free",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/inodes_total": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/inodes_total",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/mountpoint": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/mountpoint",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/total_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/total_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/filesystem/used_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/filesystem/used_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/active_incident_count": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/active_incident_count",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/fresh": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/fresh",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_first/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_first/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/active_incident_count": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/active_incident_count",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/fresh": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/fresh",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_last/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_last/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference_points_checked": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference_points_checked",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/sequence",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/agent_session_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/boot_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/available_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/available_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/block_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/block_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/free_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/free_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/inode_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/inode_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/inodes_free": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/inodes_free",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/inodes_total": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/inodes_total",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/mountpoint": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/mountpoint",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/total_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/total_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/filesystem/used_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/filesystem/used_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/sequence",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/reference": {
+      "artifact": "scenario-record.json",
+      "pointer": "/reference",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/resource": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resource",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/scenario": {
+      "artifact": "scenario-record.json",
+      "pointer": "/scenario",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/status",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/target",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/timing/injection_to_diagnosis_seconds_definition": {
+      "artifact": "scenario-record.json",
+      "pointer": "/timing/injection_to_diagnosis_seconds_definition",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/timing/trigger_to_diagnosis_seconds_definition": {
+      "artifact": "scenario-record.json",
+      "pointer": "/timing/trigger_to_diagnosis_seconds_definition",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/trigger_observation/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/agent_session_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/boot_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/available_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/available_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/block_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/block_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/free_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/free_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/inode_usage_percent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/inode_usage_percent",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/inodes_free": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/inodes_free",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/inodes_total": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/inodes_total",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/mountpoint": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/mountpoint",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/total_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/total_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/filesystem/used_bytes": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/filesystem/used_bytes",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/node_id",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/observed_at",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/sequence",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_to_diagnosis_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_to_diagnosis_seconds",
+      "sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+      "source_class": "harness_measurement"
+    }
+  },
+  "relocated_scenario_fields": {
+    "resolved_detail": "/incident"
+  },
+  "scenario": {
+    "cleanup": {
+      "cleanup_verified": true,
+      "helper": {
+        "cleanup_complete": true,
+        "cleanup_utc": "2026-11-29T20:39:38.455506+00:00"
+      },
+      "mount_and_backing_inode_unchanged": true,
+      "mountpoint_after": "/var/lib/fleetdoctor/chaos/disk",
+      "ordinary_reporting_restored": true,
+      "ordinary_samples_after": {
+        "node-a": {
+          "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+          "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+          "node_id": "node-a",
+          "observed_at": "2026-11-29T20:39:58.403915Z",
+          "sequence": 106
+        },
+        "node-b": {
+          "agent_session_id": "cd905a5d-0296-4db6-8265-942fe5bec082",
+          "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+          "node_id": "node-b",
+          "observed_at": "2026-11-29T20:40:00.291187Z",
+          "sequence": 106
+        }
+      }
+    },
+    "configuration": {
+      "accepted_slot": 1,
+      "cadence_seconds": 5,
+      "disk_rule": {
+        "consecutive_samples": 3,
+        "max_gap_seconds": 10,
+        "recovery_percent": 90,
+        "severity": "critical",
+        "trigger_percent": 95
+      },
+      "input_scope": "Sanitized evidence projection of the accepted local drill. Rule guidance describes investigation options only."
+    },
+    "events": {
+      "api_diagnosis": {
+        "monotonic_seconds": 441198.968,
+        "utc": "2026-11-29T20:39:35.199961+00:00"
+      },
+      "api_resolution": {
+        "monotonic_seconds": 441218.859,
+        "utc": "2026-11-29T20:39:55.079438+00:00"
+      },
+      "cleanup_complete": {
+        "monotonic_seconds": 441202.421,
+        "utc": "2026-11-29T20:39:38.647860+00:00"
+      },
+      "injection_start": {
+        "monotonic_seconds": 441183.468,
+        "utc": "2026-11-29T20:39:19.693355+00:00"
+      },
+      "threshold_observed": {
+        "monotonic_seconds": 441188.781,
+        "utc": "2026-11-29T20:39:25.075805+00:00"
+      }
+    },
+    "injection_to_diagnosis_seconds": 15.5,
+    "original_observation": {
+      "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "filesystem": {
+        "available_bytes": 377298944,
+        "block_usage_percent": 0.006513243595310464,
+        "free_bytes": 385351680,
+        "inode_usage_percent": 3.8194444444444446,
+        "inodes_free": 277,
+        "inodes_total": 288,
+        "mountpoint": "/var/lib/fleetdoctor/chaos/disk",
+        "total_bytes": 385376256,
+        "used_bytes": 24576
+      },
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:39:18.402955Z",
+      "reference_first": {
+        "active_incident_count": 0,
+        "fresh": true,
+        "node_id": "node-b",
+        "observed_at": "2026-11-29T20:39:15.289062Z"
+      },
+      "reference_last": {
+        "active_incident_count": 0,
+        "fresh": true,
+        "node_id": "node-b",
+        "observed_at": "2026-11-29T20:39:50.293875Z"
+      },
+      "reference_points_checked": 34,
+      "sequence": 98
+    },
+    "recovery_observation": {
+      "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "filesystem": {
+        "available_bytes": 377298944,
+        "block_usage_percent": 0.006513243595310464,
+        "free_bytes": 385351680,
+        "inode_usage_percent": 3.8194444444444446,
+        "inodes_free": 277,
+        "inodes_total": 288,
+        "mountpoint": "/var/lib/fleetdoctor/chaos/disk",
+        "total_bytes": 385376256,
+        "used_bytes": 24576
+      },
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:39:53.411239Z",
+      "sequence": 105
+    },
+    "reference": "node-b",
+    "resource": "/var/lib/fleetdoctor/chaos/disk",
+    "scenario": "disk",
+    "status": "passed",
+    "target": "node-a",
+    "timing": {
+      "injection_to_diagnosis_seconds_definition": "injection_start to api_diagnosis on the measurement controller's monotonic clock",
+      "trigger_to_diagnosis_seconds_definition": "threshold_observed to api_diagnosis on the measurement controller's monotonic clock"
+    },
+    "trigger_observation": {
+      "agent_session_id": "856e063f-d2f9-4816-a2b3-61e52a2b3290",
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "filesystem": {
+        "available_bytes": 10297344,
+        "block_usage_percent": 97.27095093356492,
+        "free_bytes": 18350080,
+        "inode_usage_percent": 4.166666666666667,
+        "inodes_free": 276,
+        "inodes_total": 288,
+        "mountpoint": "/var/lib/fleetdoctor/chaos/disk",
+        "total_bytes": 385376256,
+        "used_bytes": 367026176
+      },
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:39:23.398193Z",
+      "sequence": 99
+    },
+    "trigger_to_diagnosis_seconds": 10.186999999976251
+  },
+  "schema_version": 1
+}

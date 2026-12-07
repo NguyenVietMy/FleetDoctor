@@ -1,0 +1,27 @@
+{
+  "actual_model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "billed_cost_status": "unknown",
+  "billed_cost_usd": null,
+  "effort": "high",
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "cacheCreationEphemeral1hInputTokens": 33044,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationInputTokens": 33044,
+      "cacheReadInputTokens": 2548,
+      "canonicalModel": "claude-opus-5-5",
+      "contextWindow": 1000000,
+      "costBasis": "list",
+      "costUSD": 0.43630959999999996,
+      "inputTokens": 2,
+      "maxOutputTokens": 128000,
+      "outputTokens": 8572,
+      "provider": "firstParty",
+      "thinkingTokens": 1465,
+      "webSearchRequests": 0
+    }
+  },
+  "provider_reported_equivalent_cost_usd": 0.43630959999999996,
+  "requested_model": "claude-opus-5-5"
+}

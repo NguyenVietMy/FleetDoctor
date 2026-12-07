@@ -1,0 +1,1611 @@
+{
+  "actual_model": "claude-opus-5-5",
+  "claim_count": 44,
+  "claim_dispositions": [
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/rule",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/severity",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/resource",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/node_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/status",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:0",
+      "draft_citations": [
+        "/incident/rule",
+        "/incident/severity",
+        "/incident/resource",
+        "/incident/node_id",
+        "/incident/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived opening device counters match the incident identity, scope and reported values."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/sequence",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/major_minor",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/scopes/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/completion_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/average_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/completion_count",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/elapsed_seconds",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:1",
+      "draft_citations": [
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/device/major_minor",
+        "/incident/opening_evidence/device/scopes/0",
+        "/incident/opening_evidence/device/completion_latency_ms",
+        "/incident/opening_evidence/device/average_outstanding",
+        "/incident/opening_evidence/device/completion_count",
+        "/incident/opening_evidence/device/elapsed_seconds",
+        "/incident/opening_evidence/device/confirmed_idle"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived opening device counters match the incident identity, scope and reported values."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/write_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/read_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:2",
+      "draft_citations": [
+        "/incident/opening_evidence/device/write_bytes_per_second",
+        "/incident/opening_evidence/device/read_bytes_per_second"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived opening device counters match the incident identity, scope and reported values."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/completion_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/trigger_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/average_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/trigger_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/read_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "symptoms:3",
+      "draft_citations": [
+        "/incident/opening_evidence/device/completion_latency_ms",
+        "/incident/configuration/trigger_latency_ms",
+        "/incident/opening_evidence/device/average_outstanding",
+        "/incident/configuration/trigger_outstanding",
+        "/incident/opening_evidence/device/read_bytes_per_second"
+      ],
+      "original_kind": "inference",
+      "reason": "Both thresholds were exceeded. Observed write bytes were positive and read bytes zero for the device interval only."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger/completion_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger/average_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger/completion_count",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger/elapsed_seconds",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger/write_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger/read_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger/major_minor",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis_polls/7/identity",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis_polls/7/target_response_completed",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/first_trigger",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "symptoms:4",
+      "draft_citations": [
+        "/scenario/trigger_observation/completion_latency_ms",
+        "/scenario/trigger_observation/average_outstanding",
+        "/scenario/trigger_observation/completion_count",
+        "/scenario/trigger_observation/elapsed_seconds",
+        "/scenario/trigger_observation/write_bytes_per_second",
+        "/scenario/trigger_observation/read_bytes_per_second",
+        "/scenario/trigger_observation/major_minor"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact first eligible trigger device metrics have an identity and HTTP receipt in diagnosis_polls[7]. The projection carries the selected counters and the synchronized first trigger receipt separately."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "symptoms:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Application-level impact was unmeasured for this bounded I/O drill."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/healthy_baselines/node-a/0/view/active_incident_count",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/healthy_baselines/node-a/1/view/active_incident_count",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/healthy_baselines/node-a/2/view/active_incident_count",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/healthy_baselines/node-a/0/view/observed_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/healthy_baselines/node-a/2/view/observed_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/healthy_baselines/node-a/0/view/fresh",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/healthy_baselines/node-a/2/view/fresh",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/frozen/reference_resource",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:0",
+      "draft_citations": [
+        "/scenario/original_observation/reference_points_checked",
+        "/scenario/original_observation/reference_first/observed_at",
+        "/scenario/original_observation/reference_last/observed_at",
+        "/scenario/original_observation/reference_first/active_incident_count",
+        "/scenario/original_observation/reference_last/active_incident_count",
+        "/scenario/original_observation/reference_first/fresh",
+        "/scenario/original_observation/reference_last/fresh",
+        "/scenario/original_observation/reference_device"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/injection_requested/utc",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:1",
+      "draft_citations": [
+        "/scenario/events/injection_requested/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/first_trigger_response_complete/utc",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:2",
+      "draft_citations": [
+        "/scenario/events/first_trigger_response_complete/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opened_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/observed_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/sequence",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:3",
+      "draft_citations": [
+        "/incident/opened_at",
+        "/incident/opening_evidence/observed_at",
+        "/incident/opening_evidence/sequence"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/diagnosis_detail_complete/utc",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/diagnosis_detail_complete/monotonic",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/injection_requested/monotonic",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/first_trigger_response_complete/monotonic",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:4",
+      "draft_citations": [
+        "/scenario/events/diagnosis_detail_complete/utc",
+        "/scenario/injection_to_diagnosis_seconds",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/timing/injection_to_diagnosis_seconds_definition",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/cleanup_complete/utc",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/cleanup_complete/monotonic",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/diagnosis_detail_complete/monotonic",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/resolved_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:5",
+      "draft_citations": [
+        "/scenario/events/cleanup_complete/utc",
+        "/scenario/events/cleanup_complete/monotonic_seconds",
+        "/scenario/events/diagnosis_detail_complete/monotonic_seconds",
+        "/incident/resolved_at"
+      ],
+      "original_kind": "observed",
+      "reason": "Keep the cleanup event on the controller clock and the resolved sample on the observation clock. Compare cleanup_complete to resolved_detail_complete on the controller for elapsed receipt time."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/identity/2",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/identity/3",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/1/identity/2",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/1/identity/3",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/identity/2",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/identity/3",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:6",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/identity/sequence",
+        "/scenario/recovery_observation/confirmations/0/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/1/identity/sequence",
+        "/scenario/recovery_observation/confirmations/1/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/2/identity/sequence",
+        "/scenario/recovery_observation/confirmations/2/identity/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/resolved_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/observed_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/sequence",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/evaluated_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/updated_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/resolved_detail_complete/utc",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:7",
+      "draft_citations": [
+        "/incident/resolved_at",
+        "/incident/latest_evidence/observed_at",
+        "/incident/latest_evidence/sequence",
+        "/incident/evaluated_at",
+        "/incident/updated_at",
+        "/scenario/events/resolved_detail_complete/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opened_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/resolved_at",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:8",
+      "draft_citations": [
+        "/incident/opened_at",
+        "/incident/resolved_at"
+      ],
+      "original_kind": "inference",
+      "reason": "Checked the three baselines, scoped recovery samples and controller/lifecycle clock values. Accepted injection timing starts at the request."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis_polls/7",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis_polls/12",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_polls/4",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_polls/9",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_polls/14",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_polls/18",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_polls/23",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "timeline:9",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Raw diagnosis polls retain sequences 5 and 6 as eligible and recovery polls retain 8–11 before acceptance of fresh healthy confirmations 12–14. The compact packet carries the three confirmed idle device rows."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/diagnosis",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:0",
+      "draft_citations": [
+        "/incident/diagnosis"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived incident and frozen thresholds retain the recorded diagnosis and context-only process attribution."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/trigger_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/trigger_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/recovery_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/recovery_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/consecutive_samples",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/max_gap_seconds",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/severity",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:1",
+      "draft_citations": [
+        "/incident/configuration/trigger_latency_ms",
+        "/incident/configuration/trigger_outstanding",
+        "/incident/configuration/recovery_latency_ms",
+        "/incident/configuration/recovery_outstanding",
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/incident/configuration/severity"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived incident and frozen thresholds retain the recorded diagnosis and context-only process attribution."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/process_attribution",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/process_attribution",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:2",
+      "draft_citations": [
+        "/incident/opening_evidence/process_attribution",
+        "/incident/latest_evidence/process_attribution"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived incident and frozen thresholds retain the recorded diagnosis and context-only process attribution."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/diagnosis",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/process_attribution",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/read_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/write_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "diagnosis:3",
+      "draft_citations": [
+        "/incident/diagnosis",
+        "/incident/opening_evidence/process_attribution",
+        "/incident/opening_evidence/device/read_bytes_per_second",
+        "/incident/opening_evidence/device/write_bytes_per_second"
+      ],
+      "original_kind": "inference",
+      "reason": "The monitored device interval had writes and zero recorded reads. Device pressure and process causation are distinct findings."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/opening_evidence/device/errors",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/opening_evidence/process_context",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/opening_evidence/host_and_cgroup_pressure",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw report contains device errors collections, process context and host/cgroup I/O pressure. Those fields do not attribute the observed device pressure to a sole source."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/frozen/target_mapping",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/opening_evidence/device/dm_uuid",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The archived frozen mapping and opening device evidence describe the device-mapper identity, major/minor and monitored scope. They do not establish hardware failure."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/agent_session_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/agent_session_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/boot_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/boot_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/node_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/node_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/major_minor",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/major_minor",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:0",
+      "draft_citations": [
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/latest_evidence/agent_session_id",
+        "/incident/opening_evidence/boot_id",
+        "/incident/latest_evidence/boot_id",
+        "/incident/opening_evidence/node_id",
+        "/incident/latest_evidence/node_id",
+        "/incident/opening_evidence/device/major_minor",
+        "/incident/latest_evidence/device/major_minor"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed shared scoped identity, available coverage, monitored scopes and the selected measurement configuration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/inventory_complete",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/inventory_complete",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/io_available",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/io_available",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/coverage/collection",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/coverage/rate",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/status",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/rate_status",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:1",
+      "draft_citations": [
+        "/incident/opening_evidence/inventory_complete",
+        "/incident/latest_evidence/inventory_complete",
+        "/incident/opening_evidence/io_available",
+        "/incident/latest_evidence/io_available",
+        "/incident/opening_evidence/coverage/collection",
+        "/incident/latest_evidence/coverage/rate",
+        "/incident/opening_evidence/device/status",
+        "/incident/latest_evidence/device/rate_status"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed shared scoped identity, available coverage, monitored scopes and the selected measurement configuration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/configured_scopes/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/scopes/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/last_positive_scopes/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/configured_scopes/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/scopes/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/last_positive_scopes/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:2",
+      "draft_citations": [
+        "/incident/opening_evidence/configured_scopes/0",
+        "/incident/opening_evidence/device/scopes/0",
+        "/incident/opening_evidence/last_positive_scopes/0",
+        "/incident/latest_evidence/configured_scopes/0",
+        "/incident/latest_evidence/device/scopes/0",
+        "/incident/latest_evidence/last_positive_scopes/0"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed shared scoped identity, available coverage, monitored scopes and the selected measurement configuration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/agent_session_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/agent_session_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/boot_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/boot_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/device/resource",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/resource",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:3",
+      "draft_citations": [
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/latest_evidence/agent_session_id",
+        "/incident/opening_evidence/boot_id",
+        "/incident/latest_evidence/boot_id",
+        "/incident/opening_evidence/device/resource",
+        "/incident/latest_evidence/device/resource"
+      ],
+      "original_kind": "inference",
+      "reason": "Confirmed shared scoped identity, available coverage, monitored scopes and the selected measurement configuration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/io_rule/trigger_latency_ms",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/io_rule/trigger_outstanding",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/io_rule/recovery_latency_ms",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/io_rule/recovery_outstanding",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/io_rule/consecutive_samples",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/io_rule/max_gap_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/io_rule/severity",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:4",
+      "draft_citations": [
+        "/scenario/configuration/io_rule/trigger_latency_ms",
+        "/scenario/configuration/io_rule/trigger_outstanding",
+        "/scenario/configuration/io_rule/recovery_latency_ms",
+        "/scenario/configuration/io_rule/recovery_outstanding",
+        "/scenario/configuration/io_rule/consecutive_samples",
+        "/scenario/configuration/io_rule/max_gap_seconds",
+        "/scenario/configuration/io_rule/severity"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed shared scoped identity, available coverage, monitored scopes and the selected measurement configuration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/3/slot",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/3/scenario",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/3/target",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/3/reference",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/3/status",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:5",
+      "draft_citations": [
+        "/scenario/configuration/cadence_seconds",
+        "/scenario/configuration/accepted_slot",
+        "/scenario/scenario",
+        "/scenario/target",
+        "/scenario/reference",
+        "/scenario/status"
+      ],
+      "original_kind": "observed",
+      "reason": "Confirmed shared scoped identity, available coverage, monitored scopes and the selected measurement configuration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/evidence_fresh",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/evidence_fresh",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:6",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw opening and resolved detail include the freshness flags. The selected incident evidence carries the accepted UUID and original opening facts."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "evidence:7",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The projected I/O reference evidence includes three scoped healthy baselines and post-cleanup ordinary readback. No from-window scoped reference view is asserted."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/device/completion_count",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/device/average_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/device/completion_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/1/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/device/write_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/device/read_bytes_per_second",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:0",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/device/completion_count",
+        "/scenario/recovery_observation/confirmations/0/device/average_outstanding",
+        "/scenario/recovery_observation/confirmations/0/device/completion_latency_ms",
+        "/scenario/recovery_observation/confirmations/0/device/confirmed_idle",
+        "/scenario/recovery_observation/confirmations/1/device/confirmed_idle",
+        "/scenario/recovery_observation/confirmations/2/device/confirmed_idle",
+        "/scenario/recovery_observation/confirmations/2/device/write_bytes_per_second",
+        "/scenario/recovery_observation/confirmations/2/device/read_bytes_per_second"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked all three fresh idle confirmations, scoped recovery and later ordinary restoration and disposal."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/identity/1",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/identity/1",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/identity/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/agent_session_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:1",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/identity/agent_session_id",
+        "/scenario/recovery_observation/confirmations/2/identity/agent_session_id",
+        "/scenario/recovery_observation/confirmations/0/identity/boot_id",
+        "/incident/opening_evidence/agent_session_id"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked all three fresh idle confirmations, scoped recovery and later ordinary restoration and disposal."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/completion_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/average_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/completion_count",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/coverage/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:2",
+      "draft_citations": [
+        "/incident/latest_evidence/device/confirmed_idle",
+        "/incident/latest_evidence/device/completion_latency_ms",
+        "/incident/latest_evidence/device/average_outstanding",
+        "/incident/latest_evidence/device/completion_count",
+        "/incident/latest_evidence/coverage/confirmed_idle"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked all three fresh idle confirmations, scoped recovery and later ordinary restoration and disposal."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/device/completion_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/recovery_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/recovery_outstanding",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/consecutive_samples",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/0/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/1/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_identities/2/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "recovery:3",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/2/device/completion_latency_ms",
+        "/incident/configuration/recovery_latency_ms",
+        "/incident/configuration/recovery_outstanding",
+        "/incident/configuration/consecutive_samples"
+      ],
+      "original_kind": "inference",
+      "reason": "Confirmed idle is an explicit I/O rule recovery branch. All three raw confirmations on the matching device met it with no completions, so numeric completion latency is unavailable."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/cleanup/0/workload_cleanup_complete",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/ordinary_reporting_restored",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/destroyed/node-a/phase",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/destroyed/node-b/phase",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/destroyed/node-a/cleanup_complete",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/destroyed/node-b/cleanup_complete",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:4",
+      "draft_citations": [
+        "/scenario/cleanup/cleanup_verified",
+        "/scenario/cleanup/workload_cleanup_complete",
+        "/scenario/cleanup/ordinary_reporting_restored",
+        "/scenario/cleanup/mapping_disposal/node-a/phase",
+        "/scenario/cleanup/mapping_disposal/node-b/phase",
+        "/scenario/cleanup/mapping_disposal/node-a/cleanup_complete",
+        "/scenario/cleanup/mapping_disposal/node-b/cleanup_complete"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked all three fresh idle confirmations, scoped recovery and later ordinary restoration and disposal."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-b/observed_at",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-b/sequence",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-b/agent_session_id",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-b/boot_id",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-a/observed_at",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-a/sequence",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:5",
+      "draft_citations": [
+        "/scenario/cleanup/ordinary_samples_after/node-b/observed_at",
+        "/scenario/cleanup/ordinary_samples_after/node-b/sequence",
+        "/scenario/cleanup/ordinary_samples_after/node-b/agent_session_id",
+        "/scenario/cleanup/ordinary_samples_after/node-b/boot_id",
+        "/scenario/cleanup/ordinary_samples_after/node-a/observed_at",
+        "/scenario/cleanup/ordinary_samples_after/node-a/sequence"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked all three fresh idle confirmations, scoped recovery and later ordinary restoration and disposal."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-b/agent_session_id",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/agent_session_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/boundary.json",
+          "pointer": "/after/node-b/boot_id",
+          "sha256": "3d0ba811a432da4710fb5fa325744abfb0c2253f5cd8663d3905333cb2993e2b"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/boot_id",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "recovery:6",
+      "draft_citations": [
+        "/scenario/cleanup/ordinary_samples_after/node-b/agent_session_id",
+        "/incident/latest_evidence/agent_session_id",
+        "/scenario/cleanup/ordinary_samples_after/node-b/boot_id",
+        "/incident/latest_evidence/boot_id"
+      ],
+      "original_kind": "inference",
+      "reason": "The wrapper explicitly verified ordinary watch/environment restoration after scoped sessions and disposal. New agent session and sequence values are expected at that boundary."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/resolution_reason",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/cleanup/0/workload_cleanup_complete",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "recovery:7",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "resolution_reason is null. The report records the owned workload cleanup, and the wrapper records scope restoration. The collector resolution is backed by the idle confirmation rows."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/diagnosis_detail_complete/monotonic",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/events/first_trigger_response_complete/monotonic",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/consecutive_samples",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:0",
+      "draft_citations": [
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/configuration/cadence_seconds",
+        "/incident/configuration/consecutive_samples"
+      ],
+      "original_kind": "inference",
+      "reason": "This interpretation and guidance retain the clock and attribution scope recorded by the drill."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/completion_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/latest_evidence/device/confirmed_idle",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/configuration/recovery_latency_ms",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:1",
+      "draft_citations": [
+        "/incident/latest_evidence/device/completion_latency_ms",
+        "/incident/latest_evidence/device/confirmed_idle",
+        "/incident/configuration/recovery_latency_ms"
+      ],
+      "original_kind": "inference",
+      "reason": "The recorded recovery exercised confirmed idle, with no numerical latency value. A proposed future light-load drill is outside this review."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/opening_evidence/process_attribution",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/3/status",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/rule",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:2",
+      "draft_citations": [
+        "/incident/opening_evidence/process_attribution",
+        "/scenario/configuration/input_scope"
+      ],
+      "original_kind": "inference",
+      "reason": "This interpretation and guidance retain the clock and attribution scope recorded by the drill."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/investigation_steps/0",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/investigation_steps/1",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/investigation_steps/2",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/investigation_steps/3",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/investigation_steps/4",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:3",
+      "draft_citations": [
+        "/incident/investigation_steps/0",
+        "/incident/investigation_steps/1",
+        "/incident/investigation_steps/2",
+        "/incident/investigation_steps/3",
+        "/incident/investigation_steps/4"
+      ],
+      "original_kind": "observed",
+      "reason": "This interpretation and guidance retain the clock and attribution scope recorded by the drill."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/opening_evidence/host_and_cgroup_pressure",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/opening_evidence/device/counters",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "lessons:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Selected rule steps are guidance. The raw evidence retains I/O pressure, device binding and counter context for checking the observed claims."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis_polls/7/identity",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/recovery_polls/4/identity",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/diagnosis/evidence_fresh",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/evidence_fresh",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/04-io-node-b/report.json",
+          "pointer": "/resolved/resolution_reason",
+          "sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "lessons:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Raw poll results retain intermediate sample identities, raw incident views retain evidence_fresh=true, and resolution_reason is null."
+    }
+  ],
+  "draft_sha256": "990e52544c06da61417cd9b128d30b43e2777d141aa7783e1d022b2d5e070863",
+  "evidence_sha256": "3453d0f6c5d1df505f228c2618709cb777a4c5434b56de39d5b3cb1eecee3b0c",
+  "incident_id": "696dfc16-8034-48fc-81d5-7b575ad4dbd6",
+  "owner_author_acceptance": "pending",
+  "projection_sha256": "802ba81283ea9efe8fb981eeb7391d04b77ae375e9aeafb2e56fe0d3afc76bc3",
+  "reviewed_at": "2026-12-06T19:53:22.180101+00:00",
+  "reviewed_final_sha256": "58cad5e9360d0d35dc1b5bbab933e38cca970cd23e3944a7cdce38301b4b6f77",
+  "reviewer": "coordinator/agent",
+  "schema_version": 1,
+  "source_record_sha256": "963daac0b257b3fd28b7da2a47fd5192f3eb96f5d39c6fdac7434520e987528c",
+  "source_slot": 4,
+  "validated_claim_citations": 169
+}

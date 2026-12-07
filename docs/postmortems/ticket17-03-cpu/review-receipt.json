@@ -1,0 +1,1474 @@
+{
+  "actual_model": "claude-opus-5-5",
+  "claim_count": 41,
+  "claim_dispositions": [
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/rule",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/resource",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/severity",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/node_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/status",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:0",
+      "draft_citations": [
+        "/incident/rule",
+        "/incident/resource",
+        "/incident/severity",
+        "/incident/node_id",
+        "/incident/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived opening counters, scope and recorded coverage match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/runnable_processes",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/logical_cores",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/iowait_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/steal_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/interval_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/scope",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:1",
+      "draft_citations": [
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/cpu/busy_percent",
+        "/incident/opening_evidence/cpu/runnable_processes",
+        "/incident/opening_evidence/cpu/logical_cores",
+        "/incident/opening_evidence/cpu/iowait_percent",
+        "/incident/opening_evidence/cpu/steal_percent",
+        "/incident/opening_evidence/cpu/interval_seconds",
+        "/incident/opening_evidence/cpu/scope"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived opening counters, scope and recorded coverage match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/load_1m",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/load_5m",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/load_15m",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/logical_cores",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:2",
+      "draft_citations": [
+        "/incident/opening_evidence/cpu/load_1m",
+        "/incident/opening_evidence/cpu/load_5m",
+        "/incident/opening_evidence/cpu/load_15m",
+        "/incident/opening_evidence/cpu/logical_cores"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived opening counters, scope and recorded coverage match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/load_1m",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/load_15m",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "symptoms:3",
+      "draft_citations": [
+        "/incident/opening_evidence/cpu/load_1m",
+        "/incident/opening_evidence/cpu/load_15m",
+        "/incident/opening_evidence/cpu/busy_percent"
+      ],
+      "original_kind": "inference",
+      "reason": "The opening point records the three load averages and interval utilization. It does not establish sustained workload history."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/host_rates",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/logical_cores",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/process_inventory",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/coverage/runnable",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:4",
+      "draft_citations": [
+        "/incident/opening_evidence/coverage/host_rates",
+        "/incident/opening_evidence/coverage/logical_cores",
+        "/incident/opening_evidence/coverage/process_inventory",
+        "/incident/opening_evidence/coverage/runnable"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived opening counters, scope and recorded coverage match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/observed_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/node_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:0",
+      "draft_citations": [
+        "/scenario/original_observation/reference_first/observed_at",
+        "/scenario/original_observation/reference_first/node_id",
+        "/scenario/original_observation/reference_first/cpu/busy_percent",
+        "/scenario/original_observation/reference_first/active_incident_count"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/injection_start/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:1",
+      "draft_citations": [
+        "/scenario/events/injection_start/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/trigger_observation/sample/observed_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/trigger_observation/sample/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/trigger_observation/sample/node_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/trigger_observation/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/workers",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:2",
+      "draft_citations": [
+        "/scenario/trigger_observation/sample/observed_at",
+        "/scenario/trigger_observation/sample/sequence",
+        "/scenario/trigger_observation/sample/node_id",
+        "/scenario/trigger_observation/cpu/busy_percent",
+        "/scenario/trigger_observation/worker_count"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/threshold_observed/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:3",
+      "draft_citations": [
+        "/scenario/events/threshold_observed/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/observed_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opened_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/api_diagnosis/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:4",
+      "draft_citations": [
+        "/incident/opening_evidence/observed_at",
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/cpu/busy_percent",
+        "/incident/opened_at",
+        "/scenario/events/api_diagnosis/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/cleanup_complete/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/cleanup_complete/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/api_diagnosis/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:5",
+      "draft_citations": [
+        "/scenario/events/cleanup_complete/utc",
+        "/scenario/events/cleanup_complete/monotonic_seconds",
+        "/scenario/events/api_diagnosis/monotonic_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/observed_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/evaluated_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/api_resolution/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:6",
+      "draft_citations": [
+        "/incident/latest_evidence/observed_at",
+        "/incident/latest_evidence/sequence",
+        "/incident/latest_evidence/cpu/busy_percent",
+        "/incident/resolved_at",
+        "/incident/evaluated_at",
+        "/scenario/events/api_resolution/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-a/observed_at",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-a/sequence",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-b/observed_at",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-b/sequence",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:7",
+      "draft_citations": [
+        "/scenario/cleanup/ordinary_samples_after/node-a/observed_at",
+        "/scenario/cleanup/ordinary_samples_after/node-a/sequence",
+        "/scenario/cleanup/ordinary_samples_after/node-b/observed_at",
+        "/scenario/cleanup/ordinary_samples_after/node-b/sequence"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/api_diagnosis/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/injection_start/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/threshold_observed/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:8",
+      "draft_citations": [
+        "/scenario/injection_to_diagnosis_seconds",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/timing/injection_to_diagnosis_seconds_definition",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked each timestamp against its source clock and matched both elapsed values to the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opened_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/trigger_observation/sample/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/observations/9/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/observations/13/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/observations/18/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "timeline:9",
+      "draft_citations": [
+        "/incident/opened_at",
+        "/incident/resolved_at",
+        "/scenario/trigger_observation/sample/sequence",
+        "/incident/opening_evidence/sequence",
+        "/scenario/configuration/cadence_seconds",
+        "/incident/configuration/consecutive_samples"
+      ],
+      "original_kind": "inference",
+      "reason": "Raw observation 13 adds sequence 122 to the 121–123 opening sequence. All three were 100% busy. Lifecycle UTC duration is separate from the accepted trigger stop watch."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/observations/13/metrics/sample/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/5/detail/latest_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/10/detail/latest_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "timeline:10",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The original report includes sequence 122 and intermediate recovery sequences 124 and 125. Their absence is limited to the prompt projection."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/threshold_observed/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/trigger_observation/sample/observed_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/threshold_observed/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/api_diagnosis/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:11",
+      "draft_citations": [
+        "/scenario/events/threshold_observed/utc",
+        "/scenario/trigger_observation/sample/observed_at",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "inference",
+      "reason": "Keep sample, collector and controller stamps distinct. The evidence establishes no universal one-second calibration bound."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:0",
+      "draft_citations": [
+        "/incident/diagnosis"
+      ],
+      "original_kind": "observed",
+      "reason": "The diagnosis and frozen settings match. The bounded worker count is harness setup evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/trigger_busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/recovery_busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/max_gap_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/severity",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cpu_rule/trigger_busy_percent",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cpu_rule/recovery_busy_percent",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cpu_rule/consecutive_samples",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:1",
+      "draft_citations": [
+        "/incident/configuration/trigger_busy_percent",
+        "/incident/configuration/recovery_busy_percent",
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/incident/configuration/severity",
+        "/scenario/configuration/cpu_rule/trigger_busy_percent",
+        "/scenario/configuration/cpu_rule/recovery_busy_percent",
+        "/scenario/configuration/cpu_rule/consecutive_samples"
+      ],
+      "original_kind": "observed",
+      "reason": "The diagnosis and frozen settings match. The bounded worker count is harness setup evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/iowait_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/steal_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "diagnosis:2",
+      "draft_citations": [
+        "/incident/opening_evidence/cpu/busy_percent",
+        "/incident/opening_evidence/cpu/iowait_percent",
+        "/incident/opening_evidence/cpu/steal_percent"
+      ],
+      "original_kind": "inference",
+      "reason": "Within the opening sample, reported I/O wait and steal were zero. This does not rule out all infrastructure contributors."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/runnable_processes",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/cpu/logical_cores",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/cpu/runnable_processes",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "diagnosis:3",
+      "draft_citations": [
+        "/incident/opening_evidence/cpu/runnable_processes",
+        "/incident/opening_evidence/cpu/logical_cores",
+        "/scenario/original_observation/reference_first/cpu/runnable_processes",
+        "/scenario/original_observation/reference_first/cpu/busy_percent"
+      ],
+      "original_kind": "inference",
+      "reason": "A first reference view with seven runnable processes and low busy CPU shows why the rule checks both metrics. The target met both trigger requirements."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/injection_start/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/workers",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/2/scenario",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:4",
+      "draft_citations": [
+        "/scenario/events/injection_start/utc",
+        "/scenario/trigger_observation/worker_count",
+        "/scenario/scenario"
+      ],
+      "original_kind": "inference",
+      "reason": "The diagnosis and frozen settings match. The bounded worker count is harness setup evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/incident/opening_evidence/cpu/processes",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw opening CPU evidence does contain sixteen process entries. The compact projection omits process inventory records and sole attribution remains unsupported."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "diagnosis:6",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "No causal finding about quota, affinity, throttling or credits is established. These settings are listed as rule follow-ups."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/boot_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/agent_session_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/boot_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/agent_session_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-a/boot_id",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-a/agent_session_id",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:0",
+      "draft_citations": [
+        "/incident/opening_evidence/boot_id",
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/latest_evidence/boot_id",
+        "/incident/latest_evidence/agent_session_id",
+        "/scenario/cleanup/ordinary_samples_after/node-a/boot_id",
+        "/scenario/cleanup/ordinary_samples_after/node-a/agent_session_id"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked shared identity, latest evidence, resolved state and separate terminal cleanup/status against the accepted report."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/boot_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-a/boot_id",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/opening_evidence/agent_session_id",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/after/node-a/agent_session_id",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "evidence:1",
+      "draft_citations": [
+        "/incident/opening_evidence/boot_id",
+        "/scenario/cleanup/ordinary_samples_after/node-a/boot_id",
+        "/incident/opening_evidence/agent_session_id",
+        "/scenario/cleanup/ordinary_samples_after/node-a/agent_session_id"
+      ],
+      "original_kind": "inference",
+      "reason": "The evidence establishes matching identity across the recorded sample endpoints."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/36/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/1/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/2/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/3/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/4/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/5/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/6/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/7/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/8/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/9/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/10/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/11/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/12/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/13/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/14/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/15/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/16/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/17/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/18/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/19/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/20/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/21/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/22/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/23/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/24/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/25/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/26/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/27/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/28/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/29/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/30/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/31/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/32/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/33/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/34/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/35/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/36/metrics/active_incident_count",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/fresh",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/36/metrics/fresh",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:2",
+      "draft_citations": [
+        "/scenario/original_observation/reference_first/cpu/busy_percent",
+        "/scenario/original_observation/reference_last/cpu/busy_percent",
+        "/scenario/original_observation/reference_points_checked",
+        "/scenario/original_observation/reference_first/active_incident_count",
+        "/scenario/original_observation/reference_last/active_incident_count",
+        "/scenario/original_observation/reference_first/fresh",
+        "/scenario/original_observation/reference_last/fresh"
+      ],
+      "original_kind": "observed",
+      "reason": "The 37 reference observations include repeated samples. Reference busy CPU varied from about 0.301% to 1.001% and all views were fresh with zero active incidents."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/36/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/2/reference",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/2/target",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "evidence:3",
+      "draft_citations": [
+        "/scenario/original_observation/reference_last/cpu/busy_percent",
+        "/scenario/reference",
+        "/scenario/target"
+      ],
+      "original_kind": "inference",
+      "reason": "The scope is the target and one checked reference. Retain low reference CPU and zero active incidents during the retained views."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/cpu/runnable_processes",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/cpu/load_1m",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/cpu/iowait_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/cpu/steal_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:4",
+      "draft_citations": [
+        "/incident/latest_evidence/cpu/busy_percent",
+        "/incident/latest_evidence/cpu/runnable_processes",
+        "/incident/latest_evidence/cpu/load_1m",
+        "/incident/latest_evidence/cpu/iowait_percent",
+        "/incident/latest_evidence/cpu/steal_percent"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked shared identity, latest evidence, resolved state and separate terminal cleanup/status against the accepted report."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/incident/evidence_fresh",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/evidence_fresh",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Both raw views mark evidence_fresh=true and the compact evidence carries the matching incident UUID and opening facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/cleanup/cleaned",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/cpu_status_after/state",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/boundary.json",
+          "pointer": "/ordinary_reporting_restored",
+          "sha256": "fcf5f20c36d1021703c39515efe8c75f62ac0f86b53f375cd53831f993570697"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:0",
+      "draft_citations": [
+        "/scenario/cleanup/cleanup_verified",
+        "/scenario/cleanup/helper/cleaned",
+        "/scenario/cleanup/worker_state_after",
+        "/scenario/cleanup/ordinary_reporting_restored"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked shared identity, latest evidence, resolved state and separate terminal cleanup/status against the accepted report."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/latest_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/recovery_busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:1",
+      "draft_citations": [
+        "/incident/resolved_at",
+        "/incident/latest_evidence/cpu/busy_percent",
+        "/incident/configuration/recovery_busy_percent"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked shared identity, latest evidence, resolved state and separate terminal cleanup/status against the accepted report."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/cleanup_complete/utc",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/resolved_at",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/5/detail/latest_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/10/detail/latest_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/15/detail/latest_evidence/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "recovery:2",
+      "draft_citations": [
+        "/scenario/events/cleanup_complete/utc",
+        "/incident/resolved_at",
+        "/scenario/configuration/cadence_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "The raw recovery evidence showed sequences 124–126 below 80%; use cleanup_complete to api_resolution for controller elapsed time."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/resolution_reason",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:3",
+      "draft_citations": [
+        "/incident/resolution_reason"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked shared identity, latest evidence, resolved state and separate terminal cleanup/status against the accepted report."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/5/detail/latest_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/10/detail/latest_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/15/detail/latest_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/incident/configuration/consecutive_samples",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "recovery:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw matching detail confirms the advancing recovery sequence and the frozen rule sets the three-sample requirement."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/2/status",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:5",
+      "draft_citations": [
+        "/scenario/status"
+      ],
+      "original_kind": "observed",
+      "reason": "Checked shared identity, latest evidence, resolved state and separate terminal cleanup/status against the accepted report."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/api_diagnosis/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/threshold_observed/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/events/injection_start/monotonic_seconds",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/configuration/consecutive_samples",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:0",
+      "draft_citations": [
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/injection_to_diagnosis_seconds",
+        "/incident/configuration/consecutive_samples",
+        "/scenario/configuration/cadence_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "Three nominal five-second samples span about two sample intervals from the first qualifying observation. Accepted stopwatch marks include polling and are not a universal minimum."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/cpu/runnable_processes",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/reference_observations/0/metrics/cpu/busy_percent",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/diagnosis",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:1",
+      "draft_citations": [
+        "/scenario/original_observation/reference_first/cpu/runnable_processes",
+        "/scenario/original_observation/reference_first/cpu/busy_percent",
+        "/incident/diagnosis"
+      ],
+      "original_kind": "inference",
+      "reason": "A single runnable count does not establish saturation. The trigger combined sustained busy CPU with runnable demand above the online logical core count."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery/resolution_reason",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "omitted",
+      "claim_id": "lessons:2",
+      "draft_citations": [
+        "/incident/resolution_reason"
+      ],
+      "original_kind": "inference",
+      "reason": "The unresolved product suggestion is outside the factual account; the observed field is null."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/observations/13/metrics/sample/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/incident/opening_evidence/cpu/processes",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/03-cpu-node-a/report.json",
+          "pointer": "/recovery_observations/5/detail/latest_evidence/sequence",
+          "sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "lessons:3",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The original report retains both intermediate observations and the opening process list. A sole culprit and quota-related cause remain unsettled."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Impact telemetry is outside the retained drill evidence."
+    }
+  ],
+  "draft_sha256": "0bf2f9d29aa7599b32d5a1b79edd614b7c8729c843bc46f460893fd68d0749d8",
+  "evidence_sha256": "978ceb153acb56a1abbaf1a154c859c9a44f6b6f97bfb38cbc50b9cad059bc2a",
+  "incident_id": "c367a34c-9073-451d-822e-d87d2c0ada93",
+  "owner_author_acceptance": "pending",
+  "projection_sha256": "08c9ca35af5a7979507855cecf043d0353f621842f9278d536af3d5a98c17e52",
+  "reviewed_at": "2026-12-06T19:52:14.598929+00:00",
+  "reviewed_final_sha256": "50dd28b9b37053eaba4170d9c783be3d7ad3f5c5c4ce67d766d6c7f493e44cfe",
+  "reviewer": "coordinator/agent",
+  "schema_version": 1,
+  "source_record_sha256": "ce804014f39563ce3592bef146269099779dcca0b9e22c29ec71d5cc111c2436",
+  "source_slot": 3,
+  "validated_claim_citations": 130
+}

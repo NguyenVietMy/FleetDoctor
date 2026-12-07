@@ -1,0 +1,1559 @@
+{
+  "actual_model": "claude-opus-5-5",
+  "claim_count": 47,
+  "claim_dispositions": [
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/rule",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/severity",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/resource",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/node_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opened_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:0",
+      "draft_citations": [
+        "/incident/rule",
+        "/incident/severity",
+        "/incident/resource",
+        "/incident/node_id",
+        "/incident/opened_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening detail and frozen configuration match the stated node, scope, coverage window and capacity counters."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/observed_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/used_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/total_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/available_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/free_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/mountpoint",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:1",
+      "draft_citations": [
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/observed_at",
+        "/incident/opening_evidence/filesystem/block_usage_percent",
+        "/incident/opening_evidence/filesystem/used_bytes",
+        "/incident/opening_evidence/filesystem/total_bytes",
+        "/incident/opening_evidence/filesystem/available_bytes",
+        "/incident/opening_evidence/filesystem/free_bytes",
+        "/incident/opening_evidence/filesystem/mountpoint"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening detail and frozen configuration match the stated node, scope, coverage window and capacity counters."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/trigger_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/consecutive_samples",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/max_gap_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/recovery_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/severity",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:2",
+      "draft_citations": [
+        "/incident/configuration/trigger_percent",
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/incident/configuration/recovery_percent",
+        "/incident/configuration/severity"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening detail and frozen configuration match the stated node, scope, coverage window and capacity counters."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/inode_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/inodes_free",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/inodes_total",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:3",
+      "draft_citations": [
+        "/incident/opening_evidence/filesystem/inode_usage_percent",
+        "/incident/opening_evidence/filesystem/inodes_free",
+        "/incident/opening_evidence/filesystem/inodes_total"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening detail and frozen configuration match the stated node, scope, coverage window and capacity counters."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/diagnosis",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/available_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/inode_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/trigger_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "symptoms:4",
+      "draft_citations": [
+        "/incident/diagnosis",
+        "/incident/opening_evidence/filesystem/available_bytes",
+        "/incident/opening_evidence/filesystem/inode_usage_percent",
+        "/incident/configuration/trigger_percent"
+      ],
+      "original_kind": "inference",
+      "reason": "The diagnosis threshold is 95% and 10,297,344 bytes remained available. The accepted drill proves a threshold-based block-space condition."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "symptoms:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Application impact is unmeasured in this lab evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/original_observation/observed_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/original_observation/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/original_observation/filesystem/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/original_observation/filesystem/used_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:0",
+      "draft_citations": [
+        "/scenario/original_observation/observed_at",
+        "/scenario/original_observation/sequence",
+        "/scenario/original_observation/filesystem/block_usage_percent",
+        "/scenario/original_observation/filesystem/used_bytes"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/injection_start/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:1",
+      "draft_citations": [
+        "/scenario/events/injection_start/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/trigger_observation/observed_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/trigger_observation/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/trigger_observation/filesystem/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:2",
+      "draft_citations": [
+        "/scenario/trigger_observation/observed_at",
+        "/scenario/trigger_observation/sequence",
+        "/scenario/trigger_observation/filesystem/block_usage_percent"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/threshold_observed/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:3",
+      "draft_citations": [
+        "/scenario/events/threshold_observed/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opened_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/observed_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:4",
+      "draft_citations": [
+        "/incident/opened_at",
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/trigger_observation/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/consecutive_samples",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/max_gap_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/6/nodes/node-a/sample/filesystems/1/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/11/nodes/node-a/sample/filesystems/1/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/16/nodes/node-a/sample/filesystems/1/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "timeline:5",
+      "draft_citations": [
+        "/scenario/trigger_observation/sequence",
+        "/incident/opening_evidence/sequence",
+        "/incident/configuration/consecutive_samples",
+        "/scenario/configuration/cadence_seconds",
+        "/incident/configuration/max_gap_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "The raw polls do retain samples 99, 100 and 101. All three crossed the threshold. The draft projected only the first and opening points."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/api_diagnosis/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:6",
+      "draft_citations": [
+        "/scenario/events/api_diagnosis/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/cleanup_attempts/0/result/cleanup_utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/cleanup_complete/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:7",
+      "draft_citations": [
+        "/scenario/cleanup/helper/cleanup_utc",
+        "/scenario/events/cleanup_complete/utc"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/observed_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/resolved_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/evaluated_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:8",
+      "draft_citations": [
+        "/incident/latest_evidence/sequence",
+        "/incident/latest_evidence/observed_at",
+        "/incident/latest_evidence/filesystem/block_usage_percent",
+        "/incident/resolved_at",
+        "/incident/evaluated_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/api_resolution/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/after/node-a/sequence",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/after/node-a/observed_at",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/after/node-b/observed_at",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:9",
+      "draft_citations": [
+        "/scenario/events/api_resolution/utc",
+        "/scenario/cleanup/ordinary_samples_after/node-a/sequence",
+        "/scenario/cleanup/ordinary_samples_after/node-a/observed_at",
+        "/scenario/cleanup/ordinary_samples_after/node-b/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/api_diagnosis/monotonic_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/injection_start/monotonic_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/threshold_observed/monotonic_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:10",
+      "draft_citations": [
+        "/scenario/injection_to_diagnosis_seconds",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/timing/injection_to_diagnosis_seconds_definition",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "observed",
+      "reason": "The named sample/lifecycle timestamps and distinct harness event stamps match the raw report. Both elapsed values match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/threshold_observed/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/trigger_observation/observed_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/threshold_observed/monotonic_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/api_diagnosis/monotonic_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:11",
+      "draft_citations": [
+        "/scenario/events/threshold_observed/utc",
+        "/scenario/trigger_observation/observed_at",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "inference",
+      "reason": "Use the harness threshold event for the scorer. The cross-source UTC difference cannot isolate transport or polling latency."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/diagnosis",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:0",
+      "draft_citations": [
+        "/incident/diagnosis"
+      ],
+      "original_kind": "observed",
+      "reason": "The stored diagnosis and rule guidance establish mount-level scope and the telemetry attribution limit."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/4",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:1",
+      "draft_citations": [
+        "/incident/investigation_steps/4"
+      ],
+      "original_kind": "observed",
+      "reason": "The stored diagnosis and rule guidance establish mount-level scope and the telemetry attribution limit."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/0",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/1",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/2",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/3",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:2",
+      "draft_citations": [
+        "/incident/investigation_steps/0",
+        "/incident/investigation_steps/1",
+        "/incident/investigation_steps/2",
+        "/incident/investigation_steps/3"
+      ],
+      "original_kind": "observed",
+      "reason": "The stored diagnosis and rule guidance establish mount-level scope and the telemetry attribution limit."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/diagnosis",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/4",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/injection_start/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:3",
+      "draft_citations": [
+        "/incident/diagnosis",
+        "/incident/investigation_steps/4",
+        "/scenario/events/injection_start/utc"
+      ],
+      "original_kind": "inference",
+      "reason": "The stored diagnosis and rule guidance establish mount-level scope and the telemetry attribution limit."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The stored diagnosis and rule guidance establish mount-level scope and the telemetry attribution limit."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The boundary did verify mount mapping and inode stability. Execution of deleted-open-file investigation was unmeasured."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/agent_session_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/agent_session_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/boot_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/boot_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:0",
+      "draft_citations": [
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/latest_evidence/agent_session_id",
+        "/incident/opening_evidence/boot_id",
+        "/incident/latest_evidence/boot_id"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening/latest detail, scoped reference views and frozen rule match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/boot_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/boot_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/agent_session_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/agent_session_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "evidence:1",
+      "draft_citations": [
+        "/incident/opening_evidence/boot_id",
+        "/incident/latest_evidence/boot_id",
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/latest_evidence/agent_session_id"
+      ],
+      "original_kind": "inference",
+      "reason": "The raw boot and session identifiers agree at the cited sample endpoints. Scope the claim to continuity observed in those records."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/coverage/block",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/coverage/block",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/block_available",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/block_available",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:2",
+      "draft_citations": [
+        "/incident/opening_evidence/coverage/block",
+        "/incident/latest_evidence/coverage/block",
+        "/incident/opening_evidence/block_available",
+        "/incident/latest_evidence/block_available"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening/latest detail, scoped reference views and frozen rule match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/total_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/total_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/mountpoint",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/mountpoint",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:3",
+      "draft_citations": [
+        "/incident/opening_evidence/filesystem/total_bytes",
+        "/incident/latest_evidence/filesystem/total_bytes",
+        "/incident/opening_evidence/filesystem/mountpoint",
+        "/incident/latest_evidence/filesystem/mountpoint"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening/latest detail, scoped reference views and frozen rule match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/total_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/total_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/opening_evidence/filesystem/used_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/used_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "evidence:4",
+      "draft_citations": [
+        "/incident/opening_evidence/filesystem/total_bytes",
+        "/incident/latest_evidence/filesystem/total_bytes",
+        "/incident/opening_evidence/filesystem/used_bytes",
+        "/incident/latest_evidence/filesystem/used_bytes"
+      ],
+      "original_kind": "inference",
+      "reason": "The same filesystem total and lower used bytes support a return of free space during owned cleanup. They do not identify which file or writer consumed it."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/0/reference",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/0/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/1/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/2/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/3/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/4/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/5/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/6/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/7/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/8/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/9/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/10/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/11/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/12/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/13/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/14/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/15/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/16/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/17/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/18/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/19/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/20/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/21/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/22/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/23/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/24/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/25/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/26/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/27/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/28/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/29/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/30/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/31/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/32/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/33/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/0/nodes/node-b/fresh",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/33/nodes/node-b/fresh",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:5",
+      "draft_citations": [
+        "/scenario/reference",
+        "/scenario/original_observation/reference_points_checked",
+        "/scenario/original_observation/reference_first/active_incident_count",
+        "/scenario/original_observation/reference_first/fresh",
+        "/scenario/original_observation/reference_last/active_incident_count",
+        "/scenario/original_observation/reference_last/fresh"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening/latest detail, scoped reference views and frozen rule match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/0/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/33/nodes/node-b/active_incident_count",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/node_id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "evidence:6",
+      "draft_citations": [
+        "/scenario/original_observation/reference_first/active_incident_count",
+        "/scenario/original_observation/reference_last/active_incident_count",
+        "/incident/node_id"
+      ],
+      "original_kind": "inference",
+      "reason": "The reference was checked and had zero active incidents. The evidence covers the two observed lab nodes and the selected resource."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/trigger_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/disk_rule/trigger_percent",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/recovery_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/disk_rule/recovery_percent",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/consecutive_samples",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/disk_rule/consecutive_samples",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/max_gap_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/disk_rule/max_gap_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:7",
+      "draft_citations": [
+        "/incident/configuration/trigger_percent",
+        "/scenario/configuration/disk_rule/trigger_percent",
+        "/incident/configuration/recovery_percent",
+        "/scenario/configuration/disk_rule/recovery_percent",
+        "/incident/configuration/consecutive_samples",
+        "/scenario/configuration/disk_rule/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/scenario/configuration/disk_rule/max_gap_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The raw opening/latest detail, scoped reference views and frozen rule match the claim."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/opening_detail/evidence_fresh",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/evidence_fresh",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:8",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw opening and resolved views both reported evidence_fresh=true. The CLI omits the view flag from its compact incident evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/11/nodes/node-a/sample/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/18/nodes/node-a/sample/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/23/nodes/node-a/sample/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/28/nodes/node-a/sample/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:9",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The original polls include the intermediate observations. The compact projection relocates matching incident identity and opening facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/status",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/resolved_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:0",
+      "draft_citations": [
+        "/incident/status",
+        "/incident/resolved_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The matching resolved detail, terminal cleanup result and ordinary boundary samples substantiate these facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/used_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/available_bytes",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/recovery_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:1",
+      "draft_citations": [
+        "/incident/latest_evidence/filesystem/block_usage_percent",
+        "/incident/latest_evidence/filesystem/used_bytes",
+        "/incident/latest_evidence/filesystem/available_bytes",
+        "/incident/configuration/recovery_percent"
+      ],
+      "original_kind": "observed",
+      "reason": "The matching resolved detail, terminal cleanup result and ordinary boundary samples substantiate these facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/resolution_reason",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:2",
+      "draft_citations": [
+        "/incident/resolution_reason"
+      ],
+      "original_kind": "observed",
+      "reason": "The matching resolved detail, terminal cleanup result and ordinary boundary samples substantiate these facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/cleanup_attempts/0/result/cleanup_complete",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/original_resource/mapping",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/filesystem_after/mapping",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/original_resource/image_inode",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/filesystem_after/image_inode",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/ordinary_reporting_restored",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/filesystem_after/mapping/target",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:3",
+      "draft_citations": [
+        "/scenario/cleanup/cleanup_verified",
+        "/scenario/cleanup/helper/cleanup_complete",
+        "/scenario/cleanup/mount_and_backing_inode_unchanged",
+        "/scenario/cleanup/ordinary_reporting_restored",
+        "/scenario/cleanup/mountpoint_after"
+      ],
+      "original_kind": "observed",
+      "reason": "The matching resolved detail, terminal cleanup result and ordinary boundary samples substantiate these facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/cleanup_attempts/0/result/cleanup_utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/resolved_at",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/consecutive_samples",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/23/nodes/node-a/sample/filesystems/1/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/28/nodes/node-a/sample/filesystems/1/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/33/nodes/node-a/sample/filesystems/1/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "recovery:4",
+      "draft_citations": [
+        "/scenario/cleanup/helper/cleanup_utc",
+        "/incident/resolved_at",
+        "/scenario/configuration/cadence_seconds",
+        "/incident/configuration/consecutive_samples",
+        "/incident/latest_evidence/sequence"
+      ],
+      "original_kind": "inference",
+      "reason": "Samples 103 through 105 are present in the raw polls and each is below the 90% recovery condition. Use controller marks for elapsed time."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/after/node-a/sequence",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/after/node-a/agent_session_id",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/after/node-a/boot_id",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/0/status",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:5",
+      "draft_citations": [
+        "/scenario/cleanup/ordinary_samples_after/node-a/sequence",
+        "/scenario/cleanup/ordinary_samples_after/node-a/agent_session_id",
+        "/scenario/cleanup/ordinary_samples_after/node-a/boot_id",
+        "/scenario/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The matching resolved detail, terminal cleanup result and ordinary boundary samples substantiate these facts."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:6",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The matching resolved detail, terminal cleanup result and ordinary boundary samples substantiate these facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/api_diagnosis/monotonic_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/threshold_observed/monotonic_seconds",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/configuration/consecutive_samples",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/status",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:0",
+      "draft_citations": [
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/configuration/cadence_seconds",
+        "/incident/configuration/consecutive_samples",
+        "/incident/status"
+      ],
+      "original_kind": "inference",
+      "reason": "The timing and follow-up interpretation stays within the recorded window and attribution limits."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/4",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/investigation_steps/2",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:1",
+      "draft_citations": [
+        "/incident/investigation_steps/4",
+        "/incident/investigation_steps/2"
+      ],
+      "original_kind": "inference",
+      "reason": "The timing and follow-up interpretation stays within the recorded window and attribution limits."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/resolution_reason",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/latest_evidence/filesystem/block_usage_percent",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "omitted",
+      "claim_id": "lessons:2",
+      "draft_citations": [
+        "/incident/resolution_reason",
+        "/incident/latest_evidence/filesystem/block_usage_percent"
+      ],
+      "original_kind": "inference",
+      "reason": "The empty resolution_reason is observed. Filling the field is a proposal outside the factual review."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/events/injection_start/utc",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "03d9cfeaa5c37344c55dd3de22ee7389d56f838dcecb754b73ec17ca9a5c8e65"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/resolved_detail/diagnosis",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "lessons:3",
+      "draft_citations": [
+        "/scenario/events/injection_start/utc",
+        "/scenario/cleanup/cleanup_verified",
+        "/incident/diagnosis"
+      ],
+      "original_kind": "inference",
+      "reason": "The timing and follow-up interpretation stays within the recorded window and attribution limits."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/polls/11/nodes/node-a/sample/sequence",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/opening_detail/evidence_fresh",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/01-disk-node-a/report.json",
+          "pointer": "/opening_detail/id",
+          "sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "lessons:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The immutable originals retain intermediate polls, the freshness flags and the opening detail."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "lessons:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The drill does not measure workload impact on node-a."
+    }
+  ],
+  "draft_sha256": "260c14222015d3804bb4fc6ae76088cf0760c55c4832cdcd1f5a16dc55680c7c",
+  "evidence_sha256": "af25ebe3860a33e46085a332933e8a66ba2cfb94a4fbeb28ac70b5b53648e3d6",
+  "incident_id": "e882cc59-d0dc-468e-8606-5df9de550482",
+  "owner_author_acceptance": "pending",
+  "projection_sha256": "1ec95094e331be3d5e4ee49781f70275da753d702a7a5f5bac27e169f57220d1",
+  "reviewed_at": "2026-12-06T19:50:37.418282+00:00",
+  "reviewed_final_sha256": "5ac9165f67779d239842e99fcc895ac233ae974c2949d536176d789543f16040",
+  "reviewer": "coordinator/agent",
+  "schema_version": 1,
+  "source_record_sha256": "efd279334663d3f1ae7d99e2527c8e7137496293e1d50a7c1b3e0040c750ce0e",
+  "source_slot": 1,
+  "validated_claim_citations": 139
+}

@@ -1,0 +1,1817 @@
+{
+  "attribution_limits": [
+    "Scenario and injector metadata describe test setup, not FleetDoctor diagnosis attribution.",
+    "A source pointer does not prove a sole culprit or telemetry-derived process/path identity."
+  ],
+  "incident": {
+    "configuration": {
+      "consecutive_samples": 3,
+      "loss_trigger_packets": 1,
+      "max_gap_seconds": 10.0,
+      "recovery_rtt_ms": 150.0,
+      "rtt_trigger_ms": 200.0,
+      "severity": "warning"
+    },
+    "diagnosis": "Network path to 10.15.0.1 has sustained packet loss or latency",
+    "evaluated_at": "2026-11-29T20:46:28.504916Z",
+    "id": "721444f7-caa8-423d-8f24-9fbdea4df461",
+    "investigation_steps": [
+      "Repeat a bounded numeric reachability probe and compare individual successful round-trip times.",
+      "Inspect IPv4 route context. The route interface identifies where the probe was sent.",
+      "Compare host retransmissions and interface errors and drops within their recorded scopes.",
+      "Check shaping and upstream path changes while preserving ingestion and administration traffic.",
+      "Remove only the owned matching fault and require three fresh zero-loss observations below the recovery RTT."
+    ],
+    "latest_evidence": {
+      "agent_session_id": "175cb818-a871-4d89-9be6-0eacb524c6b5",
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "coverage": {
+        "host_counters": "context_only_not_target_attributed",
+        "interface_counters": "interface_scoped_context_not_causal",
+        "probe": "available",
+        "route": "unavailable"
+      },
+      "network_available": true,
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:46:27.921432+00:00",
+      "probe": {
+        "interface": null,
+        "interface_ifindex": null,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "median_rtt_ms": 0.148,
+        "received": 3,
+        "route_status": "unavailable",
+        "sent": 3,
+        "status": "available",
+        "target": "10.15.0.1"
+      },
+      "sequence": 12
+    },
+    "node_id": "node-a",
+    "observed_at": "2026-11-29T20:46:27.921432Z",
+    "opened_at": "2026-11-29T20:46:13.828220Z",
+    "opening_evidence": {
+      "agent_session_id": "175cb818-a871-4d89-9be6-0eacb524c6b5",
+      "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+      "coverage": {
+        "host_counters": "context_only_not_target_attributed",
+        "interface_counters": "interface_scoped_context_not_causal",
+        "probe": "available",
+        "route": "unavailable"
+      },
+      "network_available": true,
+      "node_id": "node-a",
+      "observed_at": "2026-11-29T20:46:12.930946+00:00",
+      "probe": {
+        "interface": null,
+        "interface_ifindex": null,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "median_rtt_ms": 250.0,
+        "received": 3,
+        "route_status": "unavailable",
+        "sent": 3,
+        "status": "available",
+        "target": "10.15.0.1"
+      },
+      "sequence": 9
+    },
+    "resolution_reason": null,
+    "resolved_at": "2026-11-29T20:46:28.504916Z",
+    "resource": "ipv4:10.15.0.1",
+    "rule": "network_path_degradation",
+    "severity": "warning",
+    "status": "resolved",
+    "updated_at": "2026-11-29T20:46:28.504916Z"
+  },
+  "omission_scope": "Omissions name top-level source fields not projected at their original location. Selected incident fields are relocated with leaf provenance. An omitted root field is not a claim of redaction: the same value may occur in retained harness subtrees. The full original records remain in the private bundle.",
+  "omissions": [
+    "incident_id",
+    "opening_detail"
+  ],
+  "omitted_selected_incident_fields": [
+    "evidence_fresh"
+  ],
+  "provenance": {
+    "/incident/configuration/consecutive_samples": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/consecutive_samples",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/loss_trigger_packets": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/loss_trigger_packets",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/max_gap_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/max_gap_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/recovery_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/recovery_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/rtt_trigger_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/rtt_trigger_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/configuration/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/configuration/severity",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/diagnosis": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/diagnosis",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/evaluated_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/evaluated_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/0": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/0",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/1": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/1",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/2": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/2",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/3": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/3",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/investigation_steps/4": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/investigation_steps/4",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/host_counters": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/host_counters",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/interface_counters": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/interface_counters",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/probe": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/probe",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/coverage/route": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/coverage/route",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/network_available": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/network_available",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/node_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/latest_evidence/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/latest_evidence/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/node_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opened_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opened_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/host_counters": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/host_counters",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/interface_counters": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/interface_counters",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/probe": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/probe",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/coverage/route": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/coverage/route",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/network_available": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/network_available",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/node_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/node_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/opening_evidence/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/opening_evidence/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/resolution_reason": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resolution_reason",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/resolved_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resolved_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/resource": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/resource",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/rule": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/rule",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/severity",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/incident/updated_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resolved_detail/updated_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "collector_incident"
+    },
+    "/scenario/cleanup/cleanup_verified": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/cleanup_verified",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/helper/cleanup_complete": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/helper/cleanup_complete",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/helper/cleanup_phase": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/helper/cleanup_phase",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/helper/cleanup_utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/helper/cleanup_utc",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_handoff_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_handoff_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/ordinary_reporting_restored": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/ordinary_reporting_restored",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_injector"
+    },
+    "/scenario/cleanup/restored_samples_count": {
+      "artifact": "scenario-record.json",
+      "pointer": "/cleanup/restored_samples_count",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_injector"
+    },
+    "/scenario/configuration/accepted_slot": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/accepted_slot",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/cadence_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/cadence_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/input_scope": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/input_scope",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/network_rule/consecutive_samples": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/network_rule/consecutive_samples",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/network_rule/loss_trigger_packets": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/network_rule/loss_trigger_packets",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/network_rule/max_gap_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/network_rule/max_gap_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/network_rule/recovery_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/network_rule/recovery_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/network_rule/rtt_trigger_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/network_rule/rtt_trigger_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/network_rule/severity": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/network_rule/severity",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/configuration/profile": {
+      "artifact": "scenario-record.json",
+      "pointer": "/configuration/profile",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/diagnosis_detail_receipt/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/diagnosis_detail_receipt/monotonic_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/injection_started/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/injection_started/monotonic_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/recovery_window_start_after_cleanup/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/recovery_window_start_after_cleanup/monotonic_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/resolved_detail_receipt/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/resolved_detail_receipt/monotonic_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/events/trigger_probe_http_receipt/monotonic_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/events/trigger_probe_http_receipt/monotonic_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/injection_to_diagnosis_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/injection_to_diagnosis_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/original_observation/reference/0/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/0/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/0/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/1/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/1/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/2/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/2/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/3/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/3/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/4/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/4/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/original_observation/reference/5/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/original_observation/reference/5/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/response_completed_monotonic": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/response_completed_monotonic",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/0/response_completed_utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/0/response_completed_utc",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/response_completed_monotonic": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/response_completed_monotonic",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/1/response_completed_utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/1/response_completed_utc",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/response_completed_monotonic": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/response_completed_monotonic",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/recovery_observation/confirmations/2/response_completed_utc": {
+      "artifact": "scenario-record.json",
+      "pointer": "/recovery_observation/confirmations/2/response_completed_utc",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/reference": {
+      "artifact": "scenario-record.json",
+      "pointer": "/reference",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/resource": {
+      "artifact": "scenario-record.json",
+      "pointer": "/resource",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/scenario": {
+      "artifact": "scenario-record.json",
+      "pointer": "/scenario",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/timing/injection_to_diagnosis_seconds_definition": {
+      "artifact": "scenario-record.json",
+      "pointer": "/timing/injection_to_diagnosis_seconds_definition",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/timing/trigger_to_diagnosis_seconds_definition": {
+      "artifact": "scenario-record.json",
+      "pointer": "/timing/trigger_to_diagnosis_seconds_definition",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    },
+    "/scenario/trigger_observation/identity/agent_session_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/identity/agent_session_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/identity/boot_id": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/identity/boot_id",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/identity/observed_at": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/identity/observed_at",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/identity/sequence": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/identity/sequence",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/interface": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/interface",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/interface_ifindex": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/interface_ifindex",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/loss_ratio": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/loss_ratio",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/lost": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/lost",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/median_rtt_ms": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/median_rtt_ms",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/received": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/received",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/route_status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/route_status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/sent": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/sent",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/status": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/status",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_observation/probe/target": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_observation/probe/target",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "agent_observation"
+    },
+    "/scenario/trigger_to_diagnosis_seconds": {
+      "artifact": "scenario-record.json",
+      "pointer": "/trigger_to_diagnosis_seconds",
+      "sha256": "ccf75aba7cb35b31832796c00771b0da84b02f5e71eb7e56c7da74bf1a0c770e",
+      "source_class": "harness_measurement"
+    }
+  },
+  "relocated_scenario_fields": {
+    "resolved_detail": "/incident"
+  },
+  "scenario": {
+    "cleanup": {
+      "cleanup_verified": true,
+      "helper": {
+        "cleanup_complete": true,
+        "cleanup_phase": "complete",
+        "cleanup_utc": "2026-11-29T20:46:14.172244+00:00"
+      },
+      "ordinary_handoff_status": "passed",
+      "ordinary_reporting_restored": true,
+      "restored_samples_count": 3
+    },
+    "configuration": {
+      "accepted_slot": 7,
+      "cadence_seconds": 5,
+      "input_scope": "Sanitized evidence projection of the accepted local drill. Rule guidance describes investigation options only.",
+      "network_rule": {
+        "consecutive_samples": 3,
+        "loss_trigger_packets": 1,
+        "max_gap_seconds": 10,
+        "recovery_rtt_ms": 150,
+        "rtt_trigger_ms": 200,
+        "severity": "warning"
+      },
+      "profile": "latency"
+    },
+    "events": {
+      "diagnosis_detail_receipt": {
+        "monotonic_seconds": 441597.875
+      },
+      "injection_started": {
+        "monotonic_seconds": 441582.671
+      },
+      "recovery_window_start_after_cleanup": {
+        "monotonic_seconds": 441598.312
+      },
+      "resolved_detail_receipt": {
+        "monotonic_seconds": 441612.406
+      },
+      "trigger_probe_http_receipt": {
+        "monotonic_seconds": 441587.734
+      }
+    },
+    "injection_to_diagnosis_seconds": 15.204000000027008,
+    "original_observation": {
+      "reference": [
+        {
+          "identity": {
+            "agent_session_id": "ae8351f8-a76d-4212-a76d-245c3dfa082c",
+            "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+            "observed_at": "2026-11-29T20:45:54.038265Z",
+            "sequence": 32
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.029,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          }
+        },
+        {
+          "identity": {
+            "agent_session_id": "ae8351f8-a76d-4212-a76d-245c3dfa082c",
+            "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+            "observed_at": "2026-11-29T20:45:59.038001Z",
+            "sequence": 33
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.031,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          }
+        },
+        {
+          "identity": {
+            "agent_session_id": "ae8351f8-a76d-4212-a76d-245c3dfa082c",
+            "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+            "observed_at": "2026-11-29T20:46:34.040093Z",
+            "sequence": 40
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.042,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          }
+        },
+        {
+          "identity": {
+            "agent_session_id": "ae8351f8-a76d-4212-a76d-245c3dfa082c",
+            "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+            "observed_at": "2026-11-29T20:46:24.033292Z",
+            "sequence": 38
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.03,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          }
+        },
+        {
+          "identity": {
+            "agent_session_id": "ae8351f8-a76d-4212-a76d-245c3dfa082c",
+            "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+            "observed_at": "2026-11-29T20:46:29.037532Z",
+            "sequence": 39
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.033,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          }
+        },
+        {
+          "identity": {
+            "agent_session_id": "ae8351f8-a76d-4212-a76d-245c3dfa082c",
+            "boot_id": "3a15c84c-4f68-4767-ba08-2c149231e348",
+            "observed_at": "2026-11-29T20:46:34.040093Z",
+            "sequence": 40
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.042,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          }
+        }
+      ]
+    },
+    "recovery_observation": {
+      "confirmations": [
+        {
+          "identity": {
+            "agent_session_id": "175cb818-a871-4d89-9be6-0eacb524c6b5",
+            "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+            "observed_at": "2026-11-29T20:46:27.921432Z",
+            "sequence": 12
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.148,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          },
+          "response_completed_monotonic": 441612.421,
+          "response_completed_utc": "2026-11-29T20:46:28.644326+00:00"
+        },
+        {
+          "identity": {
+            "agent_session_id": "175cb818-a871-4d89-9be6-0eacb524c6b5",
+            "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+            "observed_at": "2026-11-29T20:46:32.934327Z",
+            "sequence": 13
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.03,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          },
+          "response_completed_monotonic": 441617.546,
+          "response_completed_utc": "2026-11-29T20:46:33.765880+00:00"
+        },
+        {
+          "identity": {
+            "agent_session_id": "175cb818-a871-4d89-9be6-0eacb524c6b5",
+            "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+            "observed_at": "2026-11-29T20:46:37.921338Z",
+            "sequence": 14
+          },
+          "probe": {
+            "interface": null,
+            "interface_ifindex": null,
+            "loss_ratio": 0.0,
+            "lost": 0,
+            "median_rtt_ms": 0.053,
+            "received": 3,
+            "route_status": "unavailable",
+            "sent": 3,
+            "status": "available",
+            "target": "10.15.0.1"
+          },
+          "response_completed_monotonic": 441622.39,
+          "response_completed_utc": "2026-11-29T20:46:38.607940+00:00"
+        }
+      ]
+    },
+    "reference": "node-b",
+    "resource": "ipv4:10.15.0.1",
+    "scenario": "network",
+    "status": "passed",
+    "target": "node-a",
+    "timing": {
+      "injection_to_diagnosis_seconds_definition": "injection_started to diagnosis_detail_receipt on the measurement controller's monotonic clock",
+      "trigger_to_diagnosis_seconds_definition": "trigger_probe_http_receipt to diagnosis_detail_receipt on the measurement controller's monotonic clock"
+    },
+    "trigger_observation": {
+      "identity": {
+        "agent_session_id": "175cb818-a871-4d89-9be6-0eacb524c6b5",
+        "boot_id": "6f41df68-0cdf-4196-bf08-67550c7d4b3d",
+        "observed_at": "2026-11-29T20:46:02.951432Z",
+        "sequence": 7
+      },
+      "probe": {
+        "interface": null,
+        "interface_ifindex": null,
+        "loss_ratio": 0.0,
+        "lost": 0,
+        "median_rtt_ms": 251.0,
+        "received": 3,
+        "route_status": "unavailable",
+        "sent": 3,
+        "status": "available",
+        "target": "10.15.0.1"
+      }
+    },
+    "trigger_to_diagnosis_seconds": 10.14100000000326
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,1706 @@
+{
+  "actual_model": "claude-opus-5-5",
+  "claim_count": 49,
+  "claim_dispositions": [
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/rule",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/severity",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/node_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resource",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:0",
+      "draft_citations": [
+        "/incident/rule",
+        "/incident/severity",
+        "/incident/node_id",
+        "/incident/resource"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived query and direct-IP observations confirm the specific hostname, resolver failure, target, scope and successful bounded reachability."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/adapter",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/qtype",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/hostname",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/duration_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:1",
+      "draft_citations": [
+        "/incident/opening_evidence/sequence",
+        "/incident/opening_evidence/observed_at",
+        "/incident/opening_evidence/query/adapter",
+        "/incident/opening_evidence/query/qtype",
+        "/incident/opening_evidence/query/hostname",
+        "/incident/opening_evidence/query/status",
+        "/incident/opening_evidence/query/duration_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived query and direct-IP observations confirm the specific hostname, resolver failure, target, scope and successful bounded reachability."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/target",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/sent",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/received",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/lost",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/loss_ratio",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/median_rtt_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_healthy",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/frozen_direct_ip_rtt_max_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:2",
+      "draft_citations": [
+        "/incident/opening_evidence/direct_ip_probe/target",
+        "/incident/opening_evidence/direct_ip_probe/sent",
+        "/incident/opening_evidence/direct_ip_probe/received",
+        "/incident/opening_evidence/direct_ip_probe/lost",
+        "/incident/opening_evidence/direct_ip_probe/loss_ratio",
+        "/incident/opening_evidence/direct_ip_probe/median_rtt_ms",
+        "/incident/opening_evidence/direct_ip_healthy",
+        "/incident/opening_evidence/frozen_direct_ip_rtt_max_ms"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived query and direct-IP observations confirm the specific hostname, resolver failure, target, scope and successful bounded reachability."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/resolver/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/resolver/entry_type",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/resolver/known_systemd_stub",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/dns_available",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/dns_conclusive",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:3",
+      "draft_citations": [
+        "/incident/opening_evidence/resolver/status",
+        "/incident/opening_evidence/resolver/entry_type",
+        "/incident/opening_evidence/resolver/known_systemd_stub",
+        "/incident/opening_evidence/dns_available",
+        "/incident/opening_evidence/dns_conclusive"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived query and direct-IP observations confirm the specific hostname, resolver failure, target, scope and successful bounded reachability."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/dns/query/duration_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/network/probe/loss_ratio",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/network/probe/median_rtt_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "symptoms:4",
+      "draft_citations": [
+        "/scenario/trigger_observation/identity/sequence",
+        "/scenario/trigger_observation/identity/observed_at",
+        "/scenario/trigger_observation/query/status",
+        "/scenario/trigger_observation/query/duration_seconds",
+        "/scenario/trigger_observation/probe/loss_ratio",
+        "/scenario/trigger_observation/probe/median_rtt_ms"
+      ],
+      "original_kind": "observed",
+      "reason": "The archived query and direct-IP observations confirm the specific hostname, resolver failure, target, scope and successful bounded reachability."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/duration_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/dns/query/duration_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/dns/query/duration_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/query/duration_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/query/error",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/dns/query/error",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "symptoms:5",
+      "draft_citations": [
+        "/incident/opening_evidence/query/duration_seconds",
+        "/scenario/trigger_observation/query/duration_seconds",
+        "/scenario/recovery_observation/confirmations/0/query/duration_seconds",
+        "/incident/latest_evidence/query/duration_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "The raw opening and trigger query error fields explicitly describe timeouts. Only the failure type is reported here; full error text and resolver identifiers remain private."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_healthy",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resource",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "symptoms:6",
+      "draft_citations": [
+        "/incident/opening_evidence/query/status",
+        "/incident/opening_evidence/direct_ip_healthy",
+        "/incident/resource"
+      ],
+      "original_kind": "inference",
+      "reason": "Scope observed DNS failure and healthy direct IP to the monitored hostname and numeric target. No workload impact is measured."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/query/error",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/query/selected_server",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/dns/query/error",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "symptoms:7",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Raw query records include timeout descriptions and a server-selection field. The failed samples have no selected responding server recorded."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/7/reference",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/reference_before/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/reference_before/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/reference/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/reference/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/reference/network/probe/loss_ratio",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:0",
+      "draft_citations": [
+        "/scenario/reference",
+        "/scenario/original_observation/reference/0/identity/observed_at",
+        "/scenario/original_observation/reference/0/dns_query_status",
+        "/scenario/original_observation/reference/1/identity/observed_at",
+        "/scenario/original_observation/reference/1/dns_query_status",
+        "/scenario/original_observation/reference/1/probe/loss_ratio"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/injection_started_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:1",
+      "draft_citations": [
+        "/scenario/events/injection_started/monotonic_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:2",
+      "draft_citations": [
+        "/scenario/trigger_observation/identity/observed_at",
+        "/scenario/trigger_observation/identity/sequence",
+        "/scenario/trigger_observation/query/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:3",
+      "draft_citations": [
+        "/scenario/events/trigger_probe_http_receipt/monotonic_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger_trace/observations",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Sequence 8 is absent from the selected trigger trace; do not infer its values."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opened_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:5",
+      "draft_citations": [
+        "/incident/opening_evidence/observed_at",
+        "/incident/opening_evidence/sequence",
+        "/incident/opened_at"
+      ],
+      "original_kind": "observed",
+      "reason": "Keep the exact observed sample and collector opening timestamps. Their difference is not the accepted controller stopwatch interval."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/consecutive_samples",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/max_gap_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/cadence_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:6",
+      "draft_citations": [
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/scenario/configuration/cadence_seconds",
+        "/scenario/trigger_observation/identity/observed_at",
+        "/incident/opening_evidence/observed_at"
+      ],
+      "original_kind": "inference",
+      "reason": "The cadence and window are configured. The observed trigger and opening sequences do not establish the value of sequence 8."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/injection_started_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:7",
+      "draft_citations": [
+        "/scenario/events/diagnosis_detail_receipt/monotonic_seconds",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/injection_to_diagnosis_seconds",
+        "/scenario/timing/trigger_to_diagnosis_seconds_definition",
+        "/scenario/timing/injection_to_diagnosis_seconds_definition"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup/cleaned_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup_response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:8",
+      "draft_citations": [
+        "/scenario/cleanup/helper/cleaned_at",
+        "/scenario/events/cleanup_http_receipt/monotonic_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "timeline:9",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Use the archived trigger, opening and advancing confirmation points. The selected evidence does not reconstruct the missing intermediate sample values."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/1/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/1/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:10",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/0/query/status",
+        "/scenario/recovery_observation/confirmations/1/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/1/query/status",
+        "/scenario/recovery_observation/confirmations/2/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/2/query/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resolved_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/evaluated_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/updated_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "timeline:11",
+      "draft_citations": [
+        "/incident/resolved_at",
+        "/incident/evaluated_at",
+        "/incident/updated_at",
+        "/incident/status",
+        "/scenario/events/resolved_detail_receipt/monotonic_seconds"
+      ],
+      "original_kind": "observed",
+      "reason": "The exact archived sample, helper and receipt marks match. Both monotonic intervals match the accepted score."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/response_completed_utc",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resolved_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "timeline:12",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/2/response_completed_utc",
+        "/scenario/recovery_observation/confirmations/2/response_completed_monotonic",
+        "/incident/resolved_at",
+        "/scenario/events/resolved_detail_receipt/monotonic_seconds"
+      ],
+      "original_kind": "inference",
+      "reason": "Confirmation HTTP receipt and resolved-detail HTTP receipt are distinct controller events. Sample observation and collector resolution are UTC marks. No cross-clock offset is inferred."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/diagnosis",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:0",
+      "draft_citations": [
+        "/incident/diagnosis"
+      ],
+      "original_kind": "observed",
+      "reason": "The recorded DNS diagnosis, scoped route limits and rule guidance are retained with separate harness attribution."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/loss_ratio",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/median_rtt_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_healthy",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "diagnosis:1",
+      "draft_citations": [
+        "/incident/opening_evidence/query/status",
+        "/incident/opening_evidence/direct_ip_probe/loss_ratio",
+        "/incident/opening_evidence/direct_ip_probe/median_rtt_ms",
+        "/incident/opening_evidence/direct_ip_healthy"
+      ],
+      "original_kind": "inference",
+      "reason": "Within the paired probes the named A query failed while a single numeric destination remained reachable. Broad network health is outside the evidence."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/resolver/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/resolver/entry_type",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/resolver/known_systemd_stub",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/resolver/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/resolver/entry_type",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/resolver/known_systemd_stub",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/resolver/fingerprint",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/resolver/fingerprint",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:2",
+      "draft_citations": [
+        "/incident/opening_evidence/resolver/status",
+        "/incident/opening_evidence/resolver/entry_type",
+        "/incident/opening_evidence/resolver/known_systemd_stub",
+        "/incident/latest_evidence/resolver/status",
+        "/incident/latest_evidence/resolver/entry_type",
+        "/incident/latest_evidence/resolver/known_systemd_stub"
+      ],
+      "original_kind": "observed",
+      "reason": "The projected resolver availability, entry type and stub flags match across both samples. The original resolver fingerprints differ across failure and recovery."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/investigation_steps/0",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/investigation_steps/1",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/investigation_steps/3",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:3",
+      "draft_citations": [
+        "/incident/investigation_steps/0",
+        "/incident/investigation_steps/1",
+        "/incident/investigation_steps/3"
+      ],
+      "original_kind": "observed",
+      "reason": "The recorded DNS diagnosis, scoped route limits and rule guidance are retained with separate harness attribution."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/resolver/fingerprint",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/resolver/nameservers",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/baseline/resolver_fingerprint",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup/original",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup/restored_entry",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:4",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw opening and latest details retain resolver fingerprints, nameserver data and retained baseline context. They are omitted from the compact projection. The harness's exact owned restore is independently verified."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The recorded DNS diagnosis, scoped route limits and rule guidance are retained with separate harness attribution."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/route_status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/interface",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/interface_ifindex",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/direct_ip_probe/route_status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "diagnosis:6",
+      "draft_citations": [
+        "/incident/opening_evidence/direct_ip_probe/route_status",
+        "/incident/opening_evidence/direct_ip_probe/interface",
+        "/incident/opening_evidence/direct_ip_probe/interface_ifindex",
+        "/incident/latest_evidence/direct_ip_probe/route_status"
+      ],
+      "original_kind": "observed",
+      "reason": "The recorded DNS diagnosis, scoped route limits and rule guidance are retained with separate harness attribution."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/10/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/11/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/12/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/13/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "diagnosis:7",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The DNS trigger includes a healthy reference probe readback. The separate handoff has advancing node-a reference observations through the fault window. These identity observations are not additional paired DNS result values."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/diagnosis",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "e724d16fa3591df3a403d2122296c7a3ad56bd3b6b7e0d30e5f9e8e9f47e8868"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:0",
+      "draft_citations": [
+        "/incident/diagnosis",
+        "/scenario/trigger_observation/query/status",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/scenario/cleanup/cleanup_verified"
+      ],
+      "original_kind": "observed",
+      "reason": "The projection hash, incident identity, latest matching confirmation, configuration and reference readbacks agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/agent_session_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/boot_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/agent_session_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/agent_session_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/boot_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/identity/boot_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "evidence:1",
+      "draft_citations": [
+        "/incident/opening_evidence/agent_session_id",
+        "/incident/opening_evidence/boot_id",
+        "/incident/latest_evidence/agent_session_id",
+        "/scenario/trigger_observation/identity/agent_session_id",
+        "/scenario/trigger_observation/identity/boot_id",
+        "/scenario/recovery_observation/confirmations/2/identity/boot_id"
+      ],
+      "original_kind": "observed",
+      "reason": "Agent session and boot match across the recorded scoped samples. The handoff separately verifies ordinary reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/direct_ip_probe/median_rtt_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:2",
+      "draft_citations": [
+        "/incident/latest_evidence/sequence",
+        "/incident/latest_evidence/observed_at",
+        "/incident/latest_evidence/query/status",
+        "/incident/latest_evidence/direct_ip_probe/median_rtt_ms",
+        "/scenario/recovery_observation/confirmations/2/identity/sequence",
+        "/scenario/recovery_observation/confirmations/2/identity/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The projection hash, incident identity, latest matching confirmation, configuration and reference readbacks agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/consecutive_samples",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/direct_ip_rtt_max_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/max_gap_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/severity",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/dns_rule/consecutive_samples",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/dns_rule/direct_ip_rtt_max_ms",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/dns_rule/max_gap_seconds",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/configuration.json",
+          "pointer": "/dns_rule/severity",
+          "sha256": "7f3c2946053b15e3614a9532546956de2ee5af7f53ecf0c75af480449fc9627c"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:3",
+      "draft_citations": [
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/direct_ip_rtt_max_ms",
+        "/incident/configuration/max_gap_seconds",
+        "/incident/configuration/severity",
+        "/scenario/configuration/dns_rule/consecutive_samples",
+        "/scenario/configuration/dns_rule/direct_ip_rtt_max_ms",
+        "/scenario/configuration/dns_rule/max_gap_seconds",
+        "/scenario/configuration/dns_rule/severity"
+      ],
+      "original_kind": "observed",
+      "reason": "The projection hash, incident identity, latest matching confirmation, configuration and reference readbacks agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/reference_before/identity/agent_session_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/reference_before/identity/boot_id",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/reference_after/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/reference/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/reference_after/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/reference/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:4",
+      "draft_citations": [
+        "/scenario/original_observation/reference/0/identity/agent_session_id",
+        "/scenario/original_observation/reference/0/identity/boot_id",
+        "/scenario/original_observation/reference/2/identity/sequence",
+        "/scenario/original_observation/reference/5/identity/sequence",
+        "/scenario/original_observation/reference/2/identity/observed_at",
+        "/scenario/original_observation/reference/3/identity/observed_at"
+      ],
+      "original_kind": "observed",
+      "reason": "The projection hash, incident identity, latest matching confirmation, configuration and reference readbacks agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/evidence_fresh",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/evidence_fresh",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "evidence:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Raw opening and resolved detailed views reported evidence_fresh=true. The projection relocates the matching incident UUID and opening facts."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/7/scenario",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/7/target",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/7/reference",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/batch.json",
+          "pointer": "/attempts/7/status",
+          "sha256": "12a496d1375585ef8741839682004342df35995e77445943fa19898aff3b6b3f"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "evidence:6",
+      "draft_citations": [
+        "/scenario/scenario",
+        "/scenario/target",
+        "/scenario/reference",
+        "/scenario/status"
+      ],
+      "original_kind": "observed",
+      "reason": "The projection hash, incident identity, latest matching confirmation, configuration and reference readbacks agree."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/boundary.json",
+          "pointer": "/cleanup_verified",
+          "sha256": "e724d16fa3591df3a403d2122296c7a3ad56bd3b6b7e0d30e5f9e8e9f47e8868"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup/original",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup/restored_entry",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup/cleanup_phase",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/cleanup/cleanup_complete",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/status",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/boundary.json",
+          "pointer": "/ordinary_reporting_restored",
+          "sha256": "e724d16fa3591df3a403d2122296c7a3ad56bd3b6b7e0d30e5f9e8e9f47e8868"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/restored_samples",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:0",
+      "draft_citations": [
+        "/scenario/cleanup/cleanup_verified",
+        "/scenario/cleanup/resolver_entry_restored_exactly",
+        "/scenario/cleanup/helper/cleanup_phase",
+        "/scenario/cleanup/helper/cleanup_complete",
+        "/scenario/cleanup/ordinary_handoff_status",
+        "/scenario/cleanup/ordinary_reporting_restored",
+        "/scenario/cleanup/restored_samples_count"
+      ],
+      "original_kind": "observed",
+      "reason": "Verified exact resolver-entry restoration and three distinct fresh successful A/direct-IP confirmations by the same temporary session before ordinary reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/network/probe/median_rtt_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/1/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/1/network/probe/median_rtt_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/dns/query/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/network/probe/median_rtt_ms",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/network/probe/loss_ratio",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:1",
+      "draft_citations": [
+        "/scenario/recovery_observation/confirmations/0/query/status",
+        "/scenario/recovery_observation/confirmations/0/probe/median_rtt_ms",
+        "/scenario/recovery_observation/confirmations/1/query/status",
+        "/scenario/recovery_observation/confirmations/1/probe/median_rtt_ms",
+        "/scenario/recovery_observation/confirmations/2/query/status",
+        "/scenario/recovery_observation/confirmations/2/probe/median_rtt_ms",
+        "/scenario/recovery_observation/confirmations/0/probe/loss_ratio"
+      ],
+      "original_kind": "observed",
+      "reason": "Verified exact resolver-entry restoration and three distinct fresh successful A/direct-IP confirmations by the same temporary session before ordinary reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/consecutive_samples",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/investigation_steps/4",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:2",
+      "draft_citations": [
+        "/incident/configuration/consecutive_samples",
+        "/incident/investigation_steps/4",
+        "/scenario/recovery_observation/confirmations/0/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/2/identity/observed_at"
+      ],
+      "original_kind": "inference",
+      "reason": "Verified exact resolver-entry restoration and three distinct fresh successful A/direct-IP confirmations by the same temporary session before ordinary reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resolved_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resolution_reason",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "retained_or_condensed",
+      "claim_id": "recovery:3",
+      "draft_citations": [
+        "/incident/status",
+        "/incident/resolved_at",
+        "/incident/resolution_reason"
+      ],
+      "original_kind": "observed",
+      "reason": "Verified exact resolver-entry restoration and three distinct fresh successful A/direct-IP confirmations by the same temporary session before ordinary reporting restoration."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opened_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resolved_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/identity/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "recovery:4",
+      "draft_citations": [
+        "/incident/opened_at",
+        "/incident/resolved_at",
+        "/scenario/trigger_observation/identity/observed_at",
+        "/scenario/recovery_observation/confirmations/0/identity/observed_at",
+        "/incident/latest_evidence/observed_at"
+      ],
+      "original_kind": "inference",
+      "reason": "The incident open duration is a lifecycle interval. Use cleanup_http_receipt and resolved-detail receipt for the accepted controller cleanup-to-readback chronology."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "recovery:5",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "The raw harness records owned exact resolver restoration. The incident reason field is null, and this verifies drill recovery without attributing a separate FleetDoctor remediation action."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opened_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/observed_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/response_completed_monotonic",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/diagnosis",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:0",
+      "draft_citations": [
+        "/incident/opened_at",
+        "/incident/opening_evidence/observed_at",
+        "/scenario/trigger_to_diagnosis_seconds",
+        "/incident/diagnosis"
+      ],
+      "original_kind": "inference",
+      "reason": "The scoped A and direct-IP checks distinguish measured symptoms. The accepted trigger-to-detail duration is 9.875 s and uses the controller clock."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/resolver/entry_type",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/resolver/entry_type",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/investigation_steps/0",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/investigation_steps/1",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/query/error",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/query/selected_server",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/opening_evidence/resolver/fingerprint",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/latest_evidence/resolver/fingerprint",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "corrected",
+      "claim_id": "lessons:1",
+      "draft_citations": [
+        "/incident/opening_evidence/resolver/entry_type",
+        "/incident/latest_evidence/resolver/entry_type",
+        "/incident/investigation_steps/0",
+        "/incident/investigation_steps/1"
+      ],
+      "original_kind": "inference",
+      "reason": "Raw observations already retain timeout text, selected-server fields and resolver fingerprints. The failed samples have no selected responding nameserver, and their fingerprints differ from the later recovered sample."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/route_status",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/direct_ip_probe/interface",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:2",
+      "draft_citations": [
+        "/incident/opening_evidence/direct_ip_probe/route_status",
+        "/incident/opening_evidence/direct_ip_probe/interface"
+      ],
+      "original_kind": "inference",
+      "reason": "Route/interface fields are unavailable on the checked probes. The measured IP endpoint is known and the route mechanism is outside the diagnosis."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/consecutive_samples",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/configuration/max_gap_seconds",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/trigger/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/opening_evidence/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/0/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/incident/detail/evidence_fresh",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/evidence_fresh",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:3",
+      "draft_citations": [
+        "/incident/configuration/consecutive_samples",
+        "/incident/configuration/max_gap_seconds",
+        "/scenario/trigger_observation/identity/sequence",
+        "/incident/opening_evidence/sequence",
+        "/scenario/recovery_observation/confirmations/0/identity/sequence"
+      ],
+      "original_kind": "inference",
+      "reason": "Freshness appears in the archived incident detail views, and intermediate values absent from the compact trace should remain unasserted."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resolution_reason",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        }
+      ],
+      "assessment": "omitted",
+      "claim_id": "lessons:4",
+      "draft_citations": [
+        "/incident/resolution_reason"
+      ],
+      "original_kind": "inference",
+      "reason": "The observed resolution_reason is null. The proposed field change is outside this factual account."
+    },
+    {
+      "archive_citations": [
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/reference_after/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/reference/identity/sequence",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/recovery/2/response_completed_utc",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report.json",
+          "pointer": "/scenario/resolution/detail/resolved_at",
+          "sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/10/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/11/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/12/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        },
+        {
+          "member": "ticket15-local-20261129/official-batch-2/attempts/08-dns-node-b/report-handoff.json",
+          "pointer": "/reference_observations/13/sequence",
+          "sha256": "321fd2001b298b89439dc2ba9f147c14b35c20ff8c90ab8d18c1ab01f8c6e408"
+        }
+      ],
+      "assessment": "qualified",
+      "claim_id": "lessons:5",
+      "draft_citations": [
+        "/scenario/original_observation/reference/2/identity/sequence",
+        "/scenario/original_observation/reference/5/identity/sequence",
+        "/scenario/recovery_observation/confirmations/2/response_completed_utc",
+        "/incident/resolved_at"
+      ],
+      "original_kind": "inference",
+      "reason": "The selected reference readbacks include a duplicate; the handoff provides chronological reference identity observations. Do not derive cross-clock offsets from these records."
+    },
+    {
+      "archive_citations": [],
+      "assessment": "qualified",
+      "claim_id": "lessons:6",
+      "draft_citations": [],
+      "original_kind": "missing",
+      "reason": "Root-cause attribution and owned harness restoration have distinct evidence. The drill corroborates the recorded resolver symptom and scope."
+    }
+  ],
+  "draft_sha256": "1462f94e7e806bc75d7a366ed883e81d8ba2f75218f0600925af456b5b09c72e",
+  "evidence_sha256": "f31c22013fc3b5be8ba9704b20b69c7d5b68d606890c1d62ab507de46559dfce",
+  "incident_id": "0f03a709-addd-4313-a99a-ee1871a107c9",
+  "owner_author_acceptance": "pending",
+  "projection_sha256": "07480184e82f3e8ce91196e785a90b53ea397d0c96bcda6053dbccca0fdff143",
+  "reviewed_at": "2026-12-06T20:02:30.698977+00:00",
+  "reviewed_final_sha256": "cf6c425f758ce9679ad71667155c18806eb1150d3b2b3d1965482a0ad9a4871d",
+  "reviewer": "coordinator/agent",
+  "schema_version": 1,
+  "source_record_sha256": "f7aa3413828fdfd5c5b585e2f43ece0fc209cb5a706ad2851c6e7904b0fef899",
+  "source_slot": 8,
+  "validated_claim_citations": 176
+}

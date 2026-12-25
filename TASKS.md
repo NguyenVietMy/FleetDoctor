@@ -25,8 +25,8 @@ Approved breakdown: 19 slices. Ticket numbers below are sequential; the discussi
 | 15 | 13B | [Chaos measurement validation](.scratch/fleetdoctor/issues/15-chaos-measurement-validation.md) | Campaign implementation locally verified; native/service proof, publication and AWS acceptance pending | 14 |
 | 16 | 13C | [Healthy baseline and agent overhead](.scratch/fleetdoctor/issues/16-healthy-baseline-and-agent-overhead.md) | Complete. The corrected agent passed its locale regression and the 3,606-second healthy run on both nodes with zero new incidents. CPU and peak service RSS were within limits. [Report](docs/healthy-baseline-remediation.md) | 14 |
 | 17 | 13D | [Postmortem verification](.scratch/fleetdoctor/issues/17-postmortem-verification.md) | Complete (owner approved 2026-12-06) | 15 |
-| 18 | 13E | [KV tracing verification](.scratch/fleetdoctor/issues/18-kv-tracing-verification.md) | Not started; blocked | 13 |
-| 19 | 13F | [Final delivery verification](.scratch/fleetdoctor/issues/19-final-delivery-verification.md) | Not started; blocked | 16, 17, 18 |
+| 18 | 13E | [KV tracing verification](.scratch/fleetdoctor/issues/18-kv-tracing-verification.md) | Technically verified for the representative flow. Full-phase packet coverage unmet. Owner sign-off pending. [Audit](docs/kv-tracing-verification.md) | 13 |
+| 19 | 13F | [Final delivery verification](.scratch/fleetdoctor/issues/19-final-delivery-verification.md) | Not started | 16, 17, 18 |
 
 ## Working rules
 

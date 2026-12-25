@@ -43,6 +43,7 @@ The latest merge or follow-up PR run has its own commit and result in [GitHub Ac
 - Ticket15: the [campaign implementation and runbook](chaos-measurements.md) are locally verified, with [evidence status](task15-evidence.md). Native/service handoff proof, publication CI, calibration, the 40-run AWS batch, billing and owner acceptance remain pending and are not called PASS.
 - Ticket16: The corrected wheel passed the 3,606-second two-node healthy run with zero new incidents. CPU, peak service RSS, scoped telemetry and the native locale regression passed. [Rerun report](healthy-baseline-remediation.md) · [Original baseline](healthy-baseline.md)
 - Ticket17: **Complete.** VietM approved all nine fact-reviewed accounts across eight local scenarios on December 6, 2026, including network delay and packet loss. [Owner review index](postmortems/ticket17-owner-review.md)
-- Tickets18/19: KV trace verification and final delivery/budget/export acceptance remain blocked by their recorded dependencies.
+- Ticket18: technical verification is complete. The cited representative flow and metric ranges are supported, and the corrected metadata was reviewed. Full-phase packet coverage is unmet because all four PCAPs omit final-pair traffic. Owner sign-off is pending. [Recovered KV trace audit](kv-tracing-verification.md)
+- Ticket19: final delivery, budget and export verification have yet to start.
 
 The 2026-11-08 documentation sync granted no live or owner acceptance. The later Ticket13 exercise above records its own bounded deployment/workload evidence. Measured scenario batches, final billing reconciliation and owner acceptance retain their separate scope. [TASKS.md](../TASKS.md) remains the index; each issue preserves its blocking edges.

@@ -354,7 +354,10 @@ cumulative physical-read counter remained 61,440 bytes, while the other two rema
 Per-peer cumulative physical-write counters ranged from 20,480 to 45,056 bytes in the untraced
 samples and from 57,344 to 73,728 in the traced samples. These are counter/rate observations over
 sampling intervals. Host TCP retransmission rates were available and zero for both hosts in the
-observed samples. The active network probe remained unconfigured.
+observed samples. Across all 12 ordinary phase samples, both hosts used the same configured active
+network probe target. Each sample reported status `available`, three sends and three replies. Route
+information was `unavailable` (`route_netlink_denied`). The probe measures its configured host path.
+The controller's direct sampler kept the active probe unconfigured.
 
 The fixed-query history export retained node-a CPU, host-memory, FD-count and device read/write
 series over the workload window, with 9–10 points per field. Node-b retained 13 points each for CPU,
@@ -388,6 +391,21 @@ stores were exported. All three existing instances were confirmed stopped at
 stopped lab. The two SSH rules use the operator's verified current `/32`. The investigation records
 the shared-host topology and the remaining Ticket18/owner verification separately.
 
+
+## 2026-12-24 capture coverage update
+
+Matching reassembled TCP streams to client strace payloads confirmed the representative
+[AWS](#one-traced-write-and-read) and [local-build2](#first-traced-put) flows. In all four runs,
+traced pair indices 0 through 6 contain the leader-bound PUT and GET payloads and the GET reply. For the
+last pair (index 7), `aws-live1` and `local-build2` retain both requests but omit the GET reply.
+`local-build3` and `local-build4` omit all three payloads. Client traces and workload records confirm
+all four final pairs succeeded.
+
+The manifest `passed` classifications reflect the original run checks. Under the
+[partial-capture rule](#local-attempts-and-capture-verdict), all four retained PCAPs are partial
+for full-phase verification. Zero reported drops and deliberate stops leave the cause unresolved.
+The [Ticket 18 audit](kv-tracing-verification.md#trace-and-packet-results) records the packet and
+syscall timestamps for each missing tail.
 
 ## Hardened reproduction commands
 
